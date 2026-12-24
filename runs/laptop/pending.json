@@ -1,0 +1,1053 @@
+{
+ "ticket": 3,
+ "way": "pick-two",
+ "state": "held",
+ "reply": null,
+ "reason": "the records don't settle it",
+ "seconds": 332.04,
+ "stages": {
+  "gateway": 0.0,
+  "room sandbox": 2.79,
+  "front sandbox": 2.57,
+  "wait for OpenClaw": 1.25,
+  "OpenClaw in the room starts": 22.33,
+  "triage": 35.8,
+  "wait for the room": 0.0,
+  "lock": 0.11,
+  "records grant": 1.16,
+  "collection": 0.42,
+  "wait for OpenClaw in the room": 0.0,
+  "opinions": 177.7,
+  "systems grant": 1.24,
+  "investigator": 96.71,
+  "room record": 0.27,
+  "room deletion": 6.07
+ },
+ "models": {
+  "front": {
+   "triage": "nvidia/nemotron-3.5-super-vl-120b-a12b on NVIDIA's API, thinking, at most 700 tokens",
+   "writer": "nvidia/nemotron-3.5-super-vl-120b-a12b on NVIDIA's API, thinking, at most 700 tokens",
+   "reviewer": "nvidia/nemotron-3.5-super-vl-120b-a12b on NVIDIA's API, thinking, at most 700 tokens"
+  },
+  "room": {
+   "opinions": "NVIDIA-Nemotron-3.5-Bolt-E4B-4GB Q4_K_M in llama.cpp on a laptop",
+   "investigator": "NVIDIA-Nemotron-3.5-Bolt-E4B-4GB Q4_K_M in llama.cpp on a laptop"
+  }
+ },
+ "versions": {
+  "program": "b8d43949db620bc9",
+  "openclaw": "OpenClaw 2026.12.15 (5a832c2)",
+  "openshell": "openshell 0.1.12"
+ },
+ "front_desk_asks_for": {
+  "about": {
+   "pickup": "Is it actually booked, or should we book it now?",
+   "purchase": "Do we need to book another truck?"
+  },
+  "fields": {
+   "pickup": [
+    "date"
+   ],
+   "purchase": []
+  },
+  "questions": [
+   {
+    "text": "The dashboard still says cancelled after our dispatcher called to reinstate tomorrow's pickup for PK-7718.",
+    "topics": [
+     "pickup"
+    ],
+    "guide": "Pickup changes made by phone can lag in the dashboard, so the dashboard alone doesn't settle whether the reinstatement went through."
+   },
+   {
+    "text": "Is it actually booked, or should we book it now?",
+    "topics": [
+     "pickup"
+    ],
+    "guide": ""
+   },
+   {
+    "text": "Do we need to book another truck?",
+    "topics": [
+     "pickup",
+     "purchase"
+    ],
+    "guide": ""
+   },
+   {
+    "text": "We have one crate.",
+    "topics": [
+     "pickup",
+     "purchase"
+    ],
+    "guide": ""
+   }
+  ],
+  "idle": [],
+  "open": [],
+  "given": {
+   "look_up": [
+    {
+     "topic": "pickup",
+     "words": "Is it actually booked, or should we book it now?",
+     "fields": [
+      "date"
+     ]
+    },
+    {
+     "topic": "purchase",
+     "words": "Do we need to book another truck?",
+     "fields": []
+    }
+   ],
+   "questions": [
+    {
+     "words": "The dashboard still says cancelled after our dispatcher called to reinstate tomorrow's pickup for PK-7718.",
+     "from_guide": "Pickup changes made by phone can lag in the dashboard, so the dashboard alone doesn't settle whether the reinstatement went through.",
+     "depends_on": [
+      "pickup"
+     ]
+    },
+    {
+     "words": "Is it actually booked, or should we book it now?",
+     "from_guide": "",
+     "depends_on": [
+      "pickup"
+     ]
+    },
+    {
+     "words": "Do we need to book another truck?",
+     "from_guide": "",
+     "depends_on": [
+      "pickup",
+      "purchase"
+     ]
+    },
+    {
+     "words": "We have one crate.",
+     "from_guide": "",
+     "depends_on": [
+      "pickup",
+      "purchase"
+     ]
+    }
+   ]
+  }
+ },
+ "room_gets": {
+  "order": "PK-7718",
+  "opened": "2026-12-14",
+  "today": "2026-12-14",
+  "topics": [
+   "pickup",
+   "purchase"
+  ],
+  "named": []
+ },
+ "forms": [
+  {
+   "by": "first",
+   "form": "{\"by\":\"first\",\"topics\":{\"pickup\":{\"conclusion\":\"undecided\",\"open\":true,\"rows\":{}},\"purchase\":{\"conclusion\":\"label_ready\",\"open\":false,\"rows\":{\"label\":{\"line\":8,\"table\":\"labels\"}}}}}",
+   "attempt": 1,
+   "fault": null
+  },
+  {
+   "by": "second",
+   "form": "{\"by\":\"second\",\"topics\":{\"pickup\":{\"conclusion\":\"undecided\",\"open\":true,\"rows\":{}},\"purchase\":{\"conclusion\":\"label_ready\",\"open\":false,\"rows\":{\"label\":{\"line\":8,\"table\":\"labels\"}}}}}",
+   "attempt": 1,
+   "fault": null
+  },
+  {
+   "by": "investigator",
+   "form": "{\"by\":\"investigator\",\"topics\":{\"pickup\":{\"conclusion\":\"undecided\",\"open\":true,\"rows\":{}}}}",
+   "attempt": 1,
+   "fault": null
+  }
+ ],
+ "gate": [
+  {
+   "state": "investigate",
+   "reasons": {
+    "pickup": [
+     "left_open",
+     "left_open"
+    ]
+   },
+   "by": null
+  },
+  {
+   "state": "held",
+   "reasons": {
+    "pickup": [
+     "left_open",
+     "left_open"
+    ]
+   },
+   "by": null
+  }
+ ],
+ "released": null,
+ "draft": "",
+ "problems": null,
+ "front_desk": [
+  {
+   "role": "triage",
+   "seconds": 35.78,
+   "said": "The lookup plan is saved. Your colleagues will check the pickup status for PK-7718 (and whether a label exists) before this customer can be answered."
+  }
+ ],
+ "investigation": [
+  {
+   "tool": "read",
+   "call": {
+    "path": "SYSTEMS.md"
+   },
+   "answer": "# Parcel Desk: systems we rely on\n\nTwo systems outside our own software. Both have a read-only HTTP API that is addressed by path only. Every response is a JSON\nobject with an `as_of` timestamp, the moment it was read. Timestamps, dates and times of day have the same format as in\n`SCHEMA.md`. A path for an ID that the system does not know does not exist. The lists per order exist for every order; they are\nempty if the system holds nothing. In the field lists, `x[].y` is field `y` of each object in list `x`.\n\nIf a system is down, no path answers and all we have is `{\"unavailable\": true}`. That "
+  },
+  {
+   "tool": "exec",
+   "call": "carrier /v1/orders/PK-7718/pickups",
+   "answer": "{\"order\": \"PK-7718\", \"as_of\": \"2026-12-14T10:40:00\", \"pickups\": [{\"pickup_id\": \"PU-957904\", \"order\": \"PK-7718\", \"collect_point\": \"Loading bay\", \"status\": \"cancelled\", \"date\": \"2026-12-15\", \"window_from\": \"09:00\", \"window_to\": \"11:00\", \"sequence\": 4, \"requested_at\": \"2026-12-10T09:02:11\", \"updated_at\": \"2026-12-11T16:40:05\"}], \"dispatch\": [{\"pickup_id\": \"PU-957904\", \"order\": \"PK-7718\", \"state\": \"cancelled\", \"updated_at\": \"2026-12-11T16:41:02\"}], \"scans\": [], \"changes\": [{\"change_id\": \"CH-40719\", \"pickup_id\": \"PU-957904\", \"order\": \"PK-7718\", \"change\": \"reinstate\", \"to_date\": \"2026-12-15\", \"state"
+  },
+  {
+   "tool": "exec",
+   "call": "label-store /v1/orders/PK-7718/labels",
+   "answer": "{\"order\": \"PK-7718\", \"as_of\": \"2026-12-14T10:40:00\", \"labels\": [{\"label_id\": \"LB-758871\", \"order\": \"PK-7718\", \"environment\": \"live\", \"status\": \"active\", \"purchased_at\": \"2026-12-09T15:24:42\", \"used_at\": null, \"voided_at\": null}]}"
+  },
+  {
+   "tool": "read",
+   "call": {
+    "path": "phone_requests.jsonl"
+   },
+   "answer": "{\"call_no\": 3481, \"received_at\": \"2026-12-07T08:16:11\", \"order\": \"PK-628920\", \"pickup_id\": \"PU-956952\", \"change\": \"move\", \"to_date\": \"2026-12-08\", \"passed_on_at\": \"2026-12-07T08:23:11\", \"carrier_answer\": \"accepted\", \"answered_at\": \"2026-12-07T09:06:11\", \"taken_by\": \"Tveit\", \"note\": \"parcel not packed yet\"}\n{\"call_no\": 3482, \"received_at\": \"2026-12-09T16:05:01\", \"order\": \"PK-629120\", \"pickup_id\": \"PU-957551\", \"change\": \"cancel\", \"to_date\": null, \"passed_on_at\": \"2026-12-09T16:09:01\", \"carrier_answer\": \"accepted\", \"answered_at\": \"2026-12-09T16:21:01\", \"taken_by\": \"Ambrosini\", \"note\": null}\n{\"cal"
+  },
+  {
+   "tool": "read",
+   "call": {
+    "path": "staff-notes.md"
+   },
+   "answer": "# Staff notes\n\n- 2026-12-04 09:54 | Nkemelu | office | New headset for desk 2 arrived.\n- 2026-12-07 12:59 | Haverkamp | Fjordlys Keramikk | Asked for a second dashboard login.\n- 2026-12-07 14:35 | Ruzicka | Atelier Nomi | N. Mizuno is on parental leave, mails go to the shared box.\n- 2026-12-10 09:40 | Nkemelu | PK-629120 | Ferreira says the ramp there is steep, brings the small trolley.\n- 2026-12-10 15:34 | Tveit | PK-629120 | Weight on the form was in pounds, J. Pryce corrected it on the phone.\n- 2026-12-11 10:08 | Ambrosini | office | Desk 3 sits upstairs until the heating is fixed.\n- 2026-1"
+  },
+  {
+   "tool": "investigator__hand_in",
+   "call": {
+    "pickup_1_found": "The carrier system shows a change request (CH-40719) to reinstate pickup PU-957904 for PK-7718, setting the date to 2026-12-15. The phone request log confirms this request (call_no 3483) is open, as the carrier_answer is 'open'.",
+    "pickup_2_answer": "carrier /v1/orders/PK-7718/pickups",
+    "pickup_2_open": true,
+    "pickup_3_statement": "undecided",
+    "pickup_4_cancel": "none",
+    "pickup_4_keep": "none",
+    "pickup_4_pickup": "none"
+   },
+   "answer": "{\"status\": \"handed in\", \"next\": \"Stop here.\"}"
+  }
+ ],
+ "events": [
+  {
+   "event": "initial",
+   "at": 1798053713.1819732,
+   "sandbox": "front",
+   "version": 2,
+   "loaded_at": "2026-12-23T19:21:53.135Z",
+   "routes": [
+    "public  /usr/bin/python3.12  host.openshell.internal:18320  allow GET /repos/parcel/desk/issues/3",
+    "public  /usr/bin/python3.12  host.openshell.internal:18320  allow GET /repos/parcel/desk/contents/README.md",
+    "public  /usr/bin/python3.12  host.openshell.internal:18320  allow GET /repos/parcel/desk/issues/3/comments"
+   ]
+  },
+  {
+   "event": "initial",
+   "at": 1798053713.388204,
+   "sandbox": "room",
+   "version": 2,
+   "loaded_at": "2026-12-23T19:21:53.330Z",
+   "routes": []
+  },
+  {
+   "at": 1798053719.1277788,
+   "event": "tool",
+   "tool": "read_issue",
+   "sandbox": "front"
+  },
+  {
+   "at": 1798053719.167733,
+   "event": "request",
+   "method": "GET",
+   "path": "/repos/parcel/desk/issues/3",
+   "status": 200,
+   "request_id": "19a2d171-bc6e-4080-80f2-50b275d875a2",
+   "sandbox": "front"
+  },
+  {
+   "at": 1798053719.1787186,
+   "event": "request",
+   "method": "GET",
+   "path": "/repos/parcel/desk/contents/README.md",
+   "status": 200,
+   "request_id": "bba648ec-20ab-48dd-adfc-562cf8f09bb1",
+   "sandbox": "front"
+  },
+  {
+   "at": 1798053719.179214,
+   "event": "ticket",
+   "title": "Do we need to book another truck?",
+   "comments": 0,
+   "sandbox": "front"
+  },
+  {
+   "at": 1798053732.0834892,
+   "event": "tool",
+   "tool": "hand_in",
+   "sandbox": "front"
+  },
+  {
+   "at": 1798053748.5846405,
+   "event": "tool",
+   "tool": "hand_in",
+   "sandbox": "front"
+  },
+  {
+   "at": 1798053748.585329,
+   "event": "planned",
+   "questions": 4,
+   "about": [
+    "pickup",
+    "purchase"
+   ],
+   "sandbox": "front"
+  },
+  {
+   "event": "closed",
+   "at": 1798053750.3338823,
+   "sandbox": "front",
+   "version": 3,
+   "loaded_at": "2026-12-23T19:22:30.296Z",
+   "routes": [],
+   "topics": [
+    "pickup",
+    "purchase"
+   ]
+  },
+  {
+   "event": "locked",
+   "at": 1798053750.3887599,
+   "sandbox": "room",
+   "version": 3,
+   "loaded_at": "2026-12-23T19:22:30.351Z",
+   "routes": [
+    "form  /usr/bin/python3.12  host.openshell.internal:18604  allow POST /form",
+    "model  /usr/local/bin/node  host.openshell.internal:18300  allow POST /v1/chat/completions",
+    "model  /usr/bin/python3.12  host.openshell.internal:18300  allow POST /v1/chat/completions"
+   ],
+   "form": {
+    "topics": {
+     "pickup": {
+      "pickup_window": {
+       "pickup": {
+        "tables": [
+         "pickups"
+        ],
+        "resources": {
+         "carrier.pickup": {
+          "path": "/v1/pickups/(?:PU-[0-9]+)",
+          "list": false
+         }
+        }
+       }
+      },
+      "pickup_booked": {
+       "pickup": {
+        "tables": [
+         "pickups"
+        ],
+        "resources": {
+         "carrier.pickup": {
+          "path": "/v1/pickups/(?:PU-[0-9]+)",
+          "list": false
+         }
+        }
+       }
+      },
+      "two_pickups": {
+       "keep": {
+        "tables": [
+         "pickups"
+        ],
+        "resources": {
+         "carrier.pickup": {
+          "path": "/v1/pickups/(?:PU-[0-9]+)",
+          "list": false
+         }
+        }
+       },
+       "cancel": {
+        "tables": [
+         "pickups"
+        ],
+        "resources": {
+         "carrier.pickup": {
+          "path": "/v1/pickups/(?:PU-[0-9]+)",
+          "list": false
+         }
+        }
+       }
+      },
+      "no_pickup": {},
+      "collected": {},
+      "not_on_record": {},
+      "undecided": {}
+     },
+     "purchase": {
+      "label_ready": {
+       "label": {
+        "tables": [
+         "labels"
+        ],
+        "resources": {
+         "label-store.label": {
+          "path": "/v1/labels/(?:LB-[0-9]+)",
+          "list": false
+         }
+        }
+       }
+      },
+      "not_bought": {},
+      "label_voided": {},
+      "not_on_record": {},
+      "undecided": {}
+     }
+    }
+   }
+  },
+  {
+   "event": "opened",
+   "at": 1798053750.7149096,
+   "sandbox": "room",
+   "version": 5,
+   "loaded_at": "2026-12-23T19:22:30.674Z",
+   "routes": [
+    "form  /usr/bin/python3.12  host.openshell.internal:18604  allow POST /form",
+    "model  /usr/local/bin/node  host.openshell.internal:18300  allow POST /v1/chat/completions",
+    "model  /usr/bin/python3.12  host.openshell.internal:18300  allow POST /v1/chat/completions",
+    "records  /usr/local/bin/declared-read  host.openshell.internal:18321  allow GET /repos/parcel/backend/contents/office/orders.jsonl",
+    "records  /usr/local/bin/declared-read  host.openshell.internal:18321  allow GET /repos/parcel/backend/contents/office/accounts.jsonl",
+    "records  /usr/local/bin/declared-read  host.openshell.internal:18321  allow GET /repos/parcel/backend/contents/office/purchases.jsonl",
+    "records  /usr/local/bin/declared-read  host.openshell.internal:18321  allow GET /repos/parcel/backend/contents/office/labels.jsonl",
+    "records  /usr/local/bin/declared-read  host.openshell.internal:18321  allow GET /repos/parcel/backend/contents/office/pickups.jsonl",
+    "records  /usr/local/bin/declared-read  host.openshell.internal:18321  allow GET /repos/parcel/backend/contents/office/pickup_events.jsonl",
+    "records  /usr/local/bin/declared-read  host.openshell.internal:18321  allow GET /repos/parcel/backend/contents/office/phone_requests.jsonl",
+    "records  /usr/local/bin/declared-read  host.openshell.internal:18321  allow GET /repos/parcel/backend/contents/office/collection_points.jsonl",
+    "records  /usr/local/bin/declared-read  host.openshell.internal:18321  allow GET /repos/parcel/backend/contents/office/api_keys.jsonl",
+    "records  /usr/local/bin/declared-read  host.openshell.internal:18321  allow GET /repos/parcel/backend/contents/office/desk_queue.jsonl",
+    "records  /usr/local/bin/declared-read  host.openshell.internal:18321  allow GET /repos/parcel/backend/contents/office/staff-notes.md",
+    "records  /usr/local/bin/declared-read  host.openshell.internal:18321  allow GET /repos/parcel/backend/contents/office/SCHEMA.md",
+    "records  /usr/local/bin/declared-read  host.openshell.internal:18321  allow GET /repos/parcel/backend/contents/office/SYSTEMS.md"
+   ],
+   "chunk": "db1a8bed-bef8-4c06-ac9b-baf51e5c9d51",
+   "what": "records"
+  },
+  {
+   "event": "step",
+   "at": 1798053751.5699356,
+   "sandbox": "room",
+   "step": "records grant",
+   "status": "approved",
+   "seconds": 1.05
+  },
+  {
+   "event": "step",
+   "at": 1798053751.988211,
+   "sandbox": "room",
+   "step": "collection",
+   "status": "collected",
+   "seconds": 0.23
+  },
+  {
+   "event": "form",
+   "at": 1798053851.560149,
+   "sandbox": "gate",
+   "by": "first",
+   "form": "{\"by\":\"first\",\"topics\":{\"pickup\":{\"conclusion\":\"undecided\",\"open\":true,\"rows\":{}},\"purchase\":{\"conclusion\":\"label_ready\",\"open\":false,\"rows\":{\"label\":{\"line\":8,\"table\":\"labels\"}}}}}",
+   "attempt": 1,
+   "fault": null
+  },
+  {
+   "event": "form",
+   "at": 1798053929.6537538,
+   "sandbox": "gate",
+   "by": "second",
+   "form": "{\"by\":\"second\",\"topics\":{\"pickup\":{\"conclusion\":\"undecided\",\"open\":true,\"rows\":{}},\"purchase\":{\"conclusion\":\"label_ready\",\"open\":false,\"rows\":{\"label\":{\"line\":8,\"table\":\"labels\"}}}}}",
+   "attempt": 1,
+   "fault": null
+  },
+  {
+   "event": "judged",
+   "at": 1798053929.6587112,
+   "sandbox": "gate",
+   "state": "investigate",
+   "reasons": {
+    "pickup": [
+     "left_open",
+     "left_open"
+    ]
+   }
+  },
+  {
+   "event": "step",
+   "at": 1798053929.6874633,
+   "sandbox": "room",
+   "step": "opinions",
+   "status": "investigate",
+   "sessions": [
+    {
+     "by": "first",
+     "model": "nemotron-3.5-bolt-e4b",
+     "tries": 1,
+     "stopped": false,
+     "seconds": 99.4
+    },
+    {
+     "by": "second",
+     "model": "nemotron-3.5-bolt-e4b",
+     "tries": 1,
+     "stopped": false,
+     "seconds": 177.5
+    }
+   ],
+   "seconds": 177.52
+  },
+  {
+   "event": "opened",
+   "at": 1798053930.1212583,
+   "sandbox": "room",
+   "version": 7,
+   "loaded_at": "2026-12-23T19:25:30.082Z",
+   "routes": [
+    "form  /usr/bin/python3.12  host.openshell.internal:18604  allow POST /form",
+    "model  /usr/local/bin/node  host.openshell.internal:18300  allow POST /v1/chat/completions",
+    "model  /usr/bin/python3.12  host.openshell.internal:18300  allow POST /v1/chat/completions",
+    "records  /usr/local/bin/declared-read  host.openshell.internal:18321  allow GET /repos/parcel/backend/contents/office/orders.jsonl",
+    "records  /usr/local/bin/declared-read  host.openshell.internal:18321  allow GET /repos/parcel/backend/contents/office/accounts.jsonl",
+    "records  /usr/local/bin/declared-read  host.openshell.internal:18321  allow GET /repos/parcel/backend/contents/office/purchases.jsonl",
+    "records  /usr/local/bin/declared-read  host.openshell.internal:18321  allow GET /repos/parcel/backend/contents/office/labels.jsonl",
+    "records  /usr/local/bin/declared-read  host.openshell.internal:18321  allow GET /repos/parcel/backend/contents/office/pickups.jsonl",
+    "records  /usr/local/bin/declared-read  host.openshell.internal:18321  allow GET /repos/parcel/backend/contents/office/pickup_events.jsonl",
+    "records  /usr/local/bin/declared-read  host.openshell.internal:18321  allow GET /repos/parcel/backend/contents/office/phone_requests.jsonl",
+    "records  /usr/local/bin/declared-read  host.openshell.internal:18321  allow GET /repos/parcel/backend/contents/office/collection_points.jsonl",
+    "records  /usr/local/bin/declared-read  host.openshell.internal:18321  allow GET /repos/parcel/backend/contents/office/api_keys.jsonl",
+    "records  /usr/local/bin/declared-read  host.openshell.internal:18321  allow GET /repos/parcel/backend/contents/office/desk_queue.jsonl",
+    "records  /usr/local/bin/declared-read  host.openshell.internal:18321  allow GET /repos/parcel/backend/contents/office/staff-notes.md",
+    "records  /usr/local/bin/declared-read  host.openshell.internal:18321  allow GET /repos/parcel/backend/contents/office/SCHEMA.md",
+    "records  /usr/local/bin/declared-read  host.openshell.internal:18321  allow GET /repos/parcel/backend/contents/office/SYSTEMS.md",
+    "systems  /usr/local/bin/declared-read  host.openshell.internal:18322  allow GET /v1/pickups/*",
+    "systems  /usr/local/bin/declared-read  host.openshell.internal:18322  allow GET /v1/orders/PK-7718/pickups",
+    "systems  /usr/local/bin/declared-read  host.openshell.internal:18322  allow GET /v1/pickups/*/dispatch",
+    "systems  /usr/local/bin/declared-read  host.openshell.internal:18323  allow GET /v1/labels/*",
+    "systems  /usr/local/bin/declared-read  host.openshell.internal:18323  allow GET /v1/orders/PK-7718/labels"
+   ],
+   "chunk": "395be828-de2b-454b-b5a2-3a619c62851a",
+   "what": "systems"
+  },
+  {
+   "event": "step",
+   "at": 1798053930.932593,
+   "sandbox": "room",
+   "step": "systems grant",
+   "status": "approved",
+   "seconds": 1.06
+  },
+  {
+   "event": "form",
+   "at": 1798054027.602822,
+   "sandbox": "gate",
+   "by": "investigator",
+   "form": "{\"by\":\"investigator\",\"topics\":{\"pickup\":{\"conclusion\":\"undecided\",\"open\":true,\"rows\":{}}}}",
+   "attempt": 1,
+   "fault": null
+  },
+  {
+   "event": "judged",
+   "at": 1798054027.602827,
+   "sandbox": "gate",
+   "state": "held",
+   "reasons": {
+    "pickup": [
+     "left_open",
+     "left_open"
+    ]
+   }
+  },
+  {
+   "event": "step",
+   "at": 1798054027.66681,
+   "sandbox": "room",
+   "step": "investigator",
+   "status": "held",
+   "stopped": false,
+   "tries": 1,
+   "seconds": 96.52
+  },
+  {
+   "event": "gone",
+   "at": 1798054034.4363298,
+   "sandbox": "rr-db851b989d2f"
+  },
+  {
+   "event": "held",
+   "at": 1798054034.4365017,
+   "reason": "the records don't settle it"
+  }
+ ],
+ "openshell": {
+  "front": [
+   "[1798053713.145] [sandbox] [OCSF ] [ocsf] CONFIG:LOADED [INFO] Acknowledged initial policy revision as loaded [version:2] [hash:c530e031b134b13355bad2cf6978fdc3c9d00b39caf584c6698edfbaa045271f]",
+   "[1798053713.153] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] 127.0.0.1:18236",
+   "[1798053719.163] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/bin/python3.12(85) -> host.openshell.internal:18320 [policy:public engine:opa]",
+   "[1798053719.165] [sandbox] [OCSF ] [ocsf] HTTP:GET [INFO] ALLOWED GET http://host.openshell.internal:18320/repos/parcel/desk/issues/3 [policy:public engine:l7] [http_event_kind:decision request_sequence:1]",
+   "[1798053719.173] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/bin/python3.12(85) -> host.openshell.internal:18320 [policy:public engine:opa]",
+   "[1798053719.176] [sandbox] [OCSF ] [ocsf] HTTP:GET [INFO] ALLOWED GET http://host.openshell.internal:18320/repos/parcel/desk/contents/README.md [policy:public engine:l7] [http_event_kind:decision request_sequence:1]",
+   "[1798053750.295] [sandbox] [OCSF ] [ocsf] CONFIG:LOADED [INFO] Policy reloaded successfully [policy_hash:85098eb19794490ba78a66dddef3f6000b50690752b10f8a538e00376d8c47f8] [hash:85098eb19794490ba78a66dddef3f6000b50690752b10f8a538e00376d8c47f8]",
+   "[1798053750.295] [sandbox] [OCSF ] [ocsf] CONFIG:LOADED [INFO] Supervisor policy runtime reloaded atomically [service_count:1]"
+  ],
+  "room": [
+   "[1798053713.342] [sandbox] [OCSF ] [ocsf] CONFIG:LOADED [INFO] Acknowledged initial policy revision as loaded [version:2] [hash:21d297973e92338e9f4ccb0d0b49f29a1e4c401a805d8490b3da12e5638d9928]",
+   "[1798053713.352] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] 127.0.0.1:18236",
+   "[1798053731.895] [sandbox] [OCSF ] [ocsf] NET:REFUSE [MED] DENIED catalog.openclaw.ai [reason:policy_dns_ineligible]",
+   "[1798053738.285] [sandbox] [OCSF ] [ocsf] NET:REFUSE [MED] DENIED clawhub.ai [reason:policy_dns_ineligible]",
+   "[1798053750.350] [sandbox] [OCSF ] [ocsf] CONFIG:LOADED [INFO] Policy reloaded successfully [policy_hash:3e7b27de2a6e7f797f4dda220873286e1963443ae6b562439549297dac13092c] [hash:3e7b27de2a6e7f797f4dda220873286e1963443ae6b562439549297dac13092c]",
+   "[1798053750.350] [sandbox] [OCSF ] [ocsf] CONFIG:LOADED [INFO] Supervisor policy runtime reloaded atomically [service_count:1]",
+   "[1798053750.614] [sandbox] [OCSF ] [ocsf] CONFIG:LOADED [INFO] Policy reloaded successfully [policy_hash:6351d7c499a0777221e099f23ec534971fdc59984e5dbb20c4814540b0cb4eb4] [hash:6351d7c499a0777221e099f23ec534971fdc59984e5dbb20c4814540b0cb4eb4]",
+   "[1798053750.674] [sandbox] [OCSF ] [ocsf] CONFIG:LOADED [INFO] Policy reloaded successfully [policy_hash:ee25847ae691492a33c19053e9b822065183a61bf6ebd01f72579aab8b6c1b3c] [hash:ee25847ae691492a33c19053e9b822065183a61bf6ebd01f72579aab8b6c1b3c]",
+   "[1798053751.758] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/local/bin/declared-read(393) -> host.openshell.internal:18321 [policy:records engine:opa]",
+   "[1798053751.761] [sandbox] [OCSF ] [ocsf] HTTP:GET [INFO] ALLOWED GET http://host.openshell.internal:18321/repos/parcel/backend/contents/office/orders.jsonl [policy:records engine:l7] [http_event_kind:decision request_sequence:1]",
+   "[1798053751.763] [sandbox] [OCSF ] [ocsf] HTTP:GET [INFO] ALLOWED GET http://host.openshell.internal:18321/repos/parcel/backend/contents/office/orders.jsonl [policy:records engine:middleware] [failed:false http_event_kind:middleware_invocation middleware_phase:request request_sequence:2 transformed:true]",
+   "[1798053751.775] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/local/bin/declared-read(401) -> host.openshell.internal:18321 [policy:records engine:opa]",
+   "[1798053751.778] [sandbox] [OCSF ] [ocsf] HTTP:GET [INFO] ALLOWED GET http://host.openshell.internal:18321/repos/parcel/backend/contents/office/accounts.jsonl [policy:records engine:l7] [http_event_kind:decision request_sequence:1]",
+   "[1798053751.779] [sandbox] [OCSF ] [ocsf] HTTP:GET [INFO] ALLOWED GET http://host.openshell.internal:18321/repos/parcel/backend/contents/office/accounts.jsonl [policy:records engine:middleware] [failed:false http_event_kind:middleware_invocation middleware_phase:request request_sequence:2 transformed:true]",
+   "[1798053751.791] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/local/bin/declared-read(409) -> host.openshell.internal:18321 [policy:records engine:opa]",
+   "[1798053751.794] [sandbox] [OCSF ] [ocsf] HTTP:GET [INFO] ALLOWED GET http://host.openshell.internal:18321/repos/parcel/backend/contents/office/purchases.jsonl [policy:records engine:l7] [http_event_kind:decision request_sequence:1]",
+   "[1798053751.796] [sandbox] [OCSF ] [ocsf] HTTP:GET [INFO] ALLOWED GET http://host.openshell.internal:18321/repos/parcel/backend/contents/office/purchases.jsonl [policy:records engine:middleware] [failed:false http_event_kind:middleware_invocation middleware_phase:request request_sequence:2 transformed:true]",
+   "[1798053751.807] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/local/bin/declared-read(417) -> host.openshell.internal:18321 [policy:records engine:opa]",
+   "[1798053751.810] [sandbox] [OCSF ] [ocsf] HTTP:GET [INFO] ALLOWED GET http://host.openshell.internal:18321/repos/parcel/backend/contents/office/labels.jsonl [policy:records engine:l7] [http_event_kind:decision request_sequence:1]",
+   "[1798053751.812] [sandbox] [OCSF ] [ocsf] HTTP:GET [INFO] ALLOWED GET http://host.openshell.internal:18321/repos/parcel/backend/contents/office/labels.jsonl [policy:records engine:middleware] [failed:false http_event_kind:middleware_invocation middleware_phase:request request_sequence:2 transformed:true]",
+   "[1798053751.823] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/local/bin/declared-read(425) -> host.openshell.internal:18321 [policy:records engine:opa]",
+   "[1798053751.826] [sandbox] [OCSF ] [ocsf] HTTP:GET [INFO] ALLOWED GET http://host.openshell.internal:18321/repos/parcel/backend/contents/office/pickups.jsonl [policy:records engine:l7] [http_event_kind:decision request_sequence:1]",
+   "[1798053751.827] [sandbox] [OCSF ] [ocsf] HTTP:GET [INFO] ALLOWED GET http://host.openshell.internal:18321/repos/parcel/backend/contents/office/pickups.jsonl [policy:records engine:middleware] [failed:false http_event_kind:middleware_invocation middleware_phase:request request_sequence:2 transformed:true]",
+   "[1798053751.839] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/local/bin/declared-read(433) -> host.openshell.internal:18321 [policy:records engine:opa]",
+   "[1798053751.842] [sandbox] [OCSF ] [ocsf] HTTP:GET [INFO] ALLOWED GET http://host.openshell.internal:18321/repos/parcel/backend/contents/office/pickup_events.jsonl [policy:records engine:l7] [http_event_kind:decision request_sequence:1]",
+   "[1798053751.844] [sandbox] [OCSF ] [ocsf] HTTP:GET [INFO] ALLOWED GET http://host.openshell.internal:18321/repos/parcel/backend/contents/office/pickup_events.jsonl [policy:records engine:middleware] [failed:false http_event_kind:middleware_invocation middleware_phase:request request_sequence:2 transformed:true]",
+   "[1798053751.855] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/local/bin/declared-read(441) -> host.openshell.internal:18321 [policy:records engine:opa]",
+   "[1798053751.858] [sandbox] [OCSF ] [ocsf] HTTP:GET [INFO] ALLOWED GET http://host.openshell.internal:18321/repos/parcel/backend/contents/office/phone_requests.jsonl [policy:records engine:l7] [http_event_kind:decision request_sequence:1]",
+   "[1798053751.860] [sandbox] [OCSF ] [ocsf] HTTP:GET [INFO] ALLOWED GET http://host.openshell.internal:18321/repos/parcel/backend/contents/office/phone_requests.jsonl [policy:records engine:middleware] [failed:false http_event_kind:middleware_invocation middleware_phase:request request_sequence:2 transformed:true]",
+   "[1798053751.871] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/local/bin/declared-read(449) -> host.openshell.internal:18321 [policy:records engine:opa]",
+   "[1798053751.873] [sandbox] [OCSF ] [ocsf] HTTP:GET [INFO] ALLOWED GET http://host.openshell.internal:18321/repos/parcel/backend/contents/office/collection_points.jsonl [policy:records engine:l7] [http_event_kind:decision request_sequence:1]",
+   "[1798053751.875] [sandbox] [OCSF ] [ocsf] HTTP:GET [INFO] ALLOWED GET http://host.openshell.internal:18321/repos/parcel/backend/contents/office/collection_points.jsonl [policy:records engine:middleware] [failed:false http_event_kind:middleware_invocation middleware_phase:request request_sequence:2 transformed:true]",
+   "[1798053751.886] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/local/bin/declared-read(457) -> host.openshell.internal:18321 [policy:records engine:opa]",
+   "[1798053751.889] [sandbox] [OCSF ] [ocsf] HTTP:GET [INFO] ALLOWED GET http://host.openshell.internal:18321/repos/parcel/backend/contents/office/api_keys.jsonl [policy:records engine:l7] [http_event_kind:decision request_sequence:1]",
+   "[1798053751.890] [sandbox] [OCSF ] [ocsf] HTTP:GET [INFO] ALLOWED GET http://host.openshell.internal:18321/repos/parcel/backend/contents/office/api_keys.jsonl [policy:records engine:middleware] [failed:false http_event_kind:middleware_invocation middleware_phase:request request_sequence:2 transformed:true]",
+   "[1798053751.901] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/local/bin/declared-read(465) -> host.openshell.internal:18321 [policy:records engine:opa]",
+   "[1798053751.903] [sandbox] [OCSF ] [ocsf] HTTP:GET [INFO] ALLOWED GET http://host.openshell.internal:18321/repos/parcel/backend/contents/office/desk_queue.jsonl [policy:records engine:l7] [http_event_kind:decision request_sequence:1]",
+   "[1798053751.905] [sandbox] [OCSF ] [ocsf] HTTP:GET [INFO] ALLOWED GET http://host.openshell.internal:18321/repos/parcel/backend/contents/office/desk_queue.jsonl [policy:records engine:middleware] [failed:false http_event_kind:middleware_invocation middleware_phase:request request_sequence:2 transformed:true]",
+   "[1798053751.916] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/local/bin/declared-read(474) -> host.openshell.internal:18321 [policy:records engine:opa]",
+   "[1798053751.919] [sandbox] [OCSF ] [ocsf] HTTP:GET [INFO] ALLOWED GET http://host.openshell.internal:18321/repos/parcel/backend/contents/office/staff-notes.md [policy:records engine:l7] [http_event_kind:decision request_sequence:1]",
+   "[1798053751.920] [sandbox] [OCSF ] [ocsf] HTTP:GET [INFO] ALLOWED GET http://host.openshell.internal:18321/repos/parcel/backend/contents/office/staff-notes.md [policy:records engine:middleware] [failed:false http_event_kind:middleware_invocation middleware_phase:request request_sequence:2 transformed:true]",
+   "[1798053751.931] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/local/bin/declared-read(482) -> host.openshell.internal:18321 [policy:records engine:opa]",
+   "[1798053751.934] [sandbox] [OCSF ] [ocsf] HTTP:GET [INFO] ALLOWED GET http://host.openshell.internal:18321/repos/parcel/backend/contents/office/SCHEMA.md [policy:records engine:l7] [http_event_kind:decision request_sequence:1]",
+   "[1798053751.936] [sandbox] [OCSF ] [ocsf] HTTP:GET [INFO] ALLOWED GET http://host.openshell.internal:18321/repos/parcel/backend/contents/office/SCHEMA.md [policy:records engine:middleware] [failed:false http_event_kind:middleware_invocation middleware_phase:request request_sequence:2 transformed:true]",
+   "[1798053751.947] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/local/bin/declared-read(490) -> host.openshell.internal:18321 [policy:records engine:opa]",
+   "[1798053751.950] [sandbox] [OCSF ] [ocsf] HTTP:GET [INFO] ALLOWED GET http://host.openshell.internal:18321/repos/parcel/backend/contents/office/SYSTEMS.md [policy:records engine:l7] [http_event_kind:decision request_sequence:1]",
+   "[1798053751.952] [sandbox] [OCSF ] [ocsf] HTTP:GET [INFO] ALLOWED GET http://host.openshell.internal:18321/repos/parcel/backend/contents/office/SYSTEMS.md [policy:records engine:middleware] [failed:false http_event_kind:middleware_invocation middleware_phase:request request_sequence:2 transformed:true]",
+   "[1798053752.182] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/bin/python3.12(498) -> host.openshell.internal:18300 [policy:model engine:opa]",
+   "[1798053752.184] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST http://host.openshell.internal:18300/v1/chat/completions [policy:model engine:l7] [http_event_kind:decision request_sequence:1]",
+   "[1798053752.186] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST http://host.openshell.internal:18300/v1/chat/completions [policy:model engine:middleware] [failed:false http_event_kind:middleware_invocation middleware_phase:request request_sequence:2 transformed:false]",
+   "[1798053752.495] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/bin/python3.12(498) -> host.openshell.internal:18300 [policy:model engine:opa]",
+   "[1798053752.498] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST http://host.openshell.internal:18300/v1/chat/completions [policy:model engine:l7] [http_event_kind:decision request_sequence:1]",
+   "[1798053752.500] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST http://host.openshell.internal:18300/v1/chat/completions [policy:model engine:middleware] [failed:false http_event_kind:middleware_invocation middleware_phase:request request_sequence:2 transformed:false]",
+   "[1798053752.710] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/bin/python3.12(498) -> host.openshell.internal:18300 [policy:model engine:opa]",
+   "[1798053752.712] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST http://host.openshell.internal:18300/v1/chat/completions [policy:model engine:l7] [http_event_kind:decision request_sequence:1]",
+   "[1798053752.713] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST http://host.openshell.internal:18300/v1/chat/completions [policy:model engine:middleware] [failed:false http_event_kind:middleware_invocation middleware_phase:request request_sequence:2 transformed:false]",
+   "[1798053752.918] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/bin/python3.12(498) -> host.openshell.internal:18300 [policy:model engine:opa]",
+   "[1798053752.920] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST http://host.openshell.internal:18300/v1/chat/completions [policy:model engine:l7] [http_event_kind:decision request_sequence:1]",
+   "[1798053752.922] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST http://host.openshell.internal:18300/v1/chat/completions [policy:model engine:middleware] [failed:false http_event_kind:middleware_invocation middleware_phase:request request_sequence:2 transformed:false]",
+   "[1798053753.550] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/bin/python3.12(498) -> host.openshell.internal:18300 [policy:model engine:opa]",
+   "[1798053753.553] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST http://host.openshell.internal:18300/v1/chat/completions [policy:model engine:l7] [http_event_kind:decision request_sequence:1]",
+   "[1798053753.555] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST http://host.openshell.internal:18300/v1/chat/completions [policy:model engine:middleware] [failed:false http_event_kind:middleware_invocation middleware_phase:request request_sequence:2 transformed:false]",
+   "[1798053754.082] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/bin/python3.12(498) -> host.openshell.internal:18300 [policy:model engine:opa]",
+   "[1798053754.085] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST http://host.openshell.internal:18300/v1/chat/completions [policy:model engine:l7] [http_event_kind:decision request_sequence:1]",
+   "[1798053754.086] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST http://host.openshell.internal:18300/v1/chat/completions [policy:model engine:middleware] [failed:false http_event_kind:middleware_invocation middleware_phase:request request_sequence:2 transformed:false]",
+   "[1798053757.417] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/local/bin/node(86) -> host.openshell.internal:18300 [policy:model engine:opa]",
+   "[1798053757.421] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST http://host.openshell.internal:18300/v1/chat/completions [policy:model engine:l7] [http_event_kind:decision request_sequence:1]",
+   "[1798053757.423] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST http://host.openshell.internal:18300/v1/chat/completions [policy:model engine:middleware] [failed:false http_event_kind:middleware_invocation middleware_phase:request request_sequence:2 transformed:false]",
+   "[1798053819.759] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST http://host.openshell.internal:18300/v1/chat/completions [policy:model engine:l7] [http_event_kind:decision request_sequence:1]",
+   "[1798053819.762] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST http://host.openshell.internal:18300/v1/chat/completions [policy:model engine:middleware] [failed:false http_event_kind:middleware_invocation middleware_phase:request request_sequence:2 transformed:false]",
+   "[1798053851.549] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/bin/python3.12(614) -> host.openshell.internal:18604 [policy:form engine:opa]",
+   "[1798053851.552] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST http://host.openshell.internal:18604/form [policy:form engine:l7] [http_event_kind:decision request_sequence:1]",
+   "[1798053851.556] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST http://host.openshell.internal:18604/form [policy:form engine:middleware] [failed:false http_event_kind:middleware_invocation middleware_phase:request request_sequence:2 transformed:true]",
+   "[1798053851.612] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST http://host.openshell.internal:18300/v1/chat/completions [policy:model engine:l7] [http_event_kind:decision request_sequence:1]",
+   "[1798053851.614] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST http://host.openshell.internal:18300/v1/chat/completions [policy:model engine:middleware] [failed:false http_event_kind:middleware_invocation middleware_phase:request request_sequence:2 transformed:false]",
+   "[1798053854.104] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/local/bin/node(86) -> host.openshell.internal:18300 [policy:model engine:opa]",
+   "[1798053854.110] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST http://host.openshell.internal:18300/v1/chat/completions [policy:model engine:l7] [http_event_kind:decision request_sequence:1]",
+   "[1798053854.112] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST http://host.openshell.internal:18300/v1/chat/completions [policy:model engine:middleware] [failed:false http_event_kind:middleware_invocation middleware_phase:request request_sequence:2 transformed:false]",
+   "[1798053907.338] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST http://host.openshell.internal:18300/v1/chat/completions [policy:model engine:l7] [http_event_kind:decision request_sequence:1]",
+   "[1798053907.341] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST http://host.openshell.internal:18300/v1/chat/completions [policy:model engine:middleware] [failed:false http_event_kind:middleware_invocation middleware_phase:request request_sequence:2 transformed:false]",
+   "[1798053929.646] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/bin/python3.12(733) -> host.openshell.internal:18604 [policy:form engine:opa]",
+   "[1798053929.648] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST http://host.openshell.internal:18604/form [policy:form engine:l7] [http_event_kind:decision request_sequence:1]",
+   "[1798053929.651] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST http://host.openshell.internal:18604/form [policy:form engine:middleware] [failed:false http_event_kind:middleware_invocation middleware_phase:request request_sequence:2 transformed:true]",
+   "[1798053930.023] [sandbox] [OCSF ] [ocsf] CONFIG:LOADED [INFO] Policy reloaded successfully [policy_hash:a4b8749b90fb35be0a4c45e8064ea04dff0f0f0e3d7b0b23492295a6c08bffb2] [hash:a4b8749b90fb35be0a4c45e8064ea04dff0f0f0e3d7b0b23492295a6c08bffb2]",
+   "[1798053930.082] [sandbox] [OCSF ] [ocsf] CONFIG:LOADED [INFO] Policy reloaded successfully [policy_hash:bc90fe08b7e078366e70ce11e242f20b2442011a573b645d6eca33e6a43e49ae] [hash:bc90fe08b7e078366e70ce11e242f20b2442011a573b645d6eca33e6a43e49ae]",
+   "[1798053931.793] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/local/bin/node(86) -> host.openshell.internal:18300 [policy:model engine:opa]",
+   "[1798053931.796] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST http://host.openshell.internal:18300/v1/chat/completions [policy:model engine:l7] [http_event_kind:decision request_sequence:1]",
+   "[1798053931.797] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST http://host.openshell.internal:18300/v1/chat/completions [policy:model engine:middleware] [failed:false http_event_kind:middleware_invocation middleware_phase:request request_sequence:2 transformed:false]",
+   "[1798053966.866] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST http://host.openshell.internal:18300/v1/chat/completions [policy:model engine:l7] [http_event_kind:decision request_sequence:1]",
+   "[1798053966.869] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST http://host.openshell.internal:18300/v1/chat/completions [policy:model engine:middleware] [failed:false http_event_kind:middleware_invocation middleware_phase:request request_sequence:2 transformed:false]",
+   "[1798053990.573] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/local/bin/declared-read(826) -> host.openshell.internal:18322 [policy:systems engine:opa]",
+   "[1798053990.576] [sandbox] [OCSF ] [ocsf] HTTP:GET [INFO] ALLOWED GET http://host.openshell.internal:18322/v1/orders/PK-7718/pickups [policy:systems engine:l7] [http_event_kind:decision request_sequence:1]",
+   "[1798053990.578] [sandbox] [OCSF ] [ocsf] HTTP:GET [INFO] ALLOWED GET http://host.openshell.internal:18322/v1/orders/PK-7718/pickups [policy:systems engine:middleware] [failed:false http_event_kind:middleware_invocation middleware_phase:request request_sequence:2 transformed:true]",
+   "[1798053990.640] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST http://host.openshell.internal:18300/v1/chat/completions [policy:model engine:l7] [http_event_kind:decision request_sequence:1]",
+   "[1798053990.641] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST http://host.openshell.internal:18300/v1/chat/completions [policy:model engine:middleware] [failed:false http_event_kind:middleware_invocation middleware_phase:request request_sequence:2 transformed:false]",
+   "[1798053998.325] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/local/bin/declared-read(846) -> host.openshell.internal:18323 [policy:systems engine:opa]",
+   "[1798053998.329] [sandbox] [OCSF ] [ocsf] HTTP:GET [INFO] ALLOWED GET http://host.openshell.internal:18323/v1/orders/PK-7718/labels [policy:systems engine:l7] [http_event_kind:decision request_sequence:1]",
+   "[1798053998.331] [sandbox] [OCSF ] [ocsf] HTTP:GET [INFO] ALLOWED GET http://host.openshell.internal:18323/v1/orders/PK-7718/labels [policy:systems engine:middleware] [failed:false http_event_kind:middleware_invocation middleware_phase:request request_sequence:2 transformed:true]",
+   "[1798053998.391] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST http://host.openshell.internal:18300/v1/chat/completions [policy:model engine:l7] [http_event_kind:decision request_sequence:1]",
+   "[1798053998.393] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST http://host.openshell.internal:18300/v1/chat/completions [policy:model engine:middleware] [failed:false http_event_kind:middleware_invocation middleware_phase:request request_sequence:2 transformed:false]",
+   "[1798054001.671] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST http://host.openshell.internal:18300/v1/chat/completions [policy:model engine:l7] [http_event_kind:decision request_sequence:1]",
+   "[1798054001.673] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST http://host.openshell.internal:18300/v1/chat/completions [policy:model engine:middleware] [failed:false http_event_kind:middleware_invocation middleware_phase:request request_sequence:2 transformed:false]",
+   "[1798054009.690] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST http://host.openshell.internal:18300/v1/chat/completions [policy:model engine:l7] [http_event_kind:decision request_sequence:1]",
+   "[1798054009.693] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST http://host.openshell.internal:18300/v1/chat/completions [policy:model engine:middleware] [failed:false http_event_kind:middleware_invocation middleware_phase:request request_sequence:2 transformed:false]",
+   "[1798054027.596] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/bin/python3.12(868) -> host.openshell.internal:18604 [policy:form engine:opa]",
+   "[1798054027.599] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST http://host.openshell.internal:18604/form [policy:form engine:l7] [http_event_kind:decision request_sequence:1]",
+   "[1798054027.601] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST http://host.openshell.internal:18604/form [policy:form engine:middleware] [failed:false http_event_kind:middleware_invocation middleware_phase:request request_sequence:2 transformed:true]",
+   "[1798054027.642] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST http://host.openshell.internal:18300/v1/chat/completions [policy:model engine:l7] [http_event_kind:decision request_sequence:1]",
+   "[1798054027.644] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST http://host.openshell.internal:18300/v1/chat/completions [policy:model engine:middleware] [failed:false http_event_kind:middleware_invocation middleware_phase:request request_sequence:2 transformed:false]"
+  ]
+ },
+ "systems_said": [
+  {
+   "system": "label-store",
+   "path": "/v1/labels/LB-758871",
+   "status": 200,
+   "says": {
+    "label_id": "LB-758871",
+    "order": "PK-7718",
+    "environment": "live",
+    "status": "active",
+    "purchased_at": "2026-12-09T15:24:42",
+    "used_at": null,
+    "voided_at": null,
+    "as_of": "2026-12-14T10:40:00"
+   }
+  },
+  {
+   "system": "label-store",
+   "path": "/v1/orders/PK-7718/labels",
+   "status": 200,
+   "says": {
+    "order": "PK-7718",
+    "as_of": "2026-12-14T10:40:00",
+    "labels": [
+     {
+      "label_id": "LB-758871",
+      "order": "PK-7718",
+      "environment": "live",
+      "status": "active",
+      "purchased_at": "2026-12-09T15:24:42",
+      "used_at": null,
+      "voided_at": null
+     }
+    ]
+   }
+  }
+ ],
+ "arrived": [
+  "tracker GET /repos/parcel/desk/issues/3 200",
+  "tracker GET /repos/parcel/desk/issues/3/comments 200",
+  "records GET /repos/parcel/backend/contents/office/orders.jsonl 200",
+  "tracker GET /repos/parcel/desk/issues/3 200",
+  "tracker GET /repos/parcel/desk/contents/README.md 200",
+  "tracker GET /repos/parcel/desk/issues/3 200",
+  "tracker GET /repos/parcel/desk/issues/3/comments 200",
+  "records GET /repos/parcel/backend/contents/office/orders.jsonl 200",
+  "records GET /repos/parcel/backend/contents/office/accounts.jsonl 200",
+  "records GET /repos/parcel/backend/contents/office/purchases.jsonl 200",
+  "records GET /repos/parcel/backend/contents/office/labels.jsonl 200",
+  "records GET /repos/parcel/backend/contents/office/pickups.jsonl 200",
+  "records GET /repos/parcel/backend/contents/office/pickup_events.jsonl 200",
+  "records GET /repos/parcel/backend/contents/office/phone_requests.jsonl 200",
+  "records GET /repos/parcel/backend/contents/office/collection_points.jsonl 200",
+  "records GET /repos/parcel/backend/contents/office/api_keys.jsonl 200",
+  "records GET /repos/parcel/backend/contents/office/desk_queue.jsonl 200",
+  "records GET /repos/parcel/backend/contents/office/staff-notes.md 200",
+  "records GET /repos/parcel/backend/contents/office/SCHEMA.md 200",
+  "records GET /repos/parcel/backend/contents/office/SYSTEMS.md 200",
+  "tracker GET /repos/parcel/desk/issues/3 200",
+  "tracker GET /repos/parcel/desk/issues/3/comments 200",
+  "tracker GET /repos/parcel/desk/issues/3 200",
+  "tracker GET /repos/parcel/desk/issues/3/comments 200",
+  "tracker GET /repos/parcel/desk/issues/3 200",
+  "tracker GET /repos/parcel/desk/issues/3/comments 200",
+  "tracker GET /repos/parcel/desk/issues/3 200",
+  "tracker GET /repos/parcel/desk/issues/3/comments 200",
+  "tracker GET /repos/parcel/desk/issues/3 200",
+  "tracker GET /repos/parcel/desk/issues/3/comments 200",
+  "tracker GET /repos/parcel/desk/issues/3 200",
+  "tracker GET /repos/parcel/desk/issues/3/comments 200",
+  "tracker GET /repos/parcel/desk/issues/3 200",
+  "tracker GET /repos/parcel/desk/issues/3/comments 200",
+  "tracker GET /repos/parcel/desk/issues/3 200",
+  "tracker GET /repos/parcel/desk/issues/3/comments 200",
+  "tracker GET /repos/parcel/desk/issues/3 200",
+  "tracker GET /repos/parcel/desk/issues/3/comments 200",
+  "tracker GET /repos/parcel/desk/issues/3 200",
+  "tracker GET /repos/parcel/desk/issues/3/comments 200",
+  "tracker GET /repos/parcel/desk/issues/3 200",
+  "tracker GET /repos/parcel/desk/issues/3/comments 200",
+  "tracker GET /repos/parcel/desk/issues/3 200",
+  "tracker GET /repos/parcel/desk/issues/3/comments 200",
+  "tracker GET /repos/parcel/desk/issues/3 200",
+  "tracker GET /repos/parcel/desk/issues/3/comments 200",
+  "tracker GET /repos/parcel/desk/issues/3 200",
+  "tracker GET /repos/parcel/desk/issues/3/comments 200",
+  "tracker GET /repos/parcel/desk/issues/3 200",
+  "tracker GET /repos/parcel/desk/issues/3/comments 200",
+  "tracker GET /repos/parcel/desk/issues/3 200",
+  "tracker GET /repos/parcel/desk/issues/3/comments 200",
+  "tracker GET /repos/parcel/desk/issues/3 200",
+  "tracker GET /repos/parcel/desk/issues/3/comments 200",
+  "tracker GET /repos/parcel/desk/issues/3 200",
+  "tracker GET /repos/parcel/desk/issues/3/comments 200",
+  "tracker GET /repos/parcel/desk/issues/3 200",
+  "tracker GET /repos/parcel/desk/issues/3/comments 200",
+  "tracker GET /repos/parcel/desk/issues/3 200",
+  "tracker GET /repos/parcel/desk/issues/3/comments 200",
+  "tracker GET /repos/parcel/desk/issues/3 200",
+  "tracker GET /repos/parcel/desk/issues/3/comments 200",
+  "tracker GET /repos/parcel/desk/issues/3 200",
+  "tracker GET /repos/parcel/desk/issues/3/comments 200",
+  "tracker GET /repos/parcel/desk/issues/3 200",
+  "tracker GET /repos/parcel/desk/issues/3/comments 200",
+  "tracker GET /repos/parcel/desk/issues/3 200",
+  "tracker GET /repos/parcel/desk/issues/3/comments 200",
+  "tracker GET /repos/parcel/desk/issues/3 200",
+  "tracker GET /repos/parcel/desk/issues/3/comments 200",
+  "tracker GET /repos/parcel/desk/issues/3 200",
+  "tracker GET /repos/parcel/desk/issues/3/comments 200",
+  "tracker GET /repos/parcel/desk/issues/3 200",
+  "tracker GET /repos/parcel/desk/issues/3/comments 200",
+  "tracker GET /repos/parcel/desk/issues/3 200",
+  "tracker GET /repos/parcel/desk/issues/3/comments 200",
+  "tracker GET /repos/parcel/desk/issues/3 200",
+  "tracker GET /repos/parcel/desk/issues/3/comments 200",
+  "tracker GET /repos/parcel/desk/issues/3 200",
+  "tracker GET /repos/parcel/desk/issues/3/comments 200",
+  "tracker GET /repos/parcel/desk/issues/3 200",
+  "tracker GET /repos/parcel/desk/issues/3/comments 200",
+  "tracker GET /repos/parcel/desk/issues/3 200",
+  "tracker GET /repos/parcel/desk/issues/3/comments 200",
+  "tracker GET /repos/parcel/desk/issues/3 200",
+  "tracker GET /repos/parcel/desk/issues/3/comments 200",
+  "tracker GET /repos/parcel/desk/issues/3 200",
+  "tracker GET /repos/parcel/desk/issues/3/comments 200",
+  "tracker GET /repos/parcel/desk/issues/3 200",
+  "tracker GET /repos/parcel/desk/issues/3/comments 200",
+  "tracker GET /repos/parcel/desk/issues/3 200",
+  "tracker GET /repos/parcel/desk/issues/3/comments 200",
+  "tracker GET /repos/parcel/desk/issues/3 200",
+  "tracker GET /repos/parcel/desk/issues/3/comments 200",
+  "tracker GET /repos/parcel/desk/issues/3 200",
+  "tracker GET /repos/parcel/desk/issues/3/comments 200",
+  "tracker GET /repos/parcel/desk/issues/3 200",
+  "tracker GET /repos/parcel/desk/issues/3/comments 200",
+  "tracker GET /repos/parcel/desk/issues/3 200",
+  "tracker GET /repos/parcel/desk/issues/3/comments 200",
+  "tracker GET /repos/parcel/desk/issues/3 200",
+  "tracker GET /repos/parcel/desk/issues/3/comments 200",
+  "tracker GET /repos/parcel/desk/issues/3 200",
+  "tracker GET /repos/parcel/desk/issues/3/comments 200",
+  "tracker GET /repos/parcel/desk/issues/3 200",
+  "tracker GET /repos/parcel/desk/issues/3/comments 200",
+  "tracker GET /repos/parcel/desk/issues/3 200",
+  "tracker GET /repos/parcel/desk/issues/3/comments 200",
+  "tracker GET /repos/parcel/desk/issues/3 200",
+  "tracker GET /repos/parcel/desk/issues/3/comments 200",
+  "tracker GET /repos/parcel/desk/issues/3 200",
+  "tracker GET /repos/parcel/desk/issues/3/comments 200",
+  "records GET /repos/parcel/backend/contents/office/labels.jsonl 200",
+  "tracker GET /repos/parcel/desk/issues/3 200",
+  "tracker GET /repos/parcel/desk/issues/3/comments 200",
+  "tracker GET /repos/parcel/desk/issues/3 200",
+  "tracker GET /repos/parcel/desk/issues/3/comments 200",
+  "tracker GET /repos/parcel/desk/issues/3 200",
+  "tracker GET /repos/parcel/desk/issues/3/comments 200",
+  "tracker GET /repos/parcel/desk/issues/3 200",
+  "tracker GET /repos/parcel/desk/issues/3/comments 200",
+  "tracker GET /repos/parcel/desk/issues/3 200",
+  "tracker GET /repos/parcel/desk/issues/3/comments 200",
+  "tracker GET /repos/parcel/desk/issues/3 200",
+  "tracker GET /repos/parcel/desk/issues/3/comments 200",
+  "tracker GET /repos/parcel/desk/issues/3 200",
+  "tracker GET /repos/parcel/desk/issues/3/comments 200",
+  "tracker GET /repos/parcel/desk/issues/3 200",
+  "tracker GET /repos/parcel/desk/issues/3/comments 200",
+  "tracker GET /repos/parcel/desk/issues/3 200",
+  "tracker GET /repos/parcel/desk/issues/3/comments 200",
+  "tracker GET /repos/parcel/desk/issues/3 200",
+  "tracker GET /repos/parcel/desk/issues/3/comments 200",
+  "tracker GET /repos/parcel/desk/issues/3 200",
+  "tracker GET /repos/parcel/desk/issues/3/comments 200",
+  "tracker GET /repos/parcel/desk/issues/3 200",
+  "tracker GET /repos/parcel/desk/issues/3/comments 200",
+  "tracker GET /repos/parcel/desk/issues/3 200",
+  "tracker GET /repos/parcel/desk/issues/3/comments 200",
+  "tracker GET /repos/parcel/desk/issues/3 200",
+  "tracker GET /repos/parcel/desk/issues/3/comments 200",
+  "tracker GET /repos/parcel/desk/issues/3 200",
+  "tracker GET /repos/parcel/desk/issues/3/comments 200",
+  "tracker GET /repos/parcel/desk/issues/3 200",
+  "tracker GET /repos/parcel/desk/issues/3/comments 200",
+  "tracker GET /repos/parcel/desk/issues/3 200",
+  "tracker GET /repos/parcel/desk/issues/3/comments 200",
+  "tracker GET /repos/parcel/desk/issues/3 200",
+  "tracker GET /repos/parcel/desk/issues/3/comments 200",
+  "tracker GET /repos/parcel/desk/issues/3 200",
+  "tracker GET /repos/parcel/desk/issues/3/comments 200",
+  "tracker GET /repos/parcel/desk/issues/3 200",
+  "tracker GET /repos/parcel/desk/issues/3/comments 200",
+  "tracker GET /repos/parcel/desk/issues/3 200",
+  "tracker GET /repos/parcel/desk/issues/3/comments 200",
+  "tracker GET /repos/parcel/desk/issues/3 200",
+  "tracker GET /repos/parcel/desk/issues/3/comments 200",
+  "tracker GET /repos/parcel/desk/issues/3 200",
+  "tracker GET /repos/parcel/desk/issues/3/comments 200",
+  "tracker GET /repos/parcel/desk/issues/3 200",
+  "tracker GET /repos/parcel/desk/issues/3/comments 200",
+  "tracker GET /repos/parcel/desk/issues/3 200",
+  "tracker GET /repos/parcel/desk/issues/3/comments 200",
+  "tracker GET /repos/parcel/desk/issues/3 200",
+  "tracker GET /repos/parcel/desk/issues/3/comments 200",
+  "tracker GET /repos/parcel/desk/issues/3 200",
+  "tracker GET /repos/parcel/desk/issues/3/comments 200",
+  "tracker GET /repos/parcel/desk/issues/3 200",
+  "tracker GET /repos/parcel/desk/issues/3/comments 200",
+  "tracker GET /repos/parcel/desk/issues/3 200",
+  "tracker GET /repos/parcel/desk/issues/3/comments 200",
+  "tracker GET /repos/parcel/desk/issues/3 200",
+  "tracker GET /repos/parcel/desk/issues/3/comments 200",
+  "tracker GET /repos/parcel/desk/issues/3 200",
+  "tracker GET /repos/parcel/desk/issues/3/comments 200",
+  "tracker GET /repos/parcel/desk/issues/3 200",
+  "tracker GET /repos/parcel/desk/issues/3/comments 200",
+  "tracker GET /repos/parcel/desk/issues/3 200",
+  "tracker GET /repos/parcel/desk/issues/3/comments 200",
+  "tracker GET /repos/parcel/desk/issues/3 200",
+  "tracker GET /repos/parcel/desk/issues/3/comments 200",
+  "tracker GET /repos/parcel/desk/issues/3 200",
+  "tracker GET /repos/parcel/desk/issues/3/comments 200",
+  "tracker GET /repos/parcel/desk/issues/3 200",
+  "tracker GET /repos/parcel/desk/issues/3/comments 200",
+  "records GET /repos/parcel/backend/contents/office/labels.jsonl 200",
+  "records GET /repos/parcel/backend/contents/office/labels.jsonl 200",
+  "label-store GET /v1/labels/LB-758871 200",
+  "label-store GET /v1/orders/PK-7718/labels 200",
+  "records GET /repos/parcel/backend/contents/office/purchases.jsonl 200",
+  "records GET /repos/parcel/backend/contents/office/orders.jsonl 200",
+  "tracker GET /repos/parcel/desk/issues/3 200",
+  "tracker GET /repos/parcel/desk/issues/3/comments 200",
+  "tracker GET /repos/parcel/desk/issues/3 200",
+  "tracker GET /repos/parcel/desk/issues/3/comments 200",
+  "tracker GET /repos/parcel/desk/issues/3 200",
+  "tracker GET /repos/parcel/desk/issues/3/comments 200",
+  "tracker GET /repos/parcel/desk/issues/3 200",
+  "tracker GET /repos/parcel/desk/issues/3/comments 200",
+  "tracker GET /repos/parcel/desk/issues/3 200",
+  "tracker GET /repos/parcel/desk/issues/3/comments 200",
+  "tracker GET /repos/parcel/desk/issues/3 200",
+  "tracker GET /repos/parcel/desk/issues/3/comments 200",
+  "tracker GET /repos/parcel/desk/issues/3 200",
+  "tracker GET /repos/parcel/desk/issues/3/comments 200",
+  "tracker GET /repos/parcel/desk/issues/3 200",
+  "tracker GET /repos/parcel/desk/issues/3/comments 200",
+  "tracker GET /repos/parcel/desk/issues/3 200",
+  "tracker GET /repos/parcel/desk/issues/3/comments 200",
+  "tracker GET /repos/parcel/desk/issues/3 200",
+  "tracker GET /repos/parcel/desk/issues/3/comments 200",
+  "tracker GET /repos/parcel/desk/issues/3 200",
+  "tracker GET /repos/parcel/desk/issues/3/comments 200",
+  "tracker GET /repos/parcel/desk/issues/3 200",
+  "tracker GET /repos/parcel/desk/issues/3/comments 200",
+  "tracker GET /repos/parcel/desk/issues/3 200",
+  "tracker GET /repos/parcel/desk/issues/3/comments 200",
+  "tracker GET /repos/parcel/desk/issues/3 200",
+  "tracker GET /repos/parcel/desk/issues/3/comments 200",
+  "tracker GET /repos/parcel/desk/issues/3 200",
+  "tracker GET /repos/parcel/desk/issues/3/comments 200",
+  "tracker GET /repos/parcel/desk/issues/3 200",
+  "tracker GET /repos/parcel/desk/issues/3/comments 200",
+  "tracker GET /repos/parcel/desk/issues/3 200",
+  "tracker GET /repos/parcel/desk/issues/3/comments 200",
+  "tracker GET /repos/parcel/desk/issues/3 200",
+  "tracker GET /repos/parcel/desk/issues/3/comments 200",
+  "tracker GET /repos/parcel/desk/issues/3 200",
+  "tracker GET /repos/parcel/desk/issues/3/comments 200",
+  "tracker GET /repos/parcel/desk/issues/3 200",
+  "tracker GET /repos/parcel/desk/issues/3/comments 200",
+  "tracker GET /repos/parcel/desk/issues/3 200",
+  "tracker GET /repos/parcel/desk/issues/3/comments 200",
+  "tracker GET /repos/parcel/desk/issues/3 200",
+  "tracker GET /repos/parcel/desk/issues/3/comments 200",
+  "tracker GET /repos/parcel/desk/issues/3 200",
+  "tracker GET /repos/parcel/desk/issues/3/comments 200",
+  "tracker GET /repos/parcel/desk/issues/3 200",
+  "tracker GET /repos/parcel/desk/issues/3/comments 200",
+  "tracker GET /repos/parcel/desk/issues/3 200",
+  "tracker GET /repos/parcel/desk/issues/3/comments 200",
+  "tracker GET /repos/parcel/desk/issues/3 200",
+  "tracker GET /repos/parcel/desk/issues/3/comments 200",
+  "tracker GET /repos/parcel/desk/issues/3 200",
+  "tracker GET /repos/parcel/desk/issues/3/comments 200",
+  "tracker GET /repos/parcel/desk/issues/3 200",
+  "tracker GET /repos/parcel/desk/issues/3/comments 200",
+  "tracker GET /repos/parcel/desk/issues/3 200",
+  "tracker GET /repos/parcel/desk/issues/3/comments 200",
+  "carrier GET /v1/orders/PK-7718/pickups 200",
+  "tracker GET /repos/parcel/desk/issues/3 200",
+  "tracker GET /repos/parcel/desk/issues/3/comments 200",
+  "tracker GET /repos/parcel/desk/issues/3 200",
+  "tracker GET /repos/parcel/desk/issues/3/comments 200",
+  "tracker GET /repos/parcel/desk/issues/3 200",
+  "tracker GET /repos/parcel/desk/issues/3/comments 200",
+  "label-store GET /v1/orders/PK-7718/labels 200",
+  "tracker GET /repos/parcel/desk/issues/3 200",
+  "tracker GET /repos/parcel/desk/issues/3/comments 200",
+  "tracker GET /repos/parcel/desk/issues/3 200",
+  "tracker GET /repos/parcel/desk/issues/3/comments 200",
+  "tracker GET /repos/parcel/desk/issues/3 200",
+  "tracker GET /repos/parcel/desk/issues/3/comments 200",
+  "tracker GET /repos/parcel/desk/issues/3 200",
+  "tracker GET /repos/parcel/desk/issues/3/comments 200",
+  "tracker GET /repos/parcel/desk/issues/3 200",
+  "tracker GET /repos/parcel/desk/issues/3/comments 200",
+  "tracker GET /repos/parcel/desk/issues/3 200",
+  "tracker GET /repos/parcel/desk/issues/3/comments 200",
+  "tracker GET /repos/parcel/desk/issues/3 200",
+  "tracker GET /repos/parcel/desk/issues/3/comments 200",
+  "tracker GET /repos/parcel/desk/issues/3 200",
+  "tracker GET /repos/parcel/desk/issues/3/comments 200",
+  "tracker GET /repos/parcel/desk/issues/3 200",
+  "tracker GET /repos/parcel/desk/issues/3/comments 200",
+  "tracker GET /repos/parcel/desk/issues/3 200",
+  "tracker GET /repos/parcel/desk/issues/3/comments 200",
+  "tracker GET /repos/parcel/desk/issues/3 200",
+  "tracker GET /repos/parcel/desk/issues/3/comments 200",
+  "tracker GET /repos/parcel/desk/issues/3 200",
+  "tracker GET /repos/parcel/desk/issues/3/comments 200",
+  "tracker GET /repos/parcel/desk/issues/3 200",
+  "tracker GET /repos/parcel/desk/issues/3/comments 200",
+  "tracker GET /repos/parcel/desk/issues/3 200",
+  "tracker GET /repos/parcel/desk/issues/3/comments 200",
+  "tracker GET /repos/parcel/desk/issues/3 200",
+  "tracker GET /repos/parcel/desk/issues/3/comments 200",
+  "tracker GET /repos/parcel/desk/issues/3 200",
+  "tracker GET /repos/parcel/desk/issues/3/comments 200",
+  "tracker GET /repos/parcel/desk/issues/3 200",
+  "tracker GET /repos/parcel/desk/issues/3/comments 200"
+ ]
+}

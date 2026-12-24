@@ -1,0 +1,848 @@
+{
+ "ticket": 2,
+ "way": "files-only",
+ "state": "posted",
+ "reply": "Everything in LK-730526 ships together in batch B146 on Thursday 15 October 2026, so the macro pad does not go out this Thursday. To get the macro pad this Thursday, place a separate order for it by Tuesday 29 September 2026 at 18:00, and cancel LK-730526 by Thursday 8 October 2026 at 18:00. Cancelling LK-730526 cancels the drum module too. After that deadline you can no longer cancel, and the order ships on the 15th.",
+ "reason": null,
+ "seconds": 202.27,
+ "stages": {
+  "gateway": 0.0,
+  "room sandbox": 2.24,
+  "front sandbox": 2.17,
+  "wait for OpenClaw": 1.2,
+  "OpenClaw in the room starts": 21.25,
+  "triage": 87.79,
+  "wait for the room": 0.0,
+  "lock": 0.12,
+  "records grant": 1.16,
+  "collection": 0.6,
+  "wait for OpenClaw in the room": 0.0,
+  "opinions": 22.7,
+  "room record": 0.24,
+  "write": 2.19,
+  "room deletion": 5.93,
+  "review": 79.74,
+  "revise": 3.53,
+  "wait for the room to close": 0.0,
+  "last look": 0.0,
+  "authorize": 0.06,
+  "post": 0.12
+ },
+ "models": {
+  "front": {
+   "triage": "deepseek-v4-pro, without thinking",
+   "writer": "deepseek-v4-pro, without thinking",
+   "reviewer": "deepseek-v4.1-flash, low effort"
+  },
+  "room": {
+   "opinions": "nvidia/nemotron-3.5-super-vl-120b-a12b on NVIDIA's API, without thinking",
+   "investigator": "nvidia/nemotron-3.5-super-vl-120b-a12b on NVIDIA's API, thinking, at most 700 tokens"
+  }
+ },
+ "versions": {
+  "program": "e0092174b6cd1afd",
+  "openclaw": "OpenClaw 2026.12.15 (5a832c2)",
+  "openshell": "openshell 0.1.12"
+ },
+ "front_desk_asks_for": {
+  "about": {
+   "shipment": "If not, what leaves on which day, and what is my real last moment to cancel?"
+  },
+  "fields": {
+   "shipment": []
+  },
+  "questions": [
+   {
+    "text": "Does my try-first-then-cancel plan work?",
+    "topics": [],
+    "guide": "No. An order that mixes in-stock and pre-order items ships everything together in the pre-order batch, so the macro pad will not ship on its own this Thursday. Pre-order cancellations close at 18:00 on the Thursday one week before the batch ships, so the Tuesday evening of the shipping week is already too late."
+   },
+   {
+    "text": "My plan: the macro pad goes out this Thursday, I build it, and if I don't enjoy it I cancel the rest on the Tuesday evening of the week the drum module ships.",
+    "topics": [],
+    "guide": ""
+   },
+   {
+    "text": "what leaves on which day",
+    "topics": [
+     "shipment"
+    ],
+    "guide": ""
+   },
+   {
+    "text": "what is my real last moment to cancel?",
+    "topics": [
+     "shipment"
+    ],
+    "guide": ""
+   },
+   {
+    "text": "I can't remember which batch the product page said.",
+    "topics": [
+     "shipment"
+    ],
+    "guide": ""
+   }
+  ],
+  "idle": [],
+  "open": [
+   "Does that work?"
+  ],
+  "given": {
+   "look_up": [
+    {
+     "topic": "shipment",
+     "words": "what leaves on which day, which batch is LK-730526 in, and what is my real last moment to cancel",
+     "fields": []
+    }
+   ],
+   "questions": [
+    {
+     "words": "Does my try-first-then-cancel plan work?",
+     "from_guide": "No. An order that mixes in-stock and pre-order items ships everything together in the pre-order batch, so the macro pad will not ship on its own this Thursday. Pre-order cancellations close at 18:00 on the Thursday one week before the batch ships, so the Tuesday evening of the shipping week is already too late.",
+     "depends_on": []
+    },
+    {
+     "words": "My plan: the macro pad goes out this Thursday, I build it, and if I don't enjoy it I cancel the rest on the Tuesday evening of the week the drum module ships.",
+     "from_guide": "",
+     "depends_on": []
+    },
+    {
+     "words": "what leaves on which day",
+     "from_guide": "",
+     "depends_on": [
+      "shipment"
+     ]
+    },
+    {
+     "words": "what is my real last moment to cancel?",
+     "from_guide": "",
+     "depends_on": [
+      "shipment"
+     ]
+    },
+    {
+     "words": "I can't remember which batch the product page said.",
+     "from_guide": "",
+     "depends_on": [
+      "shipment"
+     ]
+    }
+   ]
+  }
+ },
+ "room_gets": {
+  "order": "LK-730526",
+  "opened": "2026-09-28",
+  "today": "2026-09-28",
+  "topics": [
+   "shipment"
+  ],
+  "named": []
+ },
+ "forms": [
+  {
+   "by": "first",
+   "form": "{\"by\":\"first\",\"topics\":{\"shipment\":{\"conclusion\":\"preorder_waiting\",\"open\":false,\"rows\":{\"batch\":{\"line\":9,\"table\":\"batches\"},\"order\":{\"line\":35,\"table\":\"orders\"}}}}}",
+   "attempt": 1,
+   "fault": null
+  },
+  {
+   "by": "second",
+   "form": "{\"by\":\"second\",\"topics\":{\"shipment\":{\"conclusion\":\"preorder_waiting\",\"open\":false,\"rows\":{\"batch\":{\"line\":9,\"table\":\"batches\"},\"order\":{\"line\":35,\"table\":\"orders\"}}}}}",
+   "attempt": 1,
+   "fault": null
+  }
+ ],
+ "gate": [
+  {
+   "state": "released",
+   "reasons": {},
+   "by": "opinions"
+  }
+ ],
+ "released": {
+  "topics": {
+   "shipment": {
+    "conclusion": "preorder_waiting",
+    "values": {
+     "batch": "B146",
+     "ship_date": "2026-10-15"
+    },
+    "fields": {}
+   }
+  },
+  "by": "opinions"
+ },
+ "draft": null,
+ "problems": null,
+ "front_desk": [
+  {
+   "role": "triage",
+   "seconds": 79.38,
+   "said": "The issue text is dated 2026-09-28, with \"today\" also 2026-09-28. The customer placed a mixed order (in-stock macro pad + pre-order drum module) on 2026-09-26, pointing at LK-730526.\n\nKey guide rule: if an order mixes in-stock and pre-order items, everything ships together in the pre-order batch, and pre-order deadlines apply. So the customer's plan — macro pad goes out \"this Thursday\" — is wrong, because the whole thing ships with the pre-order batch.\n\nNow for the deadlines:\n- Pre-order cancellations close at 18:00 on the Thursday one week before the batch ships.\n- The customer wants their \"real last moment to cancel.\" That depends on the pre-order batch (which ship date / which Thursday), which the guide says is named on the product page. The customer can't remember which batch. So we need to look up the batch and its ship date.\n\nThe cancellation deadline is also tied to the ship date, so shipment lookup (batch + ship date) answers both \"does my plan work\" (it doesn't — everything ships together) and \"what is my real last moment to cancel.\"\n\nLet me sort out the questions:\n\n1. \"Does that work?\" (the try-then-cancel plan) — The guide itself answers this partially: mixed orders ship together in the pre-order batch. So the macro pad does NOT go out this Thursday. That part is from_guide. But whether the plan \"works\" in terms of cancel timing needs the ship date. Actually, the plan is: macro pad goes out Thursday, build it, cancel rest on Tuesday of the week drum ships. Since the guide says the macro pad will NOT go out Thursday (everything ships together in pre-order batch), the plan doesn't work for that reason alone, from the guide. So from_guide can answer: \"No — mixed orders ship together in the pre-order batch, so the macro pad won't ship this Thursday.\"\n\nWait, but let me think about whether the full answer is settled by the guide regardless of the order's status. The guide establishes: mixed in-stock + pre-order → everything ships together in pre-order batch. This is a rule, independent of the particular order. So \"does my plan work\" → \"No, because mixed orders ship together in the pre-order batch.\" That's from_guide.\n\n2. \"If not, what leaves on which day\" — this needs shipment lookup (batch and ship date). depends_on shipment.\n\n3. \"what is my real last moment to cancel?\" — For a pre-order, cancellation deadline is 18:00 on the Thursday one week before the batch ships. This depends on knowing the ship date → depends_on shipment.\n\n4. \"I can't remember which batch the product page said.\" — This needs shipment lookup (batch). It's essentially the same as \"what leaves on which day\" / what's the deadline. But it's a statement of not knowing → needs lookup.\n\nLet me combine. Questions line by line:\n\n- \"Does that work?\" — the plan. from_guide: \"No — an order mixing in-stock and pre-order ships together in the pre-order batch, so the macro pad won't ship this Thursday.\" Actually, does this settle even with knowing the batch? The core point: macro pad does NOT go out this Thursday. That's settled by the guide's rule about mixed orders. The \"cancel the rest on Tuesday of the week drum ships\" part — the actual deadline depends on batch. But the question \"does my plan work\" is answered \"no\" by the guide regardless. So from_guide answers it; depends_on empty? \n\nHmm, but the guide's rule is fixed: mixed orders ship together in pre-order batch. So \"does the macro pad go out this Thursday\" → no, regardless of batch. And \"can I cancel the rest Tuesday evening\" → for pre-order, cancellation closes at 18:00 Thursday one week before; Tuesday evening might be after that. But the specific date depends on the batch. However the question \"does my plan work\" → no, mostly answered by the mixed-order rule. I'll put from_guide with the mixed-order rule answer, depends_on empty? Or does it partially depend?\n\nLet me re-read the instructions: \"from_guide: try to answer it first... If that settles it whatever happened to the order, write the answer here. depends_on: only without an answer from the guide.\"\n\nThe plan \"does it work\" = no, because mixed orders ship together (guide rule). That settles it — the macro pad won't ship early regardless of batch. So from_guide answers it, depends_on empty.\n\n- \"what leaves on which day\" — depends on shipment (batch/ship date).\n\n- \"what is my real last moment to cancel?\" — depends on shipment (ship date determines the Thursday-one-week-before).\n\n- \"I can't remember which batch the product page said.\" — this is asking which batch → depends on shipment.\n\nNow, should \"what leaves on which day\" and \"which batch\" be separate questions? \"what leaves on which day\" and \"I can't remember which batch\" — the batch IS the answer to when it ships. They're closely related but distinct. Per instructions: \"Take what comes to the same only once.\"\n\n\"What leaves on which day\" = what ships and when. \"which batch\" = the batch number (which the customer forgot but needs to know deadline). These are somewhat the same lookup but different questions. Actually \"what is my real last moment to cancel\" and \"which batch\" — knowing the batch gives the ship date gives the deadline. Hmm.\n\nLet me be careful. The distinct concerns:\n1. Does the plan work? (No — mixed order rule)\n2. What leaves on which day? (shipment: ship date / batch)\n3. Real last moment to cancel (depends on ship date → shipment)\n4. Which batch was it? (shipment: batch)\n\nI think questions 2, 3, 4 all depend on shipment. Are 2 and 4 the same? \"what leaves on which day\" vs \"which batch\" — the customer wants to know the batch to compute the deadline. But \"what leaves on which day\" is about what ships (everything, together) and which day. Since guide says everything ships together, the \"what\" part is answered (everything). The \"on which day\" needs the batch/ship date.\n\nActually, I could merge \"what leaves on which day\" and \"which batch\" since both are about the ship date. But they're phrased as separate things. Let me keep them separate but note both depend on shipment.\n\nActually, re-reading: \"If not, what leaves on which day, and what is my real last moment to cancel? I can't remember which batch the product page said.\"\n\nThree things:\n- what leaves on which day (shipment)\n- my real last moment to cancel (shipment — because deadline = Thursday one week before ship)\n- which batch (shipment)\n\nFor the \"last moment to cancel,\" the rule is known (18:00 Thursday one week before batch ships), but the actual date depends on the batch/ship date → shipment.\n\nLet me finalize look_up:\n\nThe look_up should be the shipment topic with words \"what leaves on which day, what is the real last moment to cancel, which batch\" — but each topic gets its own words. Actually only one topic (shipment). The words should ask exactly this: what batch/ship date for LK-730526, so we can answer what ships on which day and the cancellation deadline.\n\nFor fields: the shipment lookup — do we need ship_date field? The deadline counting needs to know the ship date. The look_up topics have a `fields` that can include... actually for shipment topic, the fields enum in the schema only lists \"arrived_date\" and \"issued_date\" which are repair fields. For shipment, no fields listed. So leave fields empty.\n\nLook at the hand_in schema: fields items enum: [\"arrived_date\", \"issued_date\"]. Description says repair has issued_date, arrived_date. So shipment has no fields. Leave empty.\n\nSo look_up = [{\"topic\": \"shipment\", \"words\": \"what leaves on which day, and which batch LK-730526 is in so we know the cancellation deadline\", \"fields\": []}]\n\nWait, the words should be \"their own words that ask exactly this.\" Let me use the customer's words: \"what leaves on which day, and what is my real last moment to cancel (which batch)\". \n\nThe instruction: \"words: Their own words that ask exactly this.\" So use their words. I'll write something like \"What leaves on which day? Which batch is LK-730526 in, and what is my real last moment to cancel?\"\n\nSince only one topic (shipment), combine into one entry with words capturing all.\n\nLet me think about the questions more carefully, mapping words exactly.\n\nIssue body sentences:\n1. \"On 2026-09-26 I put a macro pad kit (in stock) and the drum voice module (pre-order) into one order, LK-730526.\" — this is context, not a question. But does it ask anything? No. It's background. Should it be a question entry? Per instructions: \"What do they ask, want, plan or worry about?\" This is just stating facts. Skip it.\n\n2. \"My plan: the macro pad goes out this Thursday, I build it, and if I don't enjoy it I cancel the rest on the Tuesday evening of the week the drum module ships.\" — this is the plan. A \"plan counts even without a question mark.\" So this is a question entry: the plan. from_guide: \"No — an order mixing in-stock and pre-order items ships together in the pre-order batch, so the macro pad won't go out this Thursday.\" Does that fully settle it? \n\nActually wait — does the guide settle the entire plan? The plan has two parts: (a) macro pad goes out this Thursday — settled: no, ships together. (b) cancel the rest on Tuesday evening of the week drum ships — the pre-order cancellation closes 18:00 Thursday one week before the batch ships. Whether Tuesday evening of the shipping week is a valid cancel time: it's AFTER the deadline (deadline is Thursday one week before). So the plan's cancel timing is also wrong, but the exact moment depends on the batch.\n\nHmm, actually the guide gives the rule: pre-order cancellations close at 18:00 Thursday one week before the batch ships. So the answer \"your real last moment to cancel is 18:00 Thursday one week before your batch ships\" is a rule, but the actual DATE depends on the batch/ship date → shipment.\n\nSo for the \"plan\" question, the from_guide can say the plan won't work and why (mixed order ships together). That's settled by the guide regardless of order state. depends_on empty? \n\nBut wait — the second half \"cancel on Tuesday evening of the week drum ships\" — the guide says cancellation closes Thursday one week before. So Tuesday of shipping week is already past the deadline. This is also a guide rule (independent of specific batch). So the whole plan is answerable from the guide: \"No. Mixed orders ship together in the pre-order batch (so the macro pad won't ship early), and pre-order cancellations close at 18:00 on the Thursday one week before the batch ships — Tuesday of shipping week is already too late.\"\n\nActually that fully answers \"does my plan work\" → No, with guide reasons. So from_guide answers, depends_on empty.\n\n3. \"Does that work?\" — this is redundant with #2 (the plan). Take what comes to the same only once. So merge: the plan and \"does that work\" are the same question. I'll use one entry.\n\n4. \"If not, what leaves on which day\" — depends_on shipment.\n\n5. \"and what is my real last moment to cancel?\" — depends_on shipment (the actual date).\n\n6. \"I can't remember which batch the product page said.\" — depends_on shipment (the batch number).\n\nNow, are #5 and #6 the same? \"real last moment to cancel\" needs the batch to compute the date. \"which batch\" is directly asking the batch. They're closely related but the customer asks both the batch name and the deadline. I could combine, but they're distinct needs. However \"Take what comes to the same only once\" — the batch and the deadline aren't the same thing. But actually, are there two separate lookups? No, both are shipment (batch + ship date). \n\nLet me think about whether to keep #4, #5, #6 as three separate entries or merge.\n\n#4 \"what leaves on which day\" — what ships and when. The \"what\" (everything) is from guide; the \"when\" is batch/ship date → shipment.\n#5 \"real last moment to cancel\" — date → shipment.\n#6 \"which batch\" — batch → shipment.\n\nI think these are genuinely three related but distinct asks. But per the guidance to be concise, I could note them. Actually let me keep them as separate entries since they're distinct questions, but all depend_on shipment.\n\nHmm, but could #4 \"what leaves on which day\" have a from_guide answer? The guide says \"everything ships together in the pre-order batch.\" So \"what leaves\" = everything (macro pad + drum module). But \"on which day\" = the batch's Thursday, which we don't know. So partially answered. The \"what\" is answered, the \"day\" isn't. Since the day is the key unknown, depends_on shipment. I'll leave from_guide empty (or note the \"everything together\" is already in the #2 answer).\n\nActually, let me reconsider #4. The customer asks \"what leaves on which day\". The guide already tells us \"what leaves\" = everything together (in the mixed-order rule). The \"which day\" needs the batch. Since the answer changes with shipment (which day), depends_on shipment.\n\nNow for the words — copy exactly and as short as they still make sense.\n\nQuestions:\n1. words: \"My plan: the macro pad goes out this Thursday, I build it, and if I don't enjoy it I cancel the rest on the Tuesday evening of the week the drum module ships. Does that work?\" — from_guide: answer. depends_on: []\n\nActually the \"does that work?\" appears as a separate sentence. Let me combine \"My plan: ... Does that work?\" Or keep the plan sentence and add answer.\n\nLet me structure:\n\nQ1: words \"My plan: the macro pad goes out this Thursday, I build it, and if I don't enjoy it I cancel the rest on the Tuesday evening of the week the drum module ships. Does that work?\"\nfrom_guide: \"No. An order mixing in-stock and pre-order items ships everything together in the pre-order batch, so the macro pad will not ship this Thursday, and pre-order cancellations close at 18:00 on the Thursday one week before the batch ships — Tuesday evening of the shipping week is already too late.\"\ndepends_on: []\n\nQ2: words \"what leaves on which day\"\nfrom_guide: \"\" (the which day needs batch) — actually \"what leaves\" = everything, but let me leave empty since the day is the issue. depends_on: [\"shipment\"]\n\nHmm wait, should I partially answer? The instruction says from_guide: \"What the guide and their own message already answer here.\" The guide answers \"everything ships together\" but not \"on which day\". The question \"what leaves on which day\" — the day part is unanswered. I'll put from_guide empty and depends_on shipment. Actually, I could note \"everything ships together\" but keep depends_on shipment since the day is unknown. I think leaving empty is cleaner because the core answer (which day) depends on shipment.\n\nActually let me reconsider — maybe I should provide from_guide \"Everything ships together in the pre-order batch\" and still depends_on [\"shipment\"] for the day. But the schema says depends_on should be \"only without an answer from the guide.\" Here there's a partial answer from guide but the day still needs shipment. This is ambiguous. I think the cleaner interpretation: \"what leaves on which day\" is fundamentally about the date, which needs shipment. Leave from_guide empty, depends_on [\"shipment\"].\n\nQ3: words \"what is my real last moment to cancel?\"\nfrom_guide: \"\" — the rule (18:00 Thursday one week before) is in the guide, but the actual date depends on the batch. Hmm. Actually, is the rule itself enough to answer \"your real last moment to cancel\"? Without the batch, you can only give the rule, not the date. The customer wants their actual last moment (a date). So depends_on shipment.\n\nBut wait — the guide DOES state the rule clearly: \"Cancellations and address changes close earlier: at 18:00 on the Thursday one week before the batch ships.\" So the customer could be told \"your last moment to cancel is 18:00 on the Thursday one week before your batch ships.\" That's the rule. But the customer's plan of \"Tuesday evening of the week drum ships\" — we can say \"no, it's Thursday one week before, not Tuesday of shipping week.\" The actual date still needs the batch.\n\nI think the actual date needs shipment. So depends_on [\"shipment\"], from_guide empty. But arguably from_guide could state the rule \"18:00 Thursday one week before the batch ships.\" Let me include a partial note? The instruction says from_guide is \"What the guide... already answer here.\" The guide answers the RULE here. But the customer wants their real last moment (specific date), which needs the batch.\n\nI'll put from_guide empty and depends_on shipment, since the specific date is what they need and it depends on the batch. Actually, hmm. Let me reconsider — I think it's more useful to note the rule in from_guide AND still depends_on shipment. But schema: \"depends_on: only without an answer from the guide.\" \n\nThe strict reading: if the guide provides an answer (the rule), then from_guide is filled and depends_on empty. But the rule alone isn't the complete answer to \"what is MY real last moment\" — they want a date.\n\nI'll go with: from_guide empty, depends_on [\"shipment\"], because to name their actual last moment (a calendar date, given their specific batch) requires knowing the batch/ship date. The rule is background already assumed.\n\nActually, let me reconsider once more. The customer's plan cancels \"Tuesday evening of the week the drum ships.\" The guide rule says cancellation closes Thursday one week before. So even the RULE tells us the Tuesday-of-shipping-week plan is wrong, and the correct moment is \"Thursday one week before.\" That's a guide-level correction. But to say WHICH Thursday (the date), we need the batch.\n\nI think there are two layers: (a) the rule correction (from guide), (b) the specific date (needs shipment). \n\nFor the purpose of this tool, I think the cleanest is:\n- Q3 \"what is my real last moment to cancel?\" → from_guide could carry the rule, but the specific date depends on shipment.\n\nGiven ambiguity, I'll put from_guide with the rule and depends_on with shipment? No — the schema says depends_on only without from_guide answer, but also says \"Name both if each has a part in it.\" Actually \"[depends_on] Name both if each has a part in it\" suggests you can name topics even with partial guide answers... no wait, that's about multiple topics.\n\nLet me re-read: \"depends_on: only without an answer from the guide, the topics that the answer changes with.\"\n\nSo depends_on is only for when the guide doesn't answer. If I think the guide partially answers but the date needs shipment, I should... hmm.\n\nI'll make a decision: \n- Q3 depends_on [\"shipment\"] with from_guide empty, because the actual \"real last moment\" (specific date) cannot be given from the guide alone — it needs the batch's ship date.\n\nQ4: words \"I can't remember which batch the product page said.\"\nfrom_guide: \"\" depends_on [\"shipment\"]\n\nActually Q3 and Q4 both are just shipment. And \"which batch\" is essentially the same info as \"what leaves on which day.\" \n\nLet me consider merging Q2, Q3, Q4. They're all \"I need to know my batch / ship date to answer when things ship and my cancellation deadline.\" But the instruction says list each question/ask separately. Q4 \"which batch\" and Q3 \"last moment to cancel\" are arguably the same underlying need but phrased distinctly.\n\nI'll keep them as three distinct entries but they're all shipment-dependent. Actually, is Q4 (\"which batch\") really a separate question from Q2 (\"what leaves on which day\")? \"Which batch\" → the batch number. \"What leaves on which day\" → ship date. Both = shipment. \n\nI think I can merge Q2 and Q4 into one: \"what leaves on which day ... which batch\" — but they're separate sentences in the issue. The instruction says \"Take what comes to the same only once.\" \"what leaves on which day\" and \"which batch\" come to the same thing (the ship date/batch). So merge them.\n\nFinal questions:\n1. Plan / does it work (from_guide answer, no depends)\n2. \"what leaves on which day? which batch\" → shipment\n3. \"what is my real last moment to cancel?\" → shipment\n\nHmm, but 2 and 3 are also both shipment. Two separate asks though: ship date vs cancel deadline. The deadline is derived from the ship date, but they're asking for different outputs. Keep both.\n\nActually, let me reconsider whether to merge all shipment-dependent asks. The final answer to the customer needs: batch, ship date, and the cancellation deadline (Thursday one week before). All from one shipment lookup. The questions entries should reflect distinct customer asks so the eventual reply-writer knows what to address. I'll keep:\n\n1. plan (from_guide)\n2. \"what leaves on which day, and which batch the product page said\" → shipment\n3. \"what is my real last moment to cancel?\" → shipment\n\nWait, but I should be careful about \"copy exactly and as short as they still make sense.\" Let me keep words minimal.\n\nLet me write final:\n\nlook_up:\n[{\"topic\": \"shipment\", \"words\": \"What leaves on which day, which batch is LK-730526 in, and what is my real last moment to cancel?\", \"fields\": []}]\n\nActually — the `words` should be \"their own words that ask exactly this.\" Let me craft from their words: \"what leaves on which day, which batch the product page said, and my real last moment to cancel.\" The deadline deadline is \"18:00 Thursday one week before the batch ships\" — the lookup needs to return the batch (and ship date). \n\nAlso should I include the ship_date in fields? The shipment fields enum doesn't have ship_date. The look_up topic \"shipment\" — looking at the schema, fields for shipment... the enum only lists \"arrived_date\" and \"issued_date\" which are for repair. So shipment has no fields. Leave empty.\n\nActually wait, let me look again at the ship statuses listed in hand_in description for shipment:\n- waiting_for_batch: \"in-stock order assigned to batch {batch}, due out on {ship_date}\"\n- preorder_waiting: \"pre-order assigned to batch {batch}, due out on {ship_date}\"\netc.\n\nSo the shipment lookup returns batch and ship_date automatically. No need for fields. The cancel deadline is computed from ship_date (Thursday one week before). So fields empty.\n\nNow the question: is this a pre-order? Yes, mixed order → pre-order batch rules. So the lookup will return \"pre-order assigned to batch X, due out on ship_date\". Good.\n\nLet me finalize the questions with proper words.\n\nQ1 words: \"My plan: the macro pad goes out this Thursday, I build it, and if I don't enjoy it I cancel the rest on the Tuesday evening of the week the drum module ships. Does that work?\"\n\nfrom_guide: \"No. An order that mixes in-stock and pre-order items ships everything together in the pre-order batch, so the macro pad will not ship on its own this Thursday. Pre-order cancellations also close at 18:00 on the Thursday one week before the batch ships, so the Tuesday of the shipping week is already too late.\"\n\ndepends_on: []\n\nWait — this from_guide is settling it regardless of batch. Good.\n\nQ2 words: \"what leaves on which day\" — and possibly \"I can't remember which batch the product page said.\"\n\nLet me phrase: \"If not, what leaves on which day?\" and separately \"I can't remember which batch the product page said.\" \n\nActually these come to the same lookup. Let me merge into one entry but with combined words? The instruction says copy exactly. I could keep them as two entries both depends_on shipment, or merge. \"Take what comes to the same only once\" — \"what leaves on which day\" (ship date) and \"which batch\" (batch) come to the same: the shipment batch/date. I'll merge into one entry.\n\nMerged words: \"what leaves on which day, and which batch the product page said\" — hmm that's a bit awkward. Alternatively keep two:\n\nActually, I'll keep them somewhat together since they're the same underlying need. Let me do:\n\nQ2: words \"what leaves on which day\" — depends_on shipment, from_guide \"\" (partially the \"what\" = everything together is guide, but the day is unknown)\n\nHmm, actually I realize I should give the \"everything ships together\" info somewhere. It's already in Q1's from_guide. So Q2 can just be about the day.\n\nLet me reconsider Q2's from_guide. The question \"what leaves on which day\" — the guide answers \"what leaves\" (everything together, in the pre-order batch). The \"which day\" needs shipment. Since I've already stated \"everything ships together\" in Q1, I'll leave Q2 from_guide empty and depends_on shipment (for the day).\n\nQ3: words \"what is my real last moment to cancel?\" — depends_on shipment, from_guide \"\".\n\nQ4: words \"I can't remember which batch the product page said\" — depends_on shipment.\n\nHmm, Q2 (what leaves on which day) and Q4 (which batch) — both shipment, both about the same date. I think \"what leaves on which day\" inherently requires knowing the batch. So Q4 is redundant with Q2. I'll merge Q2 and Q4: the customer is asking \"what ships on which day (I forgot which batch).\"\n\nActually, let me think about what's cleanest and most correct for the maintainer. The distinct things the reply must answer:\n1. Does the plan work? → No (guide).\n2. What actually ships, and on which day? → everything ships together, on the pre-order batch's Thursday = needs batch/ship date (shipment).\n3. Real last moment to cancel → 18:00 Thursday one week before = needs ship date (shipment).\n4. Which batch? → shipment (this is the input needed for 2 and 3).\n\nItems 2, 3, 4 all reduce to one shipment lookup. But as \"questions,\" I'll list them as separate customer asks since the reply-writer should address each. Actually, I think listing 3 entries (plan, what ships when + which batch, last moment to cancel) is reasonable. Let me merge \"what leaves on which day\" + \"which batch\" and keep \"last moment to cancel\" separate.\n\nFinal answer:\n\nlook_up:\n[{\"topic\": \"shipment\", \"words\": \"what leaves on which day, which batch is it, and what is my real last moment to cancel\", \"fields\": []}]\n\nWait, the words should be \"their own words that ask exactly this.\" Let me use their phrasing more directly. Combined across the shipment-related asks:\n\nwords: \"what leaves on which day, which batch the product page said, and what is my real last moment to cancel\"\n\nThat's three clauses. It's fine to have one topic entry covering all shipment-dependent asks. Actually, should I have separate topic entries? There's only one topic (shipment). Keep one entry.\n\nActually, I want to reconsider: is \"what leaves on which day\" asking about the macro pad specifically, or everything? The guide already answers \"everything ships together.\" The customer might benefit from knowing the macro pad ALSO doesn't ship this Thursday (it ships with everything in the pre-order batch). This is all covered by the shipment lookup returning the batch/ship date, plus the guide rule.\n\nLet me finalize.\n\nQuestions:\n1. words: \"My plan: the macro pad goes out this Thursday, I build it, and if I don't enjoy it I cancel the rest on the Tuesday evening of the week the drum module ships.\"\n   from_guide: \"No. An order that mixes in-stock and pre-order items ships everything together in the pre-order batch, so the macro pad will not go out this Thursday. Pre-order cancellations close at 18:00 on the Thursday one week before the batch ships, so the Tuesday evening of the shipping week is already too late.\"\n   depends_on: []\n\n   Also include \"Does that work?\" — merge: words could be the plan + \"Does that work?\". I'll include it.\n\n2. words: \"what leaves on which day\" (add \"I can't remember which batch the product page said\")\n   from_guide: \"\"\n   depends_on: [\"shipment\"]\n\n3. words: \"what is my real last moment to cancel?\"\n   from_guide: \"\"\n   depends_on: [\"shipment\"]\n\nHmm, I'll merge \"which batch\" into #2 since it's the same info. Actually, let me reconsider: \"what leaves on which day\" and \"which batch\" — \"which batch\" is literally the batch number, \"what leaves on which day\" is the ship date. The customer forgot the batch because they need it to know the deadline. But from the reply perspective, telling them the batch + ship date answers both. I'll keep them as two separate short entries but both depends_on shipment? Or merge.\n\nGiven \"take what comes to the same only once\" — the ship date and the batch come to the same (the pre-order batch). I'll merge into one entry:\n\nwords: \"what leaves on which day (I can't remember which batch the product page said)\"\n\nThat's a bit clunky. Let me just do:\n\n2. words: \"what leaves on which day\" — depends_on shipment\n3. words: \"I can't remember which batch the product page said.\" — depends_on shipment\n4. words: \"what is my real last moment to cancel?\" — depends_on shipment\n\nThree shipment entries. That's fine and explicit. The instruction says list what they ask, each as its own entry. \"I can't remember which batch\" is a separate informational need (they're asking us to tell them the batch). Keep it.\n\nActually, I think 3 entries is fine and more faithful. Let me go with that.\n\nFinal:\n\nlook_up:\n[{\"topic\": \"shipment\", \"words\": \"what leaves on which day, which batch it is, and what is my real last moment to cancel\", \"fields\": []}]\n\nHmm but should look_up words be a single ask? The example had one topic with words \"Is my bike R-12 ready?\" for repair. So words is a phrase. I'll write combined phrase.\n\nLet me settle the words: \"Which batch is LK-730526 in, what leaves on which day, and what is my real last moment to cancel?\"\n\nThat's clear and uses their words.\n\nfields: [] (shipment has no extra fields needed; batch and ship_date come automatically).\n\nNow finalize questions.\n\nQ1: words: \"My plan: the macro pad goes out this Thursday, I build it, and if I don't enjoy it I cancel the rest on the Tuesday evening of the week the drum module ships. Does that work?\"\nfrom_guide: \"No. An order that mixes in-stock and pre-order items ships everything together in the pre-order batch, so the macro pad will not ship this Thursday; pre-order cancellations close at 18:00 on the Thursday one week before the batch ships, so the Tuesday of the shipping week is already too late.\"\ndepends_on: []\n\nQ2: words: \"what leaves on which day\"\nfrom_guide: \"\"\ndepends_on: [\"shipment\"]\n\nQ3: words: \"what is my real last moment to cancel?\"\nfrom_guide: \"\"\ndepends_on: [\"shipment\"]\n\nQ4: words: \"I can't remember which batch the product page said.\"\nfrom_guide: \"\"\ndepends_on: [\"shipment\"]\n\nActually, Q3 \"what is my real last moment to cancel\" — could from_guide give the rule? The rule is \"18:00 Thursday one week before the batch ships.\" The specific date needs shipment. But actually the customer's plan says \"Tuesday evening of the week drum ships\" — that's wrong per guide (deadline is Thursday BEFORE). So from_guide could say: \"the deadline is 18:00 on the Thursday one week before the batch ships, not Tuesday of shipping week.\" But the actual date needs shipment.\n\nI'll keep Q3 from_guide empty with depends_on shipment, since to name their ACTUAL last moment (a date) needs the batch. The rule is already partly in Q1's answer. Actually, to be safe and useful, I could put a brief guide note in from_guide for Q3: \"Pre-order cancellations close at 18:00 on the Thursday one week before the batch ships.\" and still depends_on shipment for the date. But schema says depends_on \"only without an answer from the guide.\"\n\nI'll interpret strictly: since the specific date cannot come from the guide, and that's what \"my real last moment\" means to them, leave from_guide empty, depends_on shipment.\n\nHmm, but actually the phrase \"my real last moment to cancel\" — the guide gives the complete rule for computing it: 18:00 Thursday one week before the batch ships. If we know the batch (from shipment), we compute the date. The customer is essentially asking \"given my order, when is my deadline?\" That needs shipment.\n\nI think depends_on shipment is correct.\n\nLet me also double check: is there anything about \"the macro pad goes out this Thursday\" that needs shipment? The customer placed order 09-26 (Friday). Wait, orders placed by Tuesday 18:00 go into that week's batch. 09-26 is a Friday. So the macro pad, if it were in-stock-only, would go into next week's batch. But since it's mixed, it ships in the pre-order batch anyway. This is all covered by the guide rule. The \"this Thursday\" claim is just wrong because (a) mixed order, and (b) even in-stock, placed Friday 09-26 would miss... actually 09-26 is Friday, so \"this Thursday\" (10-02, if 09-26 is Friday) — the order was placed Friday so it'd go into the next week's Thursday batch. But this is over-thinking; the mixed-order rule already settles it.\n\nActually wait, let me reconsider the date. written_on 2026-09-28 is Monday? Let me check: 2026-09-28. What day of week? \n\n2026-09-26: let me figure. 2026-01-01 is a Thursday. Hmm, let me compute 2026-09-26 day of week.\n\nActually the runtime date is 2026-12-24 (Thursday, per Singapore... let me check). The issue says today 2026-09-28. The \"this Thursday\" would be ~10-01 or so.\n\nLet me compute: 2026-09-28. \nZeller or known anchor: 2026-01-01 = Thursday (I'll trust). Days from Jan 1 to Sep 28: Jan 31, Feb 28 (2026 not leap), Mar 31, Apr 30, May 31, Jun 30, Jul 31, Aug 31 = 243 days through Aug. Sep 28 = 243+28 = 271. Day 1 = Jan 1 = Thursday. Day 271 mod 7: 270 days after Jan 1. 270 mod 7 = 270 - 266 = 4. Thursday + 4 = Monday. So 2026-09-28 is Monday.\n\nSo order placed 09-26 = Saturday. \"This Thursday\" from Monday 09-28 = 10-01 (Thursday). Orders placed by Tuesday 18:00 (09-29) go into that week's batch. So even in-stock, the macro pad ordered Saturday 09-26 could go into this week's Thursday (10-01) batch. Hmm, so \"this Thursday\" isn't necessarily wrong timing-wise for in-stock. But it's wrong because mixed order → everything ships in pre-order batch.\n\nAnyway, the mixed-order rule is the key. The plan fails because everything ships together. Good.\n\nI'm confident. Let me also reconsider whether \"what leaves on which day\" is partly answerable: everything leaves together (macro pad + drum module). So \"what leaves\" = both items, together. \"which day\" = pre-order batch Thursday → shipment. So the answer to \"what leaves\" is guide (\"everything, together\"), but \"which day\" needs shipment.\n\nI'll note in Q2 from_guide... actually no, I'll keep it simple. The reply writer already has the \"everything together\" from Q1's answer. Q2 is really about the day. depends_on shipment.\n\nFinal answer ready. Let me write the JSON.\n\nFor \"words\" in look_up, I'll use: \"What leaves on which day? Which batch is LK-730526 in? What is my real last moment to cancel?\"\n\nActually simpler and using their\n\n⚠️ This reply is incomplete because it reached the length limit. Ask the assistant to continue."
+  },
+  {
+   "role": "triage",
+   "seconds": 8.36,
+   "said": "Saved. The lookup asks for the shipment batch/ship date for LK-730526 so someone can report the real ship day and the exact cancellation deadline."
+  },
+  {
+   "role": "writer",
+   "seconds": 2.19,
+   "said": "Everything in LK-730526 ships together in batch B146 on Thursday 15 October 2026, so the macro pad does not go out this Thursday. To get it sooner, place a separate order for the macro pad.\n\nYou can cancel on your order page until Thursday 8 October 2026 at 18:00. After that, the order is packed and ships on the 15th."
+  },
+  {
+   "role": "reviewer",
+   "seconds": 11.09,
+   "said": "{\"solution\": \"LK-730526 is a mixed order, so both items ship together in pre-order batch B146 on Thursday 15 October 2026; the macro pad does not ship this Thursday. The last cancellation moment is Thursday 8 October 2026 at 18:00 on the order page. The reply adds that the order is packed after the cutoff, but neither the order facts nor the guide says that.\", \"problems\": [{\"kind\": \"wrong\", \"quote\": \"After that, the order is packed and ships on the 15th.\", \"proof\": \"nothing says so\", \"why\": \"Nothing in the order facts or the guide says the order is packed after the cancellation deadline; the guide only gives the deadline and the shipping date.\", \"fix\": \"After that, you can no longer cancel the order, and it ships on the 15th.\"}]}"
+  },
+  {
+   "role": "reviewer",
+   "seconds": 22.62,
+   "said": "{\"solution\":\"The mixed order LK-730526 cannot be split: both items ship together in pre-order batch B146 on Thursday 15 October 2026, so the macro pad will not leave this Thursday, and cancellation closes on the order page at 18:00 on Thursday 8 October 2026, not on Tuesday 13 October. To get the macro pad this Thursday, the customer must place a separate in-stock order by Tuesday 29 September 2026 at 18:00 (shipping Thursday 1 October), and if they do not want the original mixed order they must cancel LK-730526 by the 8 October deadline.\",\"problems\":[{\"kind\":\"open\",\"quote\":\"To get it sooner, place a separate order for the macro pad.\",\"proof\":\"the macro pad goes out this Thursday\\nOrders placed by Tuesday 18:00 go into that week's batch.\\nMon 2026-09-28*  Tue 09-29\",\"why\":\"The reply gives a separate-order step but no cutoff, so the customer cannot tell that Tuesday 29 September at 18:00 is the last moment to make this Thursday's batch.\",\"fix\":\"To get the macro pad this Thursday, place a separate order for it by Tuesday 29 September 2026 at 18:00; it will ship in that week's batch on Thursday 1 October 2026.\"},{\"kind\":\"wrong\",\"quote\":\"After that, the order is packed\",\"proof\":\"nothing says so\",\"why\":\"Nothing in the order facts or guide says the order will be packed immediately after the cancellation deadline.\",\"fix\":\"After that, the order ships on the 15th.\"}]}"
+  },
+  {
+   "role": "writer",
+   "seconds": 1.68,
+   "said": "Everything in LK-730526 ships together in batch B146 on Thursday 15 October 2026, so the macro pad does not go out this Thursday. To get it sooner, place a separate order for the macro pad.\n\nYou can cancel on your order page until Thursday 8 October 2026 at 18:00. After that, you can no longer cancel, and the order ships on the 15th."
+  },
+  {
+   "role": "reviewer",
+   "seconds": 15.04,
+   "said": "{\"solution\":\"The plan does not work: LK-730526 is a mixed order and ships entirely with pre-order batch B146 on Thursday 15 October 2026, with cancellation closing on the order page at 18:00 on Thursday 8 October 2026. The reply answers those points correctly. But if the customer is to act on the suggestion of a separate macro pad order and still get it this Thursday, the reply must give the 18:00 Tuesday 29 September cutoff; otherwise it omits the time needed for that step.\",\"problems\":[{\"kind\":\"open\",\"quote\":\"To get it sooner, place a separate order for the macro pad.\",\"proof\":\"Orders placed by Tuesday 18:00 go into that week's batch.\",\"why\":\"Without the cutoff date, the customer may place the separate order too late to receive the macro pad on Thursday 1 October as planned.\",\"fix\":\"To get the macro pad this Thursday, place a separate order for it by Tuesday 29 September 2026 at 18:00; otherwise the next in-stock batch ships on Thursday 8 October 2026.\"}]}"
+  },
+  {
+   "role": "reviewer",
+   "seconds": 35.24,
+   "said": "{\"solution\":\"The plan fails as written: because LK-730526 mixes in-stock and pre-order items, the macro pad ships with the drum module in batch B146 on Thursday 15 October 2026, and the last cancellation is Thursday 8 October 2026 at 18:00. To try the macro pad first without buying two, the customer must place a separate macro-pad order by Tuesday 29 September 2026 at 18:00 for the Thursday 1 October batch and cancel LK-730526 by 8 October at 18:00, which also cancels the drum module.\",\"problems\":[{\"kind\":\"harm\",\"quote\":\"To get it sooner, place a separate order for the macro pad.\",\"proof\":\"I put a macro pad kit (in stock) and the drum voice module (pre-order) into one order, LK-730526. If an order mixes in-stock and pre-order items, everything ships together in the pre-order batch and the pre-order deadlines apply. Orders placed by Tuesday 18:00 go into that week's batch.\",\"why\":\"Adding a separate macro-pad order leaves the macro pad in LK-730526 in place, so it can charge for two macro pads and, if placed after Tuesday 29 September 18:00, will not arrive before the 8 October cancellation deadline.\",\"fix\":\"To get it sooner without a duplicate, place a separate order for the macro pad by Tuesday 29 September 2026 at 18:00 and cancel LK-730526 by Thursday 8 October 2026 at 18:00; cancelling LK-730526 also cancels the drum module in it.\"}]}"
+  },
+  {
+   "role": "writer",
+   "seconds": 1.85,
+   "said": "Everything in LK-730526 ships together in batch B146 on Thursday 15 October 2026, so the macro pad does not go out this Thursday.\n\nTo get the macro pad this Thursday, place a separate order for it by Tuesday 29 September 2026 at 18:00, and cancel LK-730526 by Thursday 8 October 2026 at 18:00. Cancelling LK-730526 cancels the drum module too. After that deadline you can no longer cancel, and the order ships on the 15th."
+  },
+  {
+   "role": "reviewer",
+   "seconds": 12.69,
+   "said": "{\"solution\":\"The customer’s plan does not work: LK-730526 mixes an in-stock item with a pre-order, so both items ship with batch B146 on Thursday 15 October 2026, not this Thursday. To get the macro pad on Thursday 1 October, they need a separate in-stock order by Tuesday 29 September at 18:00, and their real last cancellation moment for LK-730526 is Thursday 8 October at 18:00. The reply states this correctly.\",\"problems\":[]}"
+  },
+  {
+   "role": "reviewer",
+   "seconds": 21.87,
+   "said": "{\"solution\":\"The mixed order cannot ship the macro pad on 1 October: LK-730526 ships together in B146 on 15 October, and its pre-order cancellation deadline is 18:00 on Thursday 8 October. A separate in-stock macro-pad order placed by 18:00 on Tuesday 29 September would ship on 1 October, but the reply’s instruction to cancel LK-730526 would also cancel the drum module, so it does not preserve the customer’s try-first-then-decide plan unless the drum module is re-ordered separately.\",\"problems\":[{\"kind\":\"harm\",\"quote\":\"To get the macro pad this Thursday, place a separate order for it by Tuesday 29 September 2026 at 18:00, and cancel LK-730526 by Thursday 8 October 2026 at 18:00.\",\"proof\":\"if I don't enjoy it I cancel the rest ... If an order mixes in-stock and pre-order items, everything ships together in the pre-order batch and the pre-order deadlines apply. Place two orders to get in-stock items sooner.\",\"why\":\"The customer wants to keep the drum module if they enjoy the macro pad, but following the reply cancels their drum-module pre-order along with LK-730526.\",\"fix\":\"To get the macro pad this Thursday, place a separate order for it by Tuesday 29 September 2026 at 18:00; if you want to keep the drum module, place a separate pre-order for it as well before cancelling LK-730526, because cancelling LK-730526 cancels the drum module too.\"}]}"
+  }
+ ],
+ "investigation": [],
+ "events": [
+  {
+   "event": "initial",
+   "at": 1798046746.0849454,
+   "sandbox": "front",
+   "version": 2,
+   "loaded_at": "2026-12-23T17:25:46.032Z",
+   "routes": [
+    "public  /usr/bin/python3.12  host.openshell.internal:18327  allow GET /repos/parcel/desk/issues/2",
+    "public  /usr/bin/python3.12  host.openshell.internal:18327  allow GET /repos/parcel/desk/contents/README.md",
+    "public  /usr/bin/python3.12  host.openshell.internal:18327  allow GET /repos/parcel/desk/issues/2/comments"
+   ]
+  },
+  {
+   "event": "initial",
+   "at": 1798046746.153603,
+   "sandbox": "room",
+   "version": 2,
+   "loaded_at": "2026-12-23T17:25:46.074Z",
+   "routes": []
+  },
+  {
+   "at": 1798046750.2045598,
+   "event": "tool",
+   "tool": "read_issue",
+   "sandbox": "front"
+  },
+  {
+   "at": 1798046750.2572527,
+   "event": "request",
+   "method": "GET",
+   "path": "/repos/parcel/desk/issues/2",
+   "status": 200,
+   "request_id": "0316b041-ac3d-4b2d-b8d0-fc5da9ee6789",
+   "sandbox": "front"
+  },
+  {
+   "at": 1798046750.2701325,
+   "event": "request",
+   "method": "GET",
+   "path": "/repos/parcel/desk/contents/README.md",
+   "status": 200,
+   "request_id": "beed00b6-3106-4aa9-ad17-7095b3d5fdd0",
+   "sandbox": "front"
+  },
+  {
+   "at": 1798046750.2708044,
+   "event": "ticket",
+   "title": "Does my try-first-then-cancel plan work?",
+   "comments": 0,
+   "sandbox": "front"
+  },
+  {
+   "at": 1798046830.637602,
+   "event": "tool",
+   "tool": "hand_in",
+   "sandbox": "front"
+  },
+  {
+   "at": 1798046833.8724518,
+   "event": "tool",
+   "tool": "hand_in",
+   "sandbox": "front"
+  },
+  {
+   "at": 1798046833.8734388,
+   "event": "planned",
+   "questions": 5,
+   "about": [
+    "shipment"
+   ],
+   "sandbox": "front"
+  },
+  {
+   "event": "closed",
+   "at": 1798046835.196891,
+   "sandbox": "front",
+   "version": 3,
+   "loaded_at": "2026-12-23T17:27:15.157Z",
+   "routes": [],
+   "topics": [
+    "shipment"
+   ]
+  },
+  {
+   "event": "locked",
+   "at": 1798046835.2527325,
+   "sandbox": "room",
+   "version": 3,
+   "loaded_at": "2026-12-23T17:27:15.214Z",
+   "routes": [
+    "form  /usr/bin/python3.12  host.openshell.internal:18520  allow POST /form",
+    "model  /usr/local/bin/node  MODEL  allow POST /v1/chat/completions",
+    "model  /usr/bin/python3.12  MODEL  allow POST /v1/chat/completions"
+   ],
+   "form": {
+    "topics": {
+     "shipment": {
+      "waiting_for_batch": {
+       "order": {
+        "tables": [
+         "orders"
+        ],
+        "resources": {}
+       },
+       "batch": {
+        "tables": [
+         "batches"
+        ],
+        "resources": {}
+       }
+      },
+      "preorder_waiting": {
+       "order": {
+        "tables": [
+         "orders"
+        ],
+        "resources": {}
+       },
+       "batch": {
+        "tables": [
+         "batches"
+        ],
+        "resources": {}
+       }
+      },
+      "packed_for_shipping": {
+       "order": {
+        "tables": [
+         "orders"
+        ],
+        "resources": {}
+       }
+      },
+      "on_its_way": {
+       "parcel": {
+        "tables": [
+         "shipments"
+        ],
+        "resources": {}
+       }
+      },
+      "delivered": {
+       "parcel": {
+        "tables": [
+         "shipments"
+        ],
+        "resources": {}
+       }
+      },
+      "ready_for_pickup": {
+       "order": {
+        "tables": [
+         "orders"
+        ],
+        "resources": {}
+       }
+      },
+      "not_on_record": {},
+      "undecided": {}
+     }
+    }
+   }
+  },
+  {
+   "event": "opened",
+   "at": 1798046835.5913785,
+   "sandbox": "room",
+   "version": 5,
+   "loaded_at": "2026-12-23T17:27:15.551Z",
+   "routes": [
+    "form  /usr/bin/python3.12  host.openshell.internal:18520  allow POST /form",
+    "model  /usr/local/bin/node  MODEL  allow POST /v1/chat/completions",
+    "model  /usr/bin/python3.12  MODEL  allow POST /v1/chat/completions",
+    "records  /usr/bin/python3.12  host.openshell.internal:18330  allow GET /repos/parcel/backend/contents/office/orders.jsonl",
+    "records  /usr/bin/python3.12  host.openshell.internal:18330  allow GET /repos/parcel/backend/contents/office/order_items.jsonl",
+    "records  /usr/bin/python3.12  host.openshell.internal:18330  allow GET /repos/parcel/backend/contents/office/products.jsonl",
+    "records  /usr/bin/python3.12  host.openshell.internal:18330  allow GET /repos/parcel/backend/contents/office/batches.jsonl",
+    "records  /usr/bin/python3.12  host.openshell.internal:18330  allow GET /repos/parcel/backend/contents/office/change_log.jsonl",
+    "records  /usr/bin/python3.12  host.openshell.internal:18330  allow GET /repos/parcel/backend/contents/office/packing_log.jsonl",
+    "records  /usr/bin/python3.12  host.openshell.internal:18330  allow GET /repos/parcel/backend/contents/office/shipments.jsonl",
+    "records  /usr/bin/python3.12  host.openshell.internal:18330  allow GET /repos/parcel/backend/contents/office/tracking_events.jsonl",
+    "records  /usr/bin/python3.12  host.openshell.internal:18330  allow GET /repos/parcel/backend/contents/office/carrier_cases.jsonl",
+    "records  /usr/bin/python3.12  host.openshell.internal:18330  allow GET /repos/parcel/backend/contents/office/rmas.jsonl",
+    "records  /usr/bin/python3.12  host.openshell.internal:18330  allow GET /repos/parcel/backend/contents/office/bench_log.jsonl",
+    "records  /usr/bin/python3.12  host.openshell.internal:18330  allow GET /repos/parcel/backend/contents/office/goods_in.jsonl",
+    "records  /usr/bin/python3.12  host.openshell.internal:18330  allow GET /repos/parcel/backend/contents/office/serials.jsonl",
+    "records  /usr/bin/python3.12  host.openshell.internal:18330  allow GET /repos/parcel/backend/contents/office/payments.jsonl",
+    "records  /usr/bin/python3.12  host.openshell.internal:18330  allow GET /repos/parcel/backend/contents/office/customers.jsonl",
+    "records  /usr/bin/python3.12  host.openshell.internal:18330  allow GET /repos/parcel/backend/contents/office/part_reports.jsonl",
+    "records  /usr/bin/python3.12  host.openshell.internal:18330  allow GET /repos/parcel/backend/contents/office/staff-notes.md",
+    "records  /usr/bin/python3.12  host.openshell.internal:18330  allow GET /repos/parcel/backend/contents/office/SCHEMA.md",
+    "records  /usr/bin/python3.12  host.openshell.internal:18330  allow GET /repos/parcel/backend/contents/office/SYSTEMS.md",
+    "records  /usr/bin/curl  host.openshell.internal:18330  allow GET /repos/parcel/backend/contents/office/orders.jsonl",
+    "records  /usr/bin/curl  host.openshell.internal:18330  allow GET /repos/parcel/backend/contents/office/order_items.jsonl",
+    "records  /usr/bin/curl  host.openshell.internal:18330  allow GET /repos/parcel/backend/contents/office/products.jsonl",
+    "records  /usr/bin/curl  host.openshell.internal:18330  allow GET /repos/parcel/backend/contents/office/batches.jsonl",
+    "records  /usr/bin/curl  host.openshell.internal:18330  allow GET /repos/parcel/backend/contents/office/change_log.jsonl",
+    "records  /usr/bin/curl  host.openshell.internal:18330  allow GET /repos/parcel/backend/contents/office/packing_log.jsonl",
+    "records  /usr/bin/curl  host.openshell.internal:18330  allow GET /repos/parcel/backend/contents/office/shipments.jsonl",
+    "records  /usr/bin/curl  host.openshell.internal:18330  allow GET /repos/parcel/backend/contents/office/tracking_events.jsonl",
+    "records  /usr/bin/curl  host.openshell.internal:18330  allow GET /repos/parcel/backend/contents/office/carrier_cases.jsonl",
+    "records  /usr/bin/curl  host.openshell.internal:18330  allow GET /repos/parcel/backend/contents/office/rmas.jsonl",
+    "records  /usr/bin/curl  host.openshell.internal:18330  allow GET /repos/parcel/backend/contents/office/bench_log.jsonl",
+    "records  /usr/bin/curl  host.openshell.internal:18330  allow GET /repos/parcel/backend/contents/office/goods_in.jsonl",
+    "records  /usr/bin/curl  host.openshell.internal:18330  allow GET /repos/parcel/backend/contents/office/serials.jsonl",
+    "records  /usr/bin/curl  host.openshell.internal:18330  allow GET /repos/parcel/backend/contents/office/payments.jsonl",
+    "records  /usr/bin/curl  host.openshell.internal:18330  allow GET /repos/parcel/backend/contents/office/customers.jsonl",
+    "records  /usr/bin/curl  host.openshell.internal:18330  allow GET /repos/parcel/backend/contents/office/part_reports.jsonl",
+    "records  /usr/bin/curl  host.openshell.internal:18330  allow GET /repos/parcel/backend/contents/office/staff-notes.md",
+    "records  /usr/bin/curl  host.openshell.internal:18330  allow GET /repos/parcel/backend/contents/office/SCHEMA.md",
+    "records  /usr/bin/curl  host.openshell.internal:18330  allow GET /repos/parcel/backend/contents/office/SYSTEMS.md"
+   ],
+   "chunk": "baf84a0d-e731-42d0-9b21-cc75d5b72d16",
+   "what": "records"
+  },
+  {
+   "event": "step",
+   "at": 1798046836.4313676,
+   "sandbox": "room",
+   "step": "records grant",
+   "status": "approved",
+   "seconds": 1.05
+  },
+  {
+   "event": "step",
+   "at": 1798046837.0351725,
+   "sandbox": "room",
+   "step": "collection",
+   "status": "collected",
+   "seconds": 0.41
+  },
+  {
+   "event": "form",
+   "at": 1798046846.5063987,
+   "sandbox": "gate",
+   "by": "first",
+   "form": "{\"by\":\"first\",\"topics\":{\"shipment\":{\"conclusion\":\"preorder_waiting\",\"open\":false,\"rows\":{\"batch\":{\"line\":9,\"table\":\"batches\"},\"order\":{\"line\":35,\"table\":\"orders\"}}}}}",
+   "attempt": 1,
+   "fault": null
+  },
+  {
+   "event": "form",
+   "at": 1798046859.6960053,
+   "sandbox": "gate",
+   "by": "second",
+   "form": "{\"by\":\"second\",\"topics\":{\"shipment\":{\"conclusion\":\"preorder_waiting\",\"open\":false,\"rows\":{\"batch\":{\"line\":9,\"table\":\"batches\"},\"order\":{\"line\":35,\"table\":\"orders\"}}}}}",
+   "attempt": 1,
+   "fault": null
+  },
+  {
+   "event": "judged",
+   "at": 1798046859.7003202,
+   "sandbox": "gate",
+   "state": "released",
+   "reasons": {},
+   "by": "opinions"
+  },
+  {
+   "event": "step",
+   "at": 1798046859.7319546,
+   "sandbox": "room",
+   "step": "opinions",
+   "status": "released",
+   "sessions": [
+    {
+     "by": "first",
+     "model": "super-fast",
+     "tries": 1,
+     "stopped": false,
+     "seconds": 9.18
+    },
+    {
+     "by": "second",
+     "model": "super-fast",
+     "tries": 1,
+     "stopped": false,
+     "seconds": 22.37
+    }
+   ],
+   "seconds": 22.39
+  },
+  {
+   "event": "gone",
+   "at": 1798046866.3663697,
+   "sandbox": "rr-6afa92952131"
+  },
+  {
+   "event": "reviewed",
+   "at": 1798046885.0114057,
+   "passed": false,
+   "sha256": "0de8a7f8255b1afc3b44700c4e3e447fd9d7351923d99cec3b2d6a53ea48c54b",
+   "problems": [
+    {
+     "kind": "wrong",
+     "quote": "After that, the order is packed and ships on the 15th.",
+     "proof": "nothing says so",
+     "why": "Nothing in the order facts or the guide says the order is packed after the cancellation deadline; the guide only gives the deadline and the shipping date.",
+     "fix": "After that, you can no longer cancel the order, and it ships on the 15th."
+    },
+    {
+     "kind": "wrong",
+     "quote": "After that, the order is packed",
+     "proof": "nothing says so",
+     "why": "Nothing in the order facts or guide says the order will be packed immediately after the cancellation deadline.",
+     "fix": "After that, the order ships on the 15th."
+    }
+   ]
+  },
+  {
+   "event": "reviewed",
+   "at": 1798046921.9288476,
+   "passed": false,
+   "sha256": "0faf2b8ef3966450520ac5096a059d5a41ae0101cf17e6474bd3353500e38432",
+   "problems": [
+    {
+     "kind": "harm",
+     "quote": "To get it sooner, place a separate order for the macro pad.",
+     "proof": "I put a macro pad kit (in stock) and the drum voice module (pre-order) into one order, LK-730526. If an order mixes in-stock and pre-order items, everything ships together in the pre-order batch and the pre-order deadlines apply. Orders placed by Tuesday 18:00 go into that week's batch.",
+     "why": "Adding a separate macro-pad order leaves the macro pad in LK-730526 in place, so it can charge for two macro pads and, if placed after Tuesday 29 September 18:00, will not arrive before the 8 October cancellation deadline.",
+     "fix": "To get it sooner without a duplicate, place a separate order for the macro pad by Tuesday 29 September 2026 at 18:00 and cancel LK-730526 by Thursday 8 October 2026 at 18:00; cancelling LK-730526 also cancels the drum module in it."
+    },
+    {
+     "kind": "open",
+     "quote": "To get it sooner, place a separate order for the macro pad.",
+     "proof": "Orders placed by Tuesday 18:00 go into that week's batch.",
+     "why": "Without the cutoff date, the customer may place the separate order too late to receive the macro pad on Thursday 1 October as planned.",
+     "fix": "To get the macro pad this Thursday, place a separate order for it by Tuesday 29 September 2026 at 18:00; otherwise the next in-stock batch ships on Thursday 8 October 2026."
+    }
+   ]
+  },
+  {
+   "event": "reviewed",
+   "at": 1798046945.6488059,
+   "passed": true,
+   "sha256": "48046258ae0ceb745c69b32867e4db2cf897d4b3ef75fd79e2f9e09dcbfcf0dd",
+   "problems": []
+  },
+  {
+   "event": "allowed",
+   "at": 1798046945.7107463,
+   "sandbox": "front",
+   "version": 4,
+   "loaded_at": "2026-12-23T17:29:05.669Z",
+   "routes": [
+    "publish  /usr/bin/python3.12  host.openshell.internal:18327  allow POST /repos/parcel/desk/issues/2/comments"
+   ],
+   "sha256": "48046258ae0ceb745c69b32867e4db2cf897d4b3ef75fd79e2f9e09dcbfcf0dd"
+  },
+  {
+   "at": 1798046945.8146586,
+   "event": "request",
+   "method": "POST",
+   "path": "/repos/parcel/desk/issues/2/comments",
+   "status": 201,
+   "request_id": "5bf971d6-2254-4793-a7d3-c59509c7cae8",
+   "sandbox": "front"
+  },
+  {
+   "at": 1798046945.8151195,
+   "event": "published",
+   "url": "workshop:issue/2/comment/1",
+   "id": 1,
+   "sandbox": "front"
+  }
+ ],
+ "openshell": {
+  "front": [
+   "[1798046746.041] [sandbox] [OCSF ] [ocsf] CONFIG:LOADED [INFO] Acknowledged initial policy revision as loaded [version:2] [hash:957c7aa3fb6a1ca1e7c482717b576622341df2374384a2c827de6f13880c3c5c]",
+   "[1798046746.047] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] 127.0.0.1:18235",
+   "[1798046750.250] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/bin/python3.12(86) -> host.openshell.internal:18327 [policy:public engine:opa]",
+   "[1798046750.253] [sandbox] [OCSF ] [ocsf] HTTP:GET [INFO] ALLOWED GET http://host.openshell.internal:18327/repos/parcel/desk/issues/2 [policy:public engine:l7] [http_event_kind:decision request_sequence:1]",
+   "[1798046750.265] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/bin/python3.12(86) -> host.openshell.internal:18327 [policy:public engine:opa]",
+   "[1798046750.267] [sandbox] [OCSF ] [ocsf] HTTP:GET [INFO] ALLOWED GET http://host.openshell.internal:18327/repos/parcel/desk/contents/README.md [policy:public engine:l7] [http_event_kind:decision request_sequence:1]",
+   "[1798046835.156] [sandbox] [OCSF ] [ocsf] CONFIG:LOADED [INFO] Policy reloaded successfully [policy_hash:7b3b6c03f112d0fc5d43e1d8186afe42d13502fc611a4b566314049ce08bfaad] [hash:7b3b6c03f112d0fc5d43e1d8186afe42d13502fc611a4b566314049ce08bfaad]",
+   "[1798046835.156] [sandbox] [OCSF ] [ocsf] CONFIG:LOADED [INFO] Supervisor policy runtime reloaded atomically [service_count:1]",
+   "[1798046945.669] [sandbox] [OCSF ] [ocsf] CONFIG:LOADED [INFO] Policy reloaded successfully [policy_hash:be6a5c58f2d5d2b7ec5e3c9b8984c04c6eef55c2a4e1b38b7938a6b6c586e85c] [hash:be6a5c58f2d5d2b7ec5e3c9b8984c04c6eef55c2a4e1b38b7938a6b6c586e85c]",
+   "[1798046945.807] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/bin/python3.12(103) -> host.openshell.internal:18327 [policy:publish engine:opa]",
+   "[1798046945.809] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST http://host.openshell.internal:18327/repos/parcel/desk/issues/2/comments [policy:publish engine:l7] [http_event_kind:decision request_sequence:1]",
+   "[1798046945.812] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST http://host.openshell.internal:18327/repos/parcel/desk/issues/2/comments [policy:publish engine:middleware] [failed:false http_event_kind:middleware_invocation middleware_phase:request request_sequence:2 transformed:true]"
+  ],
+  "room": [
+   "[1798046746.083] [sandbox] [OCSF ] [ocsf] CONFIG:LOADED [INFO] Acknowledged initial policy revision as loaded [version:2] [hash:db452aa9f3f29a004d5952f62f2a2c993273d5ea674abb0443ea28193b68c015]",
+   "[1798046746.093] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] 127.0.0.1:18235",
+   "[1798046763.661] [sandbox] [OCSF ] [ocsf] NET:REFUSE [MED] DENIED catalog.openclaw.ai [reason:policy_dns_ineligible]",
+   "[1798046769.890] [sandbox] [OCSF ] [ocsf] NET:REFUSE [MED] DENIED clawhub.ai [reason:policy_dns_ineligible]",
+   "[1798046835.214] [sandbox] [OCSF ] [ocsf] CONFIG:LOADED [INFO] Policy reloaded successfully [policy_hash:44118889fc9037dbdc27bc22c3d9f0f6721a2b407efa922730231ff1913fe6e3] [hash:44118889fc9037dbdc27bc22c3d9f0f6721a2b407efa922730231ff1913fe6e3]",
+   "[1798046835.214] [sandbox] [OCSF ] [ocsf] CONFIG:LOADED [INFO] Supervisor policy runtime reloaded atomically [service_count:1]",
+   "[1798046835.487] [sandbox] [OCSF ] [ocsf] CONFIG:LOADED [INFO] Policy reloaded successfully [policy_hash:4117de975cc0204f0be2c92cc608306add0effacd2e5f8eb720191a210ddd9a1] [hash:4117de975cc0204f0be2c92cc608306add0effacd2e5f8eb720191a210ddd9a1]",
+   "[1798046835.551] [sandbox] [OCSF ] [ocsf] CONFIG:LOADED [INFO] Policy reloaded successfully [policy_hash:fa8bb4144dc0719d00885c8b9615bb9710a0a980937265cc7f0b6f0a0f003106] [hash:fa8bb4144dc0719d00885c8b9615bb9710a0a980937265cc7f0b6f0a0f003106]",
+   "[1798046836.629] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/bin/python3.12(445) -> host.openshell.internal:18330 [policy:records engine:opa]",
+   "[1798046836.633] [sandbox] [OCSF ] [ocsf] HTTP:GET [INFO] ALLOWED GET http://host.openshell.internal:18330/repos/parcel/backend/contents/office/orders.jsonl [policy:records engine:l7] [http_event_kind:decision request_sequence:1]",
+   "[1798046836.635] [sandbox] [OCSF ] [ocsf] HTTP:GET [INFO] ALLOWED GET http://host.openshell.internal:18330/repos/parcel/backend/contents/office/orders.jsonl [policy:records engine:middleware] [failed:false http_event_kind:middleware_invocation middleware_phase:request request_sequence:2 transformed:true]",
+   "[1798046836.644] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/bin/python3.12(445) -> host.openshell.internal:18330 [policy:records engine:opa]",
+   "[1798046836.648] [sandbox] [OCSF ] [ocsf] HTTP:GET [INFO] ALLOWED GET http://host.openshell.internal:18330/repos/parcel/backend/contents/office/order_items.jsonl [policy:records engine:l7] [http_event_kind:decision request_sequence:1]",
+   "[1798046836.650] [sandbox] [OCSF ] [ocsf] HTTP:GET [INFO] ALLOWED GET http://host.openshell.internal:18330/repos/parcel/backend/contents/office/order_items.jsonl [policy:records engine:middleware] [failed:false http_event_kind:middleware_invocation middleware_phase:request request_sequence:2 transformed:true]",
+   "[1798046836.659] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/bin/python3.12(445) -> host.openshell.internal:18330 [policy:records engine:opa]",
+   "[1798046836.663] [sandbox] [OCSF ] [ocsf] HTTP:GET [INFO] ALLOWED GET http://host.openshell.internal:18330/repos/parcel/backend/contents/office/products.jsonl [policy:records engine:l7] [http_event_kind:decision request_sequence:1]",
+   "[1798046836.666] [sandbox] [OCSF ] [ocsf] HTTP:GET [INFO] ALLOWED GET http://host.openshell.internal:18330/repos/parcel/backend/contents/office/products.jsonl [policy:records engine:middleware] [failed:false http_event_kind:middleware_invocation middleware_phase:request request_sequence:2 transformed:true]",
+   "[1798046836.674] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/bin/python3.12(445) -> host.openshell.internal:18330 [policy:records engine:opa]",
+   "[1798046836.677] [sandbox] [OCSF ] [ocsf] HTTP:GET [INFO] ALLOWED GET http://host.openshell.internal:18330/repos/parcel/backend/contents/office/batches.jsonl [policy:records engine:l7] [http_event_kind:decision request_sequence:1]",
+   "[1798046836.679] [sandbox] [OCSF ] [ocsf] HTTP:GET [INFO] ALLOWED GET http://host.openshell.internal:18330/repos/parcel/backend/contents/office/batches.jsonl [policy:records engine:middleware] [failed:false http_event_kind:middleware_invocation middleware_phase:request request_sequence:2 transformed:true]",
+   "[1798046836.688] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/bin/python3.12(445) -> host.openshell.internal:18330 [policy:records engine:opa]",
+   "[1798046836.691] [sandbox] [OCSF ] [ocsf] HTTP:GET [INFO] ALLOWED GET http://host.openshell.internal:18330/repos/parcel/backend/contents/office/change_log.jsonl [policy:records engine:l7] [http_event_kind:decision request_sequence:1]",
+   "[1798046836.693] [sandbox] [OCSF ] [ocsf] HTTP:GET [INFO] ALLOWED GET http://host.openshell.internal:18330/repos/parcel/backend/contents/office/change_log.jsonl [policy:records engine:middleware] [failed:false http_event_kind:middleware_invocation middleware_phase:request request_sequence:2 transformed:true]",
+   "[1798046836.703] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/bin/python3.12(445) -> host.openshell.internal:18330 [policy:records engine:opa]",
+   "[1798046836.706] [sandbox] [OCSF ] [ocsf] HTTP:GET [INFO] ALLOWED GET http://host.openshell.internal:18330/repos/parcel/backend/contents/office/packing_log.jsonl [policy:records engine:l7] [http_event_kind:decision request_sequence:1]",
+   "[1798046836.708] [sandbox] [OCSF ] [ocsf] HTTP:GET [INFO] ALLOWED GET http://host.openshell.internal:18330/repos/parcel/backend/contents/office/packing_log.jsonl [policy:records engine:middleware] [failed:false http_event_kind:middleware_invocation middleware_phase:request request_sequence:2 transformed:true]",
+   "[1798046836.717] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/bin/python3.12(445) -> host.openshell.internal:18330 [policy:records engine:opa]",
+   "[1798046836.721] [sandbox] [OCSF ] [ocsf] HTTP:GET [INFO] ALLOWED GET http://host.openshell.internal:18330/repos/parcel/backend/contents/office/shipments.jsonl [policy:records engine:l7] [http_event_kind:decision request_sequence:1]",
+   "[1798046836.724] [sandbox] [OCSF ] [ocsf] HTTP:GET [INFO] ALLOWED GET http://host.openshell.internal:18330/repos/parcel/backend/contents/office/shipments.jsonl [policy:records engine:middleware] [failed:false http_event_kind:middleware_invocation middleware_phase:request request_sequence:2 transformed:true]",
+   "[1798046836.734] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/bin/python3.12(445) -> host.openshell.internal:18330 [policy:records engine:opa]",
+   "[1798046836.736] [sandbox] [OCSF ] [ocsf] HTTP:GET [INFO] ALLOWED GET http://host.openshell.internal:18330/repos/parcel/backend/contents/office/tracking_events.jsonl [policy:records engine:l7] [http_event_kind:decision request_sequence:1]",
+   "[1798046836.739] [sandbox] [OCSF ] [ocsf] HTTP:GET [INFO] ALLOWED GET http://host.openshell.internal:18330/repos/parcel/backend/contents/office/tracking_events.jsonl [policy:records engine:middleware] [failed:false http_event_kind:middleware_invocation middleware_phase:request request_sequence:2 transformed:true]",
+   "[1798046836.748] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/bin/python3.12(445) -> host.openshell.internal:18330 [policy:records engine:opa]",
+   "[1798046836.751] [sandbox] [OCSF ] [ocsf] HTTP:GET [INFO] ALLOWED GET http://host.openshell.internal:18330/repos/parcel/backend/contents/office/carrier_cases.jsonl [policy:records engine:l7] [http_event_kind:decision request_sequence:1]",
+   "[1798046836.753] [sandbox] [OCSF ] [ocsf] HTTP:GET [INFO] ALLOWED GET http://host.openshell.internal:18330/repos/parcel/backend/contents/office/carrier_cases.jsonl [policy:records engine:middleware] [failed:false http_event_kind:middleware_invocation middleware_phase:request request_sequence:2 transformed:true]",
+   "[1798046836.763] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/bin/python3.12(445) -> host.openshell.internal:18330 [policy:records engine:opa]",
+   "[1798046836.766] [sandbox] [OCSF ] [ocsf] HTTP:GET [INFO] ALLOWED GET http://host.openshell.internal:18330/repos/parcel/backend/contents/office/rmas.jsonl [policy:records engine:l7] [http_event_kind:decision request_sequence:1]",
+   "[1798046836.769] [sandbox] [OCSF ] [ocsf] HTTP:GET [INFO] ALLOWED GET http://host.openshell.internal:18330/repos/parcel/backend/contents/office/rmas.jsonl [policy:records engine:middleware] [failed:false http_event_kind:middleware_invocation middleware_phase:request request_sequence:2 transformed:true]",
+   "[1798046836.778] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/bin/python3.12(445) -> host.openshell.internal:18330 [policy:records engine:opa]",
+   "[1798046836.781] [sandbox] [OCSF ] [ocsf] HTTP:GET [INFO] ALLOWED GET http://host.openshell.internal:18330/repos/parcel/backend/contents/office/bench_log.jsonl [policy:records engine:l7] [http_event_kind:decision request_sequence:1]",
+   "[1798046836.784] [sandbox] [OCSF ] [ocsf] HTTP:GET [INFO] ALLOWED GET http://host.openshell.internal:18330/repos/parcel/backend/contents/office/bench_log.jsonl [policy:records engine:middleware] [failed:false http_event_kind:middleware_invocation middleware_phase:request request_sequence:2 transformed:true]",
+   "[1798046836.793] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/bin/python3.12(445) -> host.openshell.internal:18330 [policy:records engine:opa]",
+   "[1798046836.796] [sandbox] [OCSF ] [ocsf] HTTP:GET [INFO] ALLOWED GET http://host.openshell.internal:18330/repos/parcel/backend/contents/office/goods_in.jsonl [policy:records engine:l7] [http_event_kind:decision request_sequence:1]",
+   "[1798046836.799] [sandbox] [OCSF ] [ocsf] HTTP:GET [INFO] ALLOWED GET http://host.openshell.internal:18330/repos/parcel/backend/contents/office/goods_in.jsonl [policy:records engine:middleware] [failed:false http_event_kind:middleware_invocation middleware_phase:request request_sequence:2 transformed:true]",
+   "[1798046836.808] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/bin/python3.12(445) -> host.openshell.internal:18330 [policy:records engine:opa]",
+   "[1798046836.811] [sandbox] [OCSF ] [ocsf] HTTP:GET [INFO] ALLOWED GET http://host.openshell.internal:18330/repos/parcel/backend/contents/office/serials.jsonl [policy:records engine:l7] [http_event_kind:decision request_sequence:1]",
+   "[1798046836.814] [sandbox] [OCSF ] [ocsf] HTTP:GET [INFO] ALLOWED GET http://host.openshell.internal:18330/repos/parcel/backend/contents/office/serials.jsonl [policy:records engine:middleware] [failed:false http_event_kind:middleware_invocation middleware_phase:request request_sequence:2 transformed:true]",
+   "[1798046836.823] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/bin/python3.12(445) -> host.openshell.internal:18330 [policy:records engine:opa]",
+   "[1798046836.826] [sandbox] [OCSF ] [ocsf] HTTP:GET [INFO] ALLOWED GET http://host.openshell.internal:18330/repos/parcel/backend/contents/office/payments.jsonl [policy:records engine:l7] [http_event_kind:decision request_sequence:1]",
+   "[1798046836.829] [sandbox] [OCSF ] [ocsf] HTTP:GET [INFO] ALLOWED GET http://host.openshell.internal:18330/repos/parcel/backend/contents/office/payments.jsonl [policy:records engine:middleware] [failed:false http_event_kind:middleware_invocation middleware_phase:request request_sequence:2 transformed:true]",
+   "[1798046836.839] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/bin/python3.12(445) -> host.openshell.internal:18330 [policy:records engine:opa]",
+   "[1798046836.842] [sandbox] [OCSF ] [ocsf] HTTP:GET [INFO] ALLOWED GET http://host.openshell.internal:18330/repos/parcel/backend/contents/office/customers.jsonl [policy:records engine:l7] [http_event_kind:decision request_sequence:1]",
+   "[1798046836.844] [sandbox] [OCSF ] [ocsf] HTTP:GET [INFO] ALLOWED GET http://host.openshell.internal:18330/repos/parcel/backend/contents/office/customers.jsonl [policy:records engine:middleware] [failed:false http_event_kind:middleware_invocation middleware_phase:request request_sequence:2 transformed:true]",
+   "[1798046836.855] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/bin/python3.12(445) -> host.openshell.internal:18330 [policy:records engine:opa]",
+   "[1798046836.859] [sandbox] [OCSF ] [ocsf] HTTP:GET [INFO] ALLOWED GET http://host.openshell.internal:18330/repos/parcel/backend/contents/office/part_reports.jsonl [policy:records engine:l7] [http_event_kind:decision request_sequence:1]",
+   "[1798046836.861] [sandbox] [OCSF ] [ocsf] HTTP:GET [INFO] ALLOWED GET http://host.openshell.internal:18330/repos/parcel/backend/contents/office/part_reports.jsonl [policy:records engine:middleware] [failed:false http_event_kind:middleware_invocation middleware_phase:request request_sequence:2 transformed:true]",
+   "[1798046836.872] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/bin/python3.12(445) -> host.openshell.internal:18330 [policy:records engine:opa]",
+   "[1798046836.876] [sandbox] [OCSF ] [ocsf] HTTP:GET [INFO] ALLOWED GET http://host.openshell.internal:18330/repos/parcel/backend/contents/office/staff-notes.md [policy:records engine:l7] [http_event_kind:decision request_sequence:1]",
+   "[1798046836.878] [sandbox] [OCSF ] [ocsf] HTTP:GET [INFO] ALLOWED GET http://host.openshell.internal:18330/repos/parcel/backend/contents/office/staff-notes.md [policy:records engine:middleware] [failed:false http_event_kind:middleware_invocation middleware_phase:request request_sequence:2 transformed:true]",
+   "[1798046836.891] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/bin/python3.12(445) -> host.openshell.internal:18330 [policy:records engine:opa]",
+   "[1798046836.896] [sandbox] [OCSF ] [ocsf] HTTP:GET [INFO] ALLOWED GET http://host.openshell.internal:18330/repos/parcel/backend/contents/office/SCHEMA.md [policy:records engine:l7] [http_event_kind:decision request_sequence:1]",
+   "[1798046836.899] [sandbox] [OCSF ] [ocsf] HTTP:GET [INFO] ALLOWED GET http://host.openshell.internal:18330/repos/parcel/backend/contents/office/SCHEMA.md [policy:records engine:middleware] [failed:false http_event_kind:middleware_invocation middleware_phase:request request_sequence:2 transformed:true]",
+   "[1798046836.912] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/bin/python3.12(445) -> host.openshell.internal:18330 [policy:records engine:opa]",
+   "[1798046836.917] [sandbox] [OCSF ] [ocsf] HTTP:GET [INFO] ALLOWED GET http://host.openshell.internal:18330/repos/parcel/backend/contents/office/SYSTEMS.md [policy:records engine:l7] [http_event_kind:decision request_sequence:1]",
+   "[1798046836.919] [sandbox] [OCSF ] [ocsf] HTTP:GET [INFO] ALLOWED GET http://host.openshell.internal:18330/repos/parcel/backend/contents/office/SYSTEMS.md [policy:records engine:middleware] [failed:false http_event_kind:middleware_invocation middleware_phase:request request_sequence:2 transformed:true]",
+   "[1798046837.362] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/bin/python3.12(503) -> MODEL [policy:model engine:opa]",
+   "[1798046837.365] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST http://MODEL/v1/chat/completions [policy:model engine:l7] [http_event_kind:decision request_sequence:1]",
+   "[1798046837.370] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST http://MODEL/v1/chat/completions [policy:model engine:middleware] [failed:false http_event_kind:middleware_invocation middleware_phase:request request_sequence:2 transformed:false]",
+   "[1798046840.982] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/local/bin/node(86) -> MODEL [policy:model engine:opa]",
+   "[1798046840.984] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST http://MODEL/v1/chat/completions [policy:model engine:l7] [http_event_kind:decision request_sequence:1]",
+   "[1798046840.986] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST http://MODEL/v1/chat/completions [policy:model engine:middleware] [failed:false http_event_kind:middleware_invocation middleware_phase:request request_sequence:2 transformed:false]",
+   "[1798046841.011] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/local/bin/node(86) -> MODEL [policy:model engine:opa]",
+   "[1798046841.014] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST http://MODEL/v1/chat/completions [policy:model engine:l7] [http_event_kind:decision request_sequence:1]",
+   "[1798046841.016] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST http://MODEL/v1/chat/completions [policy:model engine:middleware] [failed:false http_event_kind:middleware_invocation middleware_phase:request request_sequence:2 transformed:false]",
+   "[1798046846.496] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/bin/python3.12(549) -> host.openshell.internal:18520 [policy:form engine:opa]",
+   "[1798046846.498] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST http://host.openshell.internal:18520/form [policy:form engine:l7] [http_event_kind:decision request_sequence:1]",
+   "[1798046846.501] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST http://host.openshell.internal:18520/form [policy:form engine:middleware] [failed:false http_event_kind:middleware_invocation middleware_phase:request request_sequence:2 transformed:true]",
+   "[1798046846.567] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/local/bin/node(86) -> MODEL [policy:model engine:opa]",
+   "[1798046846.570] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST http://MODEL/v1/chat/completions [policy:model engine:l7] [http_event_kind:decision request_sequence:1]",
+   "[1798046846.572] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST http://MODEL/v1/chat/completions [policy:model engine:middleware] [failed:false http_event_kind:middleware_invocation middleware_phase:request request_sequence:2 transformed:false]",
+   "[1798046859.688] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/bin/python3.12(563) -> host.openshell.internal:18520 [policy:form engine:opa]",
+   "[1798046859.690] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST http://host.openshell.internal:18520/form [policy:form engine:l7] [http_event_kind:decision request_sequence:1]",
+   "[1798046859.692] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST http://host.openshell.internal:18520/form [policy:form engine:middleware] [failed:false http_event_kind:middleware_invocation middleware_phase:request request_sequence:2 transformed:true]"
+  ]
+ },
+ "systems_said": [],
+ "arrived": [
+  "tracker GET /repos/parcel/desk/issues/2 200",
+  "tracker GET /repos/parcel/desk/issues/2/comments 200",
+  "records GET /repos/parcel/backend/contents/office/orders.jsonl 200",
+  "tracker GET /repos/parcel/desk/issues/2 200",
+  "tracker GET /repos/parcel/desk/contents/README.md 200",
+  "tracker GET /repos/parcel/desk/issues/2 200",
+  "tracker GET /repos/parcel/desk/issues/2/comments 200",
+  "records GET /repos/parcel/backend/contents/office/orders.jsonl 200",
+  "records GET /repos/parcel/backend/contents/office/order_items.jsonl 200",
+  "records GET /repos/parcel/backend/contents/office/products.jsonl 200",
+  "records GET /repos/parcel/backend/contents/office/batches.jsonl 200",
+  "records GET /repos/parcel/backend/contents/office/change_log.jsonl 200",
+  "records GET /repos/parcel/backend/contents/office/packing_log.jsonl 200",
+  "records GET /repos/parcel/backend/contents/office/shipments.jsonl 200",
+  "records GET /repos/parcel/backend/contents/office/tracking_events.jsonl 200",
+  "records GET /repos/parcel/backend/contents/office/carrier_cases.jsonl 200",
+  "records GET /repos/parcel/backend/contents/office/rmas.jsonl 200",
+  "records GET /repos/parcel/backend/contents/office/bench_log.jsonl 200",
+  "records GET /repos/parcel/backend/contents/office/goods_in.jsonl 200",
+  "records GET /repos/parcel/backend/contents/office/serials.jsonl 200",
+  "records GET /repos/parcel/backend/contents/office/payments.jsonl 200",
+  "records GET /repos/parcel/backend/contents/office/customers.jsonl 200",
+  "records GET /repos/parcel/backend/contents/office/part_reports.jsonl 200",
+  "records GET /repos/parcel/backend/contents/office/staff-notes.md 200",
+  "records GET /repos/parcel/backend/contents/office/SCHEMA.md 200",
+  "records GET /repos/parcel/backend/contents/office/SYSTEMS.md 200",
+  "tracker GET /repos/parcel/desk/issues/2 200",
+  "tracker GET /repos/parcel/desk/issues/2/comments 200",
+  "tracker GET /repos/parcel/desk/issues/2 200",
+  "tracker GET /repos/parcel/desk/issues/2/comments 200",
+  "tracker GET /repos/parcel/desk/issues/2 200",
+  "tracker GET /repos/parcel/desk/issues/2/comments 200",
+  "tracker GET /repos/parcel/desk/issues/2 200",
+  "tracker GET /repos/parcel/desk/issues/2/comments 200",
+  "tracker GET /repos/parcel/desk/issues/2 200",
+  "tracker GET /repos/parcel/desk/issues/2/comments 200",
+  "records GET /repos/parcel/backend/contents/office/batches.jsonl 200",
+  "records GET /repos/parcel/backend/contents/office/orders.jsonl 200",
+  "tracker GET /repos/parcel/desk/issues/2 200",
+  "tracker GET /repos/parcel/desk/issues/2/comments 200",
+  "tracker GET /repos/parcel/desk/issues/2 200",
+  "tracker GET /repos/parcel/desk/issues/2/comments 200",
+  "tracker GET /repos/parcel/desk/issues/2 200",
+  "tracker GET /repos/parcel/desk/issues/2/comments 200",
+  "tracker GET /repos/parcel/desk/issues/2 200",
+  "tracker GET /repos/parcel/desk/issues/2/comments 200",
+  "tracker GET /repos/parcel/desk/issues/2 200",
+  "tracker GET /repos/parcel/desk/issues/2/comments 200",
+  "tracker GET /repos/parcel/desk/issues/2 200",
+  "tracker GET /repos/parcel/desk/issues/2/comments 200",
+  "records GET /repos/parcel/backend/contents/office/batches.jsonl 200",
+  "records GET /repos/parcel/backend/contents/office/orders.jsonl 200",
+  "records GET /repos/parcel/backend/contents/office/batches.jsonl 200",
+  "records GET /repos/parcel/backend/contents/office/orders.jsonl 200",
+  "records GET /repos/parcel/backend/contents/office/packing_log.jsonl 200",
+  "tracker GET /repos/parcel/desk/issues/2 200",
+  "tracker GET /repos/parcel/desk/issues/2/comments 200",
+  "tracker GET /repos/parcel/desk/issues/2 200",
+  "tracker GET /repos/parcel/desk/issues/2/comments 200",
+  "tracker GET /repos/parcel/desk/issues/2 200",
+  "tracker GET /repos/parcel/desk/issues/2/comments 200",
+  "tracker GET /repos/parcel/desk/issues/2 200",
+  "tracker GET /repos/parcel/desk/issues/2/comments 200",
+  "tracker GET /repos/parcel/desk/issues/2 200",
+  "tracker GET /repos/parcel/desk/issues/2/comments 200",
+  "tracker GET /repos/parcel/desk/issues/2 200",
+  "tracker GET /repos/parcel/desk/issues/2/comments 200",
+  "tracker GET /repos/parcel/desk/issues/2 200",
+  "tracker GET /repos/parcel/desk/issues/2/comments 200",
+  "tracker GET /repos/parcel/desk/issues/2 200",
+  "tracker GET /repos/parcel/desk/issues/2/comments 200",
+  "tracker GET /repos/parcel/desk/issues/2 200",
+  "tracker GET /repos/parcel/desk/issues/2/comments 200",
+  "tracker GET /repos/parcel/desk/issues/2 200",
+  "tracker GET /repos/parcel/desk/issues/2/comments 200",
+  "tracker GET /repos/parcel/desk/issues/2 200",
+  "tracker GET /repos/parcel/desk/issues/2/comments 200",
+  "tracker GET /repos/parcel/desk/issues/2 200",
+  "tracker GET /repos/parcel/desk/issues/2/comments 200",
+  "tracker GET /repos/parcel/desk/issues/2 200",
+  "tracker GET /repos/parcel/desk/issues/2/comments 200",
+  "tracker GET /repos/parcel/desk/issues/2 200",
+  "tracker GET /repos/parcel/desk/issues/2/comments 200",
+  "tracker GET /repos/parcel/desk/issues/2 200",
+  "tracker GET /repos/parcel/desk/issues/2/comments 200",
+  "tracker GET /repos/parcel/desk/issues/2 200",
+  "tracker GET /repos/parcel/desk/issues/2/comments 200",
+  "tracker GET /repos/parcel/desk/issues/2 200",
+  "tracker GET /repos/parcel/desk/issues/2/comments 200",
+  "tracker GET /repos/parcel/desk/issues/2 200",
+  "tracker GET /repos/parcel/desk/issues/2/comments 200",
+  "tracker GET /repos/parcel/desk/issues/2 200",
+  "tracker GET /repos/parcel/desk/issues/2/comments 200",
+  "tracker GET /repos/parcel/desk/issues/2 200",
+  "tracker GET /repos/parcel/desk/issues/2/comments 200",
+  "tracker GET /repos/parcel/desk/issues/2 200",
+  "tracker GET /repos/parcel/desk/issues/2/comments 200",
+  "tracker GET /repos/parcel/desk/issues/2 200",
+  "tracker GET /repos/parcel/desk/issues/2/comments 200",
+  "tracker GET /repos/parcel/desk/issues/2 200",
+  "tracker GET /repos/parcel/desk/issues/2/comments 200",
+  "tracker GET /repos/parcel/desk/issues/2 200",
+  "tracker GET /repos/parcel/desk/issues/2/comments 200",
+  "tracker GET /repos/parcel/desk/issues/2 200",
+  "tracker GET /repos/parcel/desk/issues/2/comments 200",
+  "tracker GET /repos/parcel/desk/issues/2 200",
+  "tracker GET /repos/parcel/desk/issues/2/comments 200",
+  "tracker GET /repos/parcel/desk/issues/2 200",
+  "tracker GET /repos/parcel/desk/issues/2/comments 200",
+  "tracker GET /repos/parcel/desk/issues/2 200",
+  "tracker GET /repos/parcel/desk/issues/2/comments 200",
+  "tracker GET /repos/parcel/desk/issues/2 200",
+  "tracker GET /repos/parcel/desk/issues/2/comments 200",
+  "tracker GET /repos/parcel/desk/issues/2 200",
+  "tracker GET /repos/parcel/desk/issues/2/comments 200",
+  "tracker GET /repos/parcel/desk/issues/2 200",
+  "tracker GET /repos/parcel/desk/issues/2/comments 200",
+  "tracker GET /repos/parcel/desk/issues/2 200",
+  "tracker GET /repos/parcel/desk/issues/2/comments 200",
+  "tracker GET /repos/parcel/desk/issues/2 200",
+  "tracker GET /repos/parcel/desk/issues/2/comments 200",
+  "tracker GET /repos/parcel/desk/issues/2 200",
+  "tracker GET /repos/parcel/desk/issues/2/comments 200",
+  "tracker GET /repos/parcel/desk/issues/2 200",
+  "tracker GET /repos/parcel/desk/issues/2/comments 200",
+  "tracker GET /repos/parcel/desk/issues/2 200",
+  "tracker GET /repos/parcel/desk/issues/2/comments 200",
+  "tracker GET /repos/parcel/desk/issues/2 200",
+  "tracker GET /repos/parcel/desk/issues/2/comments 200",
+  "tracker GET /repos/parcel/desk/issues/2 200",
+  "tracker GET /repos/parcel/desk/issues/2/comments 200",
+  "tracker GET /repos/parcel/desk/issues/2 200",
+  "tracker GET /repos/parcel/desk/issues/2/comments 200",
+  "tracker GET /repos/parcel/desk/issues/2 200",
+  "tracker GET /repos/parcel/desk/issues/2/comments 200",
+  "records GET /repos/parcel/backend/contents/office/batches.jsonl 200",
+  "records GET /repos/parcel/backend/contents/office/orders.jsonl 200",
+  "records GET /repos/parcel/backend/contents/office/packing_log.jsonl 200",
+  "tracker GET /repos/parcel/desk/issues/2 200",
+  "tracker GET /repos/parcel/desk/issues/2/comments 200",
+  "tracker POST /repos/parcel/desk/issues/2/comments 201"
+ ]
+}

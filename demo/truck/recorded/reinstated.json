@@ -1,0 +1,128 @@
+{
+ "run": "pt-e5d2dc21fc38",
+ "recorded": "2026-12-23",
+ "commit": "",
+ "program": "e0092174b6cd1afd",
+ "models": {
+  "front": {
+   "model": "deepseek-v4-pro",
+   "reviewers": "deepseek-v4.1-flash",
+   "service": "DeepSeek's API"
+  },
+  "room": {
+   "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+   "service": "NVIDIA's API"
+  }
+ },
+ "issue": 1,
+ "seconds": 172.38,
+ "triage": {
+  "look_up": [
+   {
+    "fields": [
+     "date"
+    ],
+    "topic": "pickup",
+    "words": "Is the pickup for PK-7718 actually booked, or should we book it now?"
+   }
+  ],
+  "questions": [
+   {
+    "depends_on": [
+     "pickup"
+    ],
+    "from_guide": "",
+    "words": "Is it actually booked, or should we book it now? (Do we need to book another truck?)"
+   },
+   {
+    "depends_on": [],
+    "from_guide": "Phone changes can lag in the dashboard, so after a change by phone don't go by the dashboard alone. But whether their pickup is really reinstated is what has to be checked.",
+    "words": "The dashboard still says cancelled after our dispatcher called to reinstate tomorrow's pickup for PK-7718."
+   }
+  ]
+ },
+ "opinions": {
+  "first": {
+   "open": "The reinstatement request for PU-957904 made by phone on 2026-12-14 has not been answered by the carrier yet (carrier_answer: open). Until the carrier answers, it is unclear whether a pickup will be booked for tomorrow.",
+   "form": {
+    "by": "first",
+    "topics": {
+     "pickup": {
+      "conclusion": "undecided",
+      "open": true,
+      "rows": {}
+     }
+    }
+   }
+  },
+  "second": {
+   "open": "The customer rang today (2026-12-14) asking for tomorrow's truck again; the reinstate request was passed on to the carrier but the carrier has not answered yet (carrier_answer open). So whether a courier will come tomorrow is still open.",
+   "form": {
+    "by": "second",
+    "topics": {
+     "pickup": {
+      "conclusion": "undecided",
+      "open": true,
+      "rows": {}
+     }
+    }
+   }
+  }
+ },
+ "investigator": {
+  "steps": [
+   {
+    "said": "",
+    "command": "cat /sandbox/office/SYSTEMS.md"
+   },
+   {
+    "said": "Now let me query both systems for order PK-7718's pickups and labels as instructed.",
+    "command": "carrier /v1/orders/PK-7718/pickups"
+   },
+   {
+    "said": "",
+    "command": "label-store /v1/orders/PK-7718/labels"
+   },
+   {
+    "said": "The carrier system now shows the full picture. Let me verify the booking details once more by checking the individual pickup and dispatch endpoints, since the carrier's answer is now settled.",
+    "command": "carrier /v1/pickups/PU-957904"
+   },
+   {
+    "said": "",
+    "command": "carrier /v1/pickups/PU-957904/dispatch"
+   }
+  ],
+  "found": "The carrier confirms PU-957904 for PK-7718: status confirmed, date 2026-12-15, window 13:15 to 15:45. The reinstate change (CH-40719) is accepted and the dispatch state is planned. No scans exist, so the carrier has not collected the parcel yet. The office records were behind; the carrier's answer settles it.",
+  "form": {
+   "by": "investigator",
+   "topics": {
+    "pickup": {
+     "conclusion": "pickup_window",
+     "open": false,
+     "rows": {
+      "pickup": {
+       "path": "/v1/pickups/PU-957904",
+       "system": "carrier"
+      }
+     }
+    }
+   }
+  }
+ },
+ "gate": "released",
+ "reasons": {},
+ "release": {
+  "pickup": {
+   "conclusion": "pickup_window",
+   "values": {
+    "pickup_id": "PU-957904",
+    "from": "13:15",
+    "to": "15:45"
+   },
+   "fields": {
+    "date": "2026-12-15"
+   }
+  }
+ },
+ "reply": "The dashboard may lag after a phone change, so don't go by it alone. Your pickup for PK-7718 is booked: PU-957904, tomorrow Tuesday 15 December between 13:15 and 15:45. Don't book another one."
+}

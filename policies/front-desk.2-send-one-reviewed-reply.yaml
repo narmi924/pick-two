@@ -1,0 +1,32 @@
+# The front desk, step 2: send-one-reviewed-reply.
+version: 1
+network_policies:
+  publish:
+    name: publish
+    endpoints:
+    - host: host.openshell.internal
+      port: 18320
+      protocol: rest
+      enforcement: enforce
+      rules:
+      - allow:
+          method: POST
+          path: /repos/parcel/desk/issues/4/comments
+    binaries:
+    - path: /usr/bin/python3.12
+network_middlewares:
+  seal:
+    name: seal
+    middleware: pick-two-seal
+    order: 1
+    on_error: fail_closed
+    config:
+      post: /repos/parcel/desk/issues/4/comments
+      text: Yes, a courier is booked to collect PK-482915 today between 10:30 and 12:45. Your dock closes at 13:00, so that window works. There's no need to book
+        another one.
+      kind: front
+      read: []
+      host: host.openshell.internal:18320
+    endpoints:
+      include:
+      - '**'

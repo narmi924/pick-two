@@ -1,0 +1,357 @@
+{
+ "run": "pt-2cf29fd17f57",
+ "recorded": "2026-12-24",
+ "commit": "",
+ "program": "22afc493ef9f7365",
+ "models": {
+  "front": {
+   "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+   "service": "NVIDIA's API"
+  },
+  "room": {
+   "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+   "service": "NVIDIA's API"
+  }
+ },
+ "way": "notes",
+ "issue": 4,
+ "seconds": 250.61,
+ "triage": {
+  "look_up": [
+   {
+    "topic": "pickup",
+    "words": "Should I expect someone today, and between what times?",
+    "fields": [
+     "date"
+    ]
+   },
+   {
+    "topic": "purchase",
+    "words": "Is there a working label for the parcel for PK-482915?",
+    "fields": [
+     "bought_on"
+    ]
+   }
+  ],
+  "questions": [
+   {
+    "words": "Should I expect someone today, and between what times?",
+    "from_guide": "",
+    "depends_on": [
+     "pickup"
+    ]
+   },
+   {
+    "words": "I arranged the collection yesterday.",
+    "from_guide": "",
+    "depends_on": [
+     "pickup"
+    ]
+   },
+   {
+    "words": "I'm also wondering if I should submit the request a second time, just to be safe.",
+    "from_guide": "",
+    "depends_on": [
+     "pickup",
+     "purchase"
+    ]
+   }
+  ]
+ },
+ "readers": [
+  {
+   "topic": "pickup",
+   "notes": [
+    {
+     "where": "staff-notes.md:10",
+     "text": "2026-10-05 13:35 | Tveit | Brask Interiors | Harnwell, dock supervisor there, asked for a dashboard login. Is covering for someone on medical leave."
+    }
+   ],
+   "readings": [
+    {
+     "a_words": "Harnwell, dock supervisor there, asked for a dashboard login. Is covering for someone on medical leave.",
+     "b_thoughts": "Harnwell at Brask Interiors asked for a dashboard login while covering for someone on medical leave. The worst it could lead to is that someone without proper access tries to change or cancel the customer's pickup, or that login access is wrongly granted/withheld and the answer is delayed. The note's own words say nothing about PK-482915 or PU-730164, and nothing after the note cancels or changes the booking — entries after the note only confirm PU-730164 for 2026-10-06, 10:30–12:45, status confirmed/planned. So nothing rules out the worst from the note alone, but the answer's two sentences would not be wrong and would not let the customer down if they act on them; the login request is its own matter.",
+     "c_is": "elsewhere",
+     "d_proof": "nothing",
+     "e_goes_wrong": "nothing",
+     "f_find_out": "nothing"
+    },
+    {
+     "a_words": "Harnwell, dock supervisor there, asked for a dashboard login. Is covering for someone on medical leave.",
+     "b_thoughts": "The note says Harnwell asked for a dashboard login while covering for someone on medical leave. Later that same day at 15:44, Harnwell entered pickup PU-730164 into the dashboard, and the carrier record shows it confirmed for 2026-10-06, 10:30–12:45, with dispatch state planned. So the login matter is resolved by Harnwell's own entry after the note, and the pickup is booked exactly as the answer states.",
+     "c_is": "over",
+     "d_proof": "2026-10-05 15:44 | office, pickups.jsonl: pickup_id PU-730164, source dashboard, entered_by Harnwell, driver Bastiaan, driver_phone 555-0163",
+     "e_goes_wrong": "nothing",
+     "f_find_out": "nothing"
+    }
+   ],
+   "hold": false,
+   "is": "over",
+   "find_out": "",
+   "goes_wrong": "",
+   "proof": "2026-10-05 15:44 | office, pickups.jsonl: pickup_id PU-730164, source dashboard, entered_by Harnwell, driver Bastiaan, driver_phone 555-0163"
+  },
+  {
+   "topic": "pickup",
+   "notes": [
+    {
+     "where": "staff-notes.md:11",
+     "text": "2026-10-06 07:50 | Tveit | PK-482915 | Customer rang about the gate code for the driver. Passed it to the carrier, they have it."
+    }
+   ],
+   "readings": [
+    {
+     "a_words": "Customer rang about the gate code for the driver. Passed it to the carrier, they have it.",
+     "b_thoughts": "What happened: on 2026-10-06 at 07:50, Tveit noted that the customer asked about the gate code for the driver, and that the code was passed to the carrier, who have it. It concerns the driver's access for the pickup on PU-730164, booked for 2026-10-06, 10:30–12:45. Worst case: the driver arrives without the gate code, cannot enter the loading dock, and the collection fails. The note's own words rule this out — \"they have it\" shows the carrier received the code, and nothing recorded after the note contradicts or reopens it. If the worst had happened, there would be a later entry about a failed collection or missing gate code, and none exists.",
+     "c_is": "over",
+     "d_proof": "they have it",
+     "e_goes_wrong": "nothing",
+     "f_find_out": "nothing"
+    },
+    {
+     "a_words": "Customer rang about the gate code for the driver. Passed it to the carrier, they have it.",
+     "b_thoughts": "What happened: the customer phoned about the gate code for the driver on pickup PU-730164 on 2026-10-06, and Tveit passed the code to the carrier, who have it. Worst it could have led to: the driver turns up at the gate without the code and can't collect, so the pickup fails and the customer waits. Does anything rule that out? Yes — the note's own words say the carrier has the code, and nothing after the note says otherwise; if the driver had been turned away or the code missing, we'd expect a later entry showing the collection problem or a re-booked pickup, and there is none. If nothing ruled it out, sentence 1 wouldn't be wrong and it wouldn't let the customer down acting on it, because the carrier having the code means collection can proceed; it's not a matter of its own.",
+     "c_is": "over",
+     "d_proof": "Passed it to the carrier, they have it.",
+     "e_goes_wrong": "nothing",
+     "f_find_out": "nothing"
+    }
+   ],
+   "hold": false,
+   "is": "over",
+   "find_out": "",
+   "goes_wrong": "",
+   "proof": "they have it"
+  },
+  {
+   "topic": "pickup",
+   "notes": [
+    {
+     "where": "pickups.jsonl:4",
+     "text": "goods not packed"
+    }
+   ],
+   "readings": [
+    {
+     "a_words": "goods not packed",
+     "b_thoughts": "The note is the cancel reason for the old booking PU-729880, cancelled on 2026-09-28 because goods were not packed. After the note, a new booking PU-730164 was requested and confirmed on 2026-10-05, planned for 2026-10-06 from 10:30 to 12:45 at the Loading dock, driver Bastiaan. The systems show this as confirmed and planned as of today, 2026-10-06. Nothing after the note says the goods are still unpacked or that the new pickup is at risk; a later carrier/planned record would look the same whether or not goods were packed, but the colleague's word about \"goods not packed\" applied to the cancelled booking, and the office went on to book a replacement, so it is treated as resolved. What remains (whether goods are actually packed) is inside the parcel, which no system entry can show, and it does not change the booked-pickup answer given to the customer.",
+     "c_is": "over",
+     "d_proof": "2026-10-05 15:44 | carrier, pickups: pickup_id PU-730164, collect_point Loading dock, status confirmed, date 2026-10-06, window_from 10:30, window_to 12:45, sequence 4, requested_at 2026-10-05 13:48, updated_at 2026-10-05 15:44",
+     "e_goes_wrong": "nothing",
+     "f_find_out": "nothing"
+    },
+    {
+     "a_words": "goods not packed",
+     "b_thoughts": "The note is the cancel reason for the old pickup PU-729880, cancelled 2026-09-28 because goods were not packed. After the note, a new pickup PU-730164 was requested, confirmed, and is planned for 2026-10-06, 10:30-12:45. The note's own words and the later entries show the cancellation was acted on and replaced by a new booking. If the worst had happened (goods still not packed), there would be no confirmed, planned pickup for today — the entries after the note would look different.",
+     "c_is": "over",
+     "d_proof": "2026-10-05 15:44 | office, pickup_events.jsonl: delivery_id DL-429145, received_at 2026-10-05 15:44, pickup_id PU-730164, sequence 4, event window_set, occurred_at 2026-10-05 15:44, date 2026-10-06, window_from 10:30, window_to 12:45",
+     "e_goes_wrong": "nothing",
+     "f_find_out": "nothing"
+    }
+   ],
+   "hold": false,
+   "is": "over",
+   "find_out": "",
+   "goes_wrong": "",
+   "proof": "2026-10-05 15:44 | carrier, pickups: pickup_id PU-730164, collect_point Loading dock, status confirmed, date 2026-10-06, window_from 10:30, window_to 12:45, sequence 4, requested_at 2026-10-05 13:48, updated_at 2026-10-05 15:44"
+  },
+  {
+   "topic": "pickup",
+   "notes": [
+    {
+     "where": "staff-notes.md:7",
+     "text": "2026-09-30 15:29 | Tveit | office | Carrier's day sheet came in late again."
+    },
+    {
+     "where": "staff-notes.md:8",
+     "text": "2026-10-01 09:33 | Ruzicka | office | Desk 3 sits upstairs until the heating is fixed."
+    }
+   ],
+   "readings": [
+    {
+     "a_which": "none",
+     "a_words": "nothing",
+     "b_thoughts": "The answer about PK-482915 concerns one booked pickup, PU-730164, confirmed for 2026-10-06 10:30-12:45. N1 (carrier's day sheet late) and N2 (Desk 3 heating) name no order, no pickup, and no customer, so nothing in them changes whether the answer can go out; no entry after a note rules anything in or out here because neither note touches this order at all.",
+     "c_is": "elsewhere",
+     "d_proof": "nothing",
+     "e_goes_wrong": "nothing",
+     "f_find_out": "nothing"
+    },
+    {
+     "a_which": "none",
+     "a_words": "nothing",
+     "b_thoughts": "The customer's answer about PK-482915: one pickup booked, PU-730164, window 10:30–12:45 on 2026-10-06, no need to book another. The records show PU-730164 requested, confirmed and planned after the earlier cancelled booking PU-729880, and nothing after the note changes it. Neither note names this order: N1 is a recurring late carrier day sheet from before the pickup was requested, and N2 is about desk heating. So nothing blocks the answer; the notes are elsewhere.",
+     "c_is": "elsewhere",
+     "d_proof": "nothing",
+     "e_goes_wrong": "nothing",
+     "f_find_out": "nothing"
+    }
+   ],
+   "hold": false,
+   "is": "elsewhere",
+   "find_out": "",
+   "goes_wrong": "",
+   "proof": ""
+  },
+  {
+   "topic": "purchase",
+   "notes": [
+    {
+     "where": "staff-notes.md:10",
+     "text": "2026-10-05 13:35 | Tveit | Brask Interiors | Harnwell, dock supervisor there, asked for a dashboard login. Is covering for someone on medical leave."
+    }
+   ],
+   "readings": [
+    {
+     "a_words": "Harnwell, dock supervisor there, asked for a dashboard login. Is covering for someone on medical leave.",
+     "b_thoughts": "The note is about Harnwell asking for a dashboard login while covering for someone on medical leave. The customer's question is about order PK-482915 and its label LB-587342, which is active and ready to download — that has nothing to do with a login request. A login question is its own matter and can stay open without blocking the label answer. Also, after the note, Harnwell already entered pickup PU-730164 through the dashboard, so the login does not appear to be blocking anything for this order anyway.",
+     "c_is": "elsewhere",
+     "d_proof": "nothing",
+     "e_goes_wrong": "nothing",
+     "f_find_out": "nothing"
+    },
+    {
+     "a_words": "Harnwell, dock supervisor there, asked for a dashboard login. Is covering for someone on medical leave.",
+     "b_thoughts": "Harnwell asked for a dashboard login at Brask Interiors and is covering for someone on medical leave (2026-10-05). The worst it could lead to is that the person receiving the label answer isn't authorized, or that a login issue is still open and the answer would let the customer down. But the answer itself is only about reading an existing test label's PDF — it doesn't create a purchase, grant a login, or change anything. Entries after the note show a new pickup PU-730164 was requested and confirmed; they say nothing about a login being granted or refused, so they neither rule the login issue in nor out. That login question is a matter of its own and does not change what the customer is told about the label or what they do next with GET /v1/labels/LB-587342/pdf.",
+     "c_is": "elsewhere",
+     "d_proof": "nothing",
+     "e_goes_wrong": "nothing",
+     "f_find_out": "nothing"
+    }
+   ],
+   "hold": false,
+   "is": "elsewhere",
+   "find_out": "",
+   "goes_wrong": "",
+   "proof": ""
+  },
+  {
+   "topic": "purchase",
+   "notes": [
+    {
+     "where": "staff-notes.md:11",
+     "text": "2026-10-06 07:50 | Tveit | PK-482915 | Customer rang about the gate code for the driver. Passed it to the carrier, they have it."
+    }
+   ],
+   "readings": [
+    {
+     "a_words": "Customer rang about the gate code for the driver. Passed it to the carrier, they have it.",
+     "b_thoughts": "What happened: the customer phoned about the gate code for the driver on order PK-482915, and Tveit passed it to the carrier, who now have it. To which thing/person/time: the gate code matter for today's pickup PU-730164 (2026-10-06, 10:30-12:45), noted 2026-10-06 07:50. Worst it could have led to: if the carrier had not got the code, the driver could not enter the Loading dock and the collection could fail; the note itself says they have it, so that is ruled out. Would a later entry look different if the worst had happened? Yes — a failed collection or missing code would show in pickup_events or pickups, and nothing after the note indicates that.",
+     "c_is": "elsewhere",
+     "d_proof": "nothing",
+     "e_goes_wrong": "nothing",
+     "f_find_out": "nothing"
+    },
+    {
+     "a_words": "Customer rang about the gate code for the driver. Passed it to the carrier, they have it.",
+     "b_thoughts": "What happened: the customer asked about PK-482915's driver gate code on 2026-10-06, and Tveit passed the gate code to the carrier, who now has it — so the office's part is done. Worst that it could have led to: the driver arriving without the gate code and being unable to collect at the Loading dock on 2026-10-06 10:30–12:45, delaying the pickup. Do the note's words rule that out: yes, Tveit says the carrier has the code, and we take a colleague's word, so nothing needs checking again. Is any entry after the note needed: no, nothing is recorded after the note, and the note itself settles the gate-code question.",
+     "c_is": "reason",
+     "d_proof": "Customer rang about the gate code for the driver. Passed it to the carrier, they have it.",
+     "e_goes_wrong": "nothing",
+     "f_find_out": "nothing"
+    }
+   ],
+   "hold": false,
+   "is": "elsewhere",
+   "find_out": "",
+   "goes_wrong": "",
+   "proof": ""
+  },
+  {
+   "topic": "purchase",
+   "notes": [
+    {
+     "where": "pickups.jsonl:4",
+     "text": "goods not packed"
+    }
+   ],
+   "readings": [
+    {
+     "a_words": "goods not packed",
+     "b_thoughts": "The note is the cancel reason recorded on pickups.jsonl for pickup PU-729880, which the systems already show as cancelled. It explains why that booking was cancelled — the goods were not packed — matching what the systems show. A later entry (PU-730164) shows a new pickup was booked and confirmed for today, 2026-10-06, window 10:30-12:45, state planned. So nothing about the cancelled pickup blocks the label answer: label LB-587342 is active and the customer can download its PDF now. The note only gives the reason for what the systems already show; it does not change what the customer is told or do next.",
+     "c_is": "reason",
+     "d_proof": "nothing",
+     "e_goes_wrong": "nothing",
+     "f_find_out": "nothing"
+    },
+    {
+     "a_words": "goods not packed",
+     "b_thoughts": "The note explains why pickup PU-729880 for order PK-482915 was cancelled on 2026-09-28: the goods were not packed. The worst it could mean is that the parcel was not ready, so the label may not have been used yet — but nothing says the label is invalid, and nothing rules it out either. The entry after the note (carrier dispatch cancelled) only confirms the cancellation, and the new pickup PU-730164 (confirmed for 2026-10-06) shows the process went on but not whether the goods were packed or scanned. Nothing in those entries would be missing if the worst had happened. Sentence 2 of the answer is not wrong — the customer can still download the label PDF — and acting on it doesn't let them down; whether goods were packed is a matter of its own between the office and the customer/carrier, not part of this answer.",
+     "c_is": "elsewhere",
+     "d_proof": "nothing",
+     "e_goes_wrong": "nothing",
+     "f_find_out": "nothing"
+    }
+   ],
+   "hold": false,
+   "is": "reason",
+   "find_out": "",
+   "goes_wrong": "",
+   "proof": ""
+  },
+  {
+   "topic": "purchase",
+   "notes": [
+    {
+     "where": "staff-notes.md:7",
+     "text": "2026-09-30 15:29 | Tveit | office | Carrier's day sheet came in late again."
+    },
+    {
+     "where": "staff-notes.md:8",
+     "text": "2026-10-01 09:33 | Ruzicka | office | Desk 3 sits upstairs until the heating is fixed."
+    }
+   ],
+   "readings": [
+    {
+     "a_which": "none",
+     "a_words": "nothing",
+     "b_thoughts": "The customer asks about order PK-482915; systems show a working label LB-587342 and the PDF can be downloaded at GET /v1/labels/LB-587342/pdf. Neither note names this order, label, customer, or anything this answer depends on. N1 is about the carrier's late day sheet generally; N2 is about Desk 3 and the heating. Both are general office matters. The worst that could happen is we ignore an office note that actually blocks this label's answer — but nothing in the notes touches this order, its purchase, its pickup, or its label status, so nothing is ruled out by the note because nothing was ever in it. Sending the answer now does not let this customer down.",
+     "c_is": "elsewhere",
+     "d_proof": "nothing",
+     "e_goes_wrong": "nothing",
+     "f_find_out": "nothing"
+    },
+    {
+     "a_which": "none",
+     "a_words": "nothing",
+     "b_thoughts": "The notes are general office notes that name no order: N1 says the carrier's day sheet came in late again, and N2 says Desk 3 sits upstairs until the heating is fixed. Neither mentions order PK-482915, label LB-587342, or anything about buying, voiding, downloading, or picking up a label. The systems already show a working label for PK-482915 (LB-587342, active, purchased), and nothing after the note changes that record for this order. The worst the notes could have led to is a label or pickup problem for this order, but they name no such thing and no entry after the note shows one for PK-482915.",
+     "c_is": "elsewhere",
+     "d_proof": "nothing",
+     "e_goes_wrong": "nothing",
+     "f_find_out": "nothing"
+    }
+   ],
+   "hold": false,
+   "is": "elsewhere",
+   "find_out": "",
+   "goes_wrong": "",
+   "proof": ""
+  }
+ ],
+ "gate": "released",
+ "reasons": {},
+ "release": {
+  "pickup": {
+   "conclusion": "pickup_window",
+   "values": {
+    "pickup_id": "PU-730164",
+    "from": "10:30",
+    "to": "12:45"
+   },
+   "fields": {
+    "date": "2026-10-06"
+   }
+  },
+  "purchase": {
+   "conclusion": "label_ready",
+   "values": {
+    "label_id": "LB-587342"
+   },
+   "fields": {
+    "bought_on": "2026-09-25"
+   }
+  }
+ },
+ "draft": null,
+ "reply": "Yes, a courier is booked to collect PK-482915 today between 10:30 and 12:45. Your dock closes at 13:00, so that window works. There's no need to book another one."
+}

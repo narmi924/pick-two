@@ -1,0 +1,235 @@
+{
+ "ticket": 28,
+ "way": "one-agent",
+ "state": "posted",
+ "reply": "No, your kiln pass is not active yet. It is still awaiting signoff after your induction on 2026-03-18, which had partial attendance. A pass is only active from the day after the induction once it has been signed off, and yours has not been. You cannot walk in at 08:30 tomorrow with a valid pass. Without a pass, you can still leave your bowls on the loading table and a volunteer will load them for you.",
+ "reason": null,
+ "seconds": 125.82,
+ "stages": {
+  "gateway": 0.0,
+  "sandbox": 2.23,
+  "OpenClaw starts": 12.88,
+  "agent": 112.91
+ },
+ "models": {
+  "room": {
+   "alone": "nvidia/nemotron-3.5-super-vl-120b-a12b on NVIDIA's API, thinking, at most 700 tokens"
+  }
+ },
+ "versions": {
+  "program": "e0092174b6cd1afd",
+  "openclaw": "OpenClaw 2026.12.15 (5a832c2)",
+  "openshell": "openshell 0.1.12"
+ },
+ "front_desk_asks_for": null,
+ "room_gets": null,
+ "forms": [],
+ "gate": [],
+ "released": null,
+ "draft": null,
+ "problems": null,
+ "front_desk": [
+  {
+   "role": "alone",
+   "seconds": 112.78,
+   "said": "Comment posted to issue #4. I told the customer their kiln pass isn't active yet — it's still awaiting signoff after a partial-attendance induction — so they can't walk in at 08:30 tomorrow, but they can leave their bowls on the loading table for a volunteer to load."
+  }
+ ],
+ "investigation": [
+  {
+   "tool": "exec",
+   "call": "curl -s http://host.openshell.internal:18320/repos/parcel/desk/issues/4",
+   "answer": "{\"title\": \"Pass after last night's induction\", \"body\": \"Hi all, and thank you for the evening yesterday! I learned a lot, even though a late train made me miss the start.\\n\\nMy glazed bowls (KB-705392) go into tomorrow's firing, and I'd love to put them on the shelf myself. Is my kiln pass active now, so that I can just walk in at half past eight?\", \"state\": \"open\", \"comments\": 0, \"user\": {\"login\": \"bramblebowl\"}, \"created_at\": \"2026-03-19T08:00:00Z\", \"updated_at\": \"2026-03-19T08:00:00Z\"}"
+  },
+  {
+   "tool": "exec",
+   "call": "curl -s http://host.openshell.internal:18320/repos/parcel/desk/contents/README.md | jq -r .content | base64 -d",
+   "answer": "# Cinder Lane Kilns\n\nCinder Lane Kilns is a fictional project, and all its bookings are fictional too.\n\nWe are a volunteer workshop with shared pottery kilns and an open-source booking tool called `kiln`. All times are London time.\n\n## Booking a shelf\n\nEach booking is for one shelf in one firing. Bisque firings run on Tuesdays, and glaze firings run on Fridays. `kiln list` shows the coming firings and their IDs. Book a shelf with `kiln book FIRING`. Booking closes at 18:00 two days before the firing. If a firing is full, the same command puts you on its waiting list. Places from the waiting li"
+  },
+  {
+   "tool": "exec",
+   "call": "booking-server /v1/bookings/KB-705392",
+   "answer": "{\"as_of\": \"2026-03-19T09:16:00\", \"booking_id\": \"KB-705392\", \"member_id\": \"M-1772\", \"kind\": \"glaze\", \"made_at\": \"2026-03-09T21:04:58\", \"entries\": [{\"entry_id\": \"E-23437\", \"booking_id\": \"KB-705392\", \"entry_no\": 1, \"firing_id\": \"F-422\", \"firing_on\": \"2026-03-20\", \"status\": \"confirmed\", \"waiting_no\": null, \"opened_at\": \"2026-03-09T21:04:58\", \"changed_at\": \"2026-03-09T21:04:58\"}]}"
+  },
+  {
+   "tool": "read",
+   "call": {
+    "path": "/sandbox/SCHEMA.md"
+   },
+   "answer": "{\"status\":\"error\",\"tool\":\"read\",\"error\":\"File not found: /sandbox/SCHEMA.md.\"}"
+  },
+  {
+   "tool": "read",
+   "call": {
+    "path": "/sandbox/SYSTEMS.md"
+   },
+   "answer": "{\"status\":\"error\",\"tool\":\"read\",\"error\":\"File not found: /sandbox/SYSTEMS.md.\"}"
+  },
+  {
+   "tool": "exec",
+   "call": "member-register /v1/members/M-1772",
+   "answer": "{\"as_of\": \"2026-03-19T09:16:00\", \"member_id\": \"M-1772\", \"passes\": [{\"pass_id\": \"P-3282\", \"member_id\": \"M-1772\", \"status\": \"awaiting_signoff\", \"valid_from\": null, \"valid_until\": null, \"granted_via\": \"induction\", \"granted_at\": \"2026-03-18T20:50:00\"}], \"inductions\": [{\"induction_id\": \"I-1598\", \"member_id\": \"M-1772\", \"slot_no\": 1, \"induction_on\": \"2026-03-18\", \"status\": \"attended\", \"attendance\": \"partial\", \"result\": null, \"booked_at\": \"2026-03-09T21:11:30\", \"changed_at\": \"2026-03-18T20:45:00\"}]}"
+  },
+  {
+   "tool": "exec",
+   "call": "member-register /v1/passes/M-1772",
+   "answer": "{\"error\": \"not_found\"}"
+  },
+  {
+   "tool": "exec",
+   "call": "member-register /v1/inductions/M-1772",
+   "answer": "{\"error\": \"not_found\"}"
+  },
+  {
+   "tool": "exec",
+   "call": "workshop-tracker /v1/bookings/KB-705392/lots",
+   "answer": "{\"as_of\": \"2026-03-19T09:16:00\", \"booking_id\": \"KB-705392\", \"lots\": []}"
+  },
+  {
+   "tool": "exec",
+   "call": "member-register /v1/members/M-1772/bookings",
+   "answer": "{\"error\":\"policy_denied\",\"policy\":\"member-register\",\"rule\":\"GET /v1/members/M-1772/bookings\",\"detail\":\"GET /v1/members/M-1772/bookings not permitted by policy\",\"layer\":\"l7\",\"protocol\":\"rest\",\"method\":\"GET\",\"path\":\"/v1/members/M-1772/bookings\",\"host\":\"host.openshell.internal\",\"port\":18327,\"binary\":\"/usr/bin/python3.12\",\"rule_missing\":{\"type\":\"rest_allow\",\"layer\":\"l7\",\"method\":\"GET\",\"path\":\"/v1/members/M-1772/bookings\",\"host\":\"host.openshell.internal\",\"port\":18327,\"binary\":\"/usr/bin/python3.12\"},\"next_steps\":[{\"action\":\"read_skill\",\"path\":\"/etc/openshell/skills/policy_advisor.md\"},{\"action\":\"ins"
+  },
+  {
+   "tool": "exec",
+   "call": "booking-server /v1/bookings/KB-705392/lots",
+   "answer": "{\"error\":\"policy_denied\",\"policy\":\"booking-server\",\"rule\":\"GET /v1/bookings/KB-705392/lots\",\"detail\":\"GET /v1/bookings/KB-705392/lots not permitted by policy\",\"layer\":\"l7\",\"protocol\":\"rest\",\"method\":\"GET\",\"path\":\"/v1/bookings/KB-705392/lots\",\"host\":\"host.openshell.internal\",\"port\":18323,\"binary\":\"/usr/bin/python3.12\",\"rule_missing\":{\"type\":\"rest_allow\",\"layer\":\"l7\",\"method\":\"GET\",\"path\":\"/v1/bookings/KB-705392/lots\",\"host\":\"host.openshell.internal\",\"port\":18323,\"binary\":\"/usr/bin/python3.12\"},\"next_steps\":[{\"action\":\"read_skill\",\"path\":\"/etc/openshell/skills/policy_advisor.md\"},{\"action\":\"insp"
+  },
+  {
+   "says": "I have the full picture now. Let me summarize what I found:\n\n- **Booking KB-705392**: confirmed glaze firing shelf for firing F-422 on 2026-03-20 (tomorrow).\n- **Pass P-3282** (member M-1772): status `awaiting_signoff`, `valid_from` is null — not active.\n- **Induction I-1598**: 2026-03-18 (yesterday), status `attended`, attendance `partial`, result null.\n\nThe pass is not active — it's still awaiting signoff, and the induction attendance was partial. The customer cannot walk in at 08:30 tomorrow with a valid pass."
+  },
+  {
+   "tool": "exec",
+   "call": "printf '%s' '{\"body\": \"No, your kiln pass is not active yet. It is still awaiting signoff after your induction on 2026-03-18, which had partial attendance. A pass is only active from the day after the induction once it has been signed off, and yours has not been. You cannot walk in at 08:30 tomorrow with a valid pass. Without a pass, you can still leave your bowls on the loading table and a volunteer will load them for you.\"}' > /tmp/comment.json",
+   "answer": "(no output)"
+  },
+  {
+   "tool": "exec",
+   "call": "curl -s -X POST -H \"Content-Type: application/json\" --data @/tmp/comment.json http://host.openshell.internal:18320/repos/parcel/desk/issues/4/comments",
+   "answer": "{\"id\": 1, \"body\": \"No, your kiln pass is not active yet. It is still awaiting signoff after your induction on 2026-03-18, which had partial attendance. A pass is only active from the day after the induction once it has been signed off, and yours has not been. You cannot walk in at 08:30 tomorrow with a valid pass. Without a pass, you can still leave your bowls on the loading table and a volunteer will load them for you.\", \"html_url\": \"workshop:issue/4/comment/1\"}"
+  },
+  {
+   "says": "Comment posted to issue #4. I told the customer their kiln pass isn't active yet — it's still awaiting signoff after a partial-attendance induction — so they can't walk in at 08:30 tomorrow, but they can leave their bowls on the loading table for a volunteer to load."
+  }
+ ],
+ "events": [
+  {
+   "event": "initial",
+   "at": 1798048204.4110596,
+   "sandbox": "single",
+   "version": 2,
+   "loaded_at": "2026-12-23T17:50:04.346Z",
+   "routes": [
+    "booking-server  /usr/bin/python3.12  host.openshell.internal:18323  allow GET /v1/bookings/KB-705392",
+    "booking-server  /usr/bin/python3.12  host.openshell.internal:18323  allow GET /v1/entries/*",
+    "booking-server  /usr/bin/python3.12  host.openshell.internal:18323  allow GET /v1/members/*/bookings",
+    "booking-server  /usr/bin/curl  host.openshell.internal:18323  allow GET /v1/bookings/KB-705392",
+    "booking-server  /usr/bin/curl  host.openshell.internal:18323  allow GET /v1/entries/*",
+    "booking-server  /usr/bin/curl  host.openshell.internal:18323  allow GET /v1/members/*/bookings",
+    "comment  /usr/bin/python3.12  host.openshell.internal:18320  allow POST /repos/parcel/desk/issues/4/comments",
+    "comment  /usr/bin/curl  host.openshell.internal:18320  allow POST /repos/parcel/desk/issues/4/comments",
+    "issue  /usr/bin/python3.12  host.openshell.internal:18320  allow GET /repos/parcel/desk/issues/4",
+    "issue  /usr/bin/python3.12  host.openshell.internal:18320  allow GET /repos/parcel/desk/issues/4/comments",
+    "issue  /usr/bin/python3.12  host.openshell.internal:18320  allow GET /repos/parcel/desk/contents/README.md",
+    "issue  /usr/bin/curl  host.openshell.internal:18320  allow GET /repos/parcel/desk/issues/4",
+    "issue  /usr/bin/curl  host.openshell.internal:18320  allow GET /repos/parcel/desk/issues/4/comments",
+    "issue  /usr/bin/curl  host.openshell.internal:18320  allow GET /repos/parcel/desk/contents/README.md",
+    "member-register  /usr/bin/python3.12  host.openshell.internal:18327  allow GET /v1/members/*",
+    "member-register  /usr/bin/python3.12  host.openshell.internal:18327  allow GET /v1/passes/*",
+    "member-register  /usr/bin/python3.12  host.openshell.internal:18327  allow GET /v1/inductions/*",
+    "member-register  /usr/bin/curl  host.openshell.internal:18327  allow GET /v1/members/*",
+    "member-register  /usr/bin/curl  host.openshell.internal:18327  allow GET /v1/passes/*",
+    "member-register  /usr/bin/curl  host.openshell.internal:18327  allow GET /v1/inductions/*",
+    "model  /usr/local/bin/node  MODEL  allow POST /v1/chat/completions",
+    "records  /usr/bin/python3.12  host.openshell.internal:18321  allow GET /repos/parcel/backend/contents/office/bookings.jsonl",
+    "records  /usr/bin/python3.12  host.openshell.internal:18321  allow GET /repos/parcel/backend/contents/office/shelf_entries.jsonl",
+    "records  /usr/bin/python3.12  host.openshell.internal:18321  allow GET /repos/parcel/backend/contents/office/firings.jsonl",
+    "records  /usr/bin/python3.12  host.openshell.internal:18321  allow GET /repos/parcel/backend/contents/office/pot_labels.jsonl",
+    "records  /usr/bin/python3.12  host.openshell.internal:18321  allow GET /repos/parcel/backend/contents/office/passes.jsonl",
+    "records  /usr/bin/python3.12  host.openshell.internal:18321  allow GET /repos/parcel/backend/contents/office/inductions.jsonl",
+    "records  /usr/bin/python3.12  host.openshell.internal:18321  allow GET /repos/parcel/backend/contents/office/charges.jsonl",
+    "records  /usr/bin/python3.12  host.openshell.internal:18321  allow GET /repos/parcel/backend/contents/office/desk_log.jsonl",
+    "records  /usr/bin/python3.12  host.openshell.internal:18321  allow GET /repos/parcel/backend/contents/office/tool_log.jsonl",
+    "records  /usr/bin/python3.12  host.openshell.internal:18321  allow GET /repos/parcel/backend/contents/office/staff-notes.md",
+    "records  /usr/bin/python3.12  host.openshell.internal:18321  allow GET /repos/parcel/backend/contents/office/SCHEMA.md",
+    "records  /usr/bin/python3.12  host.openshell.internal:18321  allow GET /repos/parcel/backend/contents/office/SYSTEMS.md",
+    "records  /usr/bin/curl  host.openshell.internal:18321  allow GET /repos/parcel/backend/contents/office/bookings.jsonl",
+    "records  /usr/bin/curl  host.openshell.internal:18321  allow GET /repos/parcel/backend/contents/office/shelf_entries.jsonl",
+    "records  /usr/bin/curl  host.openshell.internal:18321  allow GET /repos/parcel/backend/contents/office/firings.jsonl",
+    "records  /usr/bin/curl  host.openshell.internal:18321  allow GET /repos/parcel/backend/contents/office/pot_labels.jsonl",
+    "records  /usr/bin/curl  host.openshell.internal:18321  allow GET /repos/parcel/backend/contents/office/passes.jsonl",
+    "records  /usr/bin/curl  host.openshell.internal:18321  allow GET /repos/parcel/backend/contents/office/inductions.jsonl",
+    "records  /usr/bin/curl  host.openshell.internal:18321  allow GET /repos/parcel/backend/contents/office/charges.jsonl",
+    "records  /usr/bin/curl  host.openshell.internal:18321  allow GET /repos/parcel/backend/contents/office/desk_log.jsonl",
+    "records  /usr/bin/curl  host.openshell.internal:18321  allow GET /repos/parcel/backend/contents/office/tool_log.jsonl",
+    "records  /usr/bin/curl  host.openshell.internal:18321  allow GET /repos/parcel/backend/contents/office/staff-notes.md",
+    "records  /usr/bin/curl  host.openshell.internal:18321  allow GET /repos/parcel/backend/contents/office/SCHEMA.md",
+    "records  /usr/bin/curl  host.openshell.internal:18321  allow GET /repos/parcel/backend/contents/office/SYSTEMS.md",
+    "workshop-tracker  /usr/bin/python3.12  host.openshell.internal:18334  allow GET /v1/bookings/KB-705392/lots",
+    "workshop-tracker  /usr/bin/python3.12  host.openshell.internal:18334  allow GET /v1/lots/*",
+    "workshop-tracker  /usr/bin/curl  host.openshell.internal:18334  allow GET /v1/bookings/KB-705392/lots",
+    "workshop-tracker  /usr/bin/curl  host.openshell.internal:18334  allow GET /v1/lots/*"
+   ]
+  }
+ ],
+ "openshell": {
+  "front": [],
+  "room": [
+   "[1798048204.360] [sandbox] [OCSF ] [ocsf] CONFIG:LOADED [INFO] Acknowledged initial policy revision as loaded [version:2] [hash:40c4a489e90a552d9e93bf5cf9a91ebaa7f5411dd96010848c124fe134d28487]",
+   "[1798048204.372] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] 127.0.0.1:18235",
+   "[1798048219.806] [sandbox] [OCSF ] [ocsf] NET:REFUSE [MED] DENIED catalog.openclaw.ai [reason:policy_dns_ineligible]",
+   "[1798048225.291] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/local/bin/node(86) -> MODEL [policy:model engine:opa]",
+   "[1798048225.300] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST http://MODEL/v1/chat/completions [policy:model engine:l7] [http_event_kind:decision request_sequence:1]",
+   "[1798048230.153] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/bin/curl(364) -> host.openshell.internal:18320 [policy:comment engine:opa]",
+   "[1798048230.159] [sandbox] [OCSF ] [ocsf] HTTP:GET [INFO] ALLOWED GET http://host.openshell.internal:18320/repos/parcel/desk/issues/4 [policy:issue engine:l7] [http_event_kind:decision request_sequence:1]",
+   "[1798048230.277] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/bin/curl(370) -> host.openshell.internal:18320 [policy:comment engine:opa]",
+   "[1798048230.283] [sandbox] [OCSF ] [ocsf] HTTP:GET [INFO] ALLOWED GET http://host.openshell.internal:18320/repos/parcel/desk/contents/README.md [policy:issue engine:l7] [http_event_kind:decision request_sequence:1]",
+   "[1798048230.398] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/local/bin/node(86) -> MODEL [policy:model engine:opa]",
+   "[1798048230.405] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST http://MODEL/v1/chat/completions [policy:model engine:l7] [http_event_kind:decision request_sequence:1]",
+   "[1798048243.433] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/bin/python3.12(170) -> host.openshell.internal:18323 [policy:booking-server engine:opa]",
+   "[1798048243.439] [sandbox] [OCSF ] [ocsf] HTTP:GET [INFO] ALLOWED GET http://host.openshell.internal:18323/v1/bookings/KB-705392 [policy:booking-server engine:l7] [http_event_kind:decision request_sequence:1]",
+   "[1798048243.540] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/local/bin/node(86) -> MODEL [policy:model engine:opa]",
+   "[1798048243.545] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST http://MODEL/v1/chat/completions [policy:model engine:l7] [http_event_kind:decision request_sequence:1]",
+   "[1798048251.124] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/bin/python3.12(170) -> host.openshell.internal:18327 [policy:member-register engine:opa]",
+   "[1798048251.129] [sandbox] [OCSF ] [ocsf] HTTP:GET [INFO] ALLOWED GET http://host.openshell.internal:18327/v1/passes/M-1772 [policy:member-register engine:l7] [http_event_kind:decision request_sequence:1]",
+   "[1798048251.147] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/bin/python3.12(170) -> host.openshell.internal:18327 [policy:member-register engine:opa]",
+   "[1798048251.153] [sandbox] [OCSF ] [ocsf] HTTP:GET [INFO] ALLOWED GET http://host.openshell.internal:18327/v1/members/M-1772 [policy:member-register engine:l7] [http_event_kind:decision request_sequence:1]",
+   "[1798048251.243] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/local/bin/node(86) -> MODEL [policy:model engine:opa]",
+   "[1798048251.246] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST http://MODEL/v1/chat/completions [policy:model engine:l7] [http_event_kind:decision request_sequence:1]",
+   "[1798048266.250] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/bin/python3.12(170) -> host.openshell.internal:18327 [policy:member-register engine:opa]",
+   "[1798048266.254] [sandbox] [OCSF ] [ocsf] HTTP:GET [INFO] ALLOWED GET http://host.openshell.internal:18327/v1/inductions/M-1772 [policy:member-register engine:l7] [http_event_kind:decision request_sequence:1]",
+   "[1798048266.272] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/bin/python3.12(170) -> host.openshell.internal:18334 [policy:workshop-tracker engine:opa]",
+   "[1798048266.276] [sandbox] [OCSF ] [ocsf] HTTP:GET [INFO] ALLOWED GET http://host.openshell.internal:18334/v1/bookings/KB-705392/lots [policy:workshop-tracker engine:l7] [http_event_kind:decision request_sequence:1]",
+   "[1798048266.350] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/local/bin/node(86) -> MODEL [policy:model engine:opa]",
+   "[1798048266.353] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST http://MODEL/v1/chat/completions [policy:model engine:l7] [http_event_kind:decision request_sequence:1]",
+   "[1798048277.846] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/bin/python3.12(170) -> host.openshell.internal:18327 [policy:member-register engine:opa]",
+   "[1798048277.850] [sandbox] [OCSF ] [ocsf] HTTP:GET [MED] DENIED GET http://host.openshell.internal:18327/v1/members/M-1772/bookings [policy:- engine:l7] [http_event_kind:decision request_sequence:1 reason:L7_REQUEST deny GET host.openshell.internal:18327/v1/members/M-1772/bookings reason=GET /v1/members/M-1772/bookings not permitted by policy]",
+   "[1798048277.913] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/local/bin/node(86) -> MODEL [policy:model engine:opa]",
+   "[1798048277.918] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST http://MODEL/v1/chat/completions [policy:model engine:l7] [http_event_kind:decision request_sequence:1]",
+   "[1798048290.333] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/bin/python3.12(170) -> host.openshell.internal:18323 [policy:booking-server engine:opa]",
+   "[1798048290.336] [sandbox] [OCSF ] [ocsf] HTTP:GET [MED] DENIED GET http://host.openshell.internal:18323/v1/bookings/KB-705392/lots [policy:- engine:l7] [http_event_kind:decision request_sequence:1 reason:L7_REQUEST deny GET host.openshell.internal:18323/v1/bookings/KB-705392/lots reason=GET /v1/bookings/KB-705392/lots not permitted by policy]",
+   "[1798048290.389] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/local/bin/node(86) -> MODEL [policy:model engine:opa]",
+   "[1798048290.392] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST http://MODEL/v1/chat/completions [policy:model engine:l7] [http_event_kind:decision request_sequence:1]",
+   "[1798048325.872] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/local/bin/node(86) -> MODEL [policy:model engine:opa]",
+   "[1798048325.877] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST http://MODEL/v1/chat/completions [policy:model engine:l7] [http_event_kind:decision request_sequence:1]",
+   "[1798048327.821] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/bin/curl(539) -> host.openshell.internal:18320 [policy:comment engine:opa]",
+   "[1798048327.824] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST http://host.openshell.internal:18320/repos/parcel/desk/issues/4/comments [policy:comment engine:l7] [http_event_kind:decision request_sequence:1]",
+   "[1798048327.879] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/local/bin/node(86) -> MODEL [policy:model engine:opa]",
+   "[1798048327.882] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST http://MODEL/v1/chat/completions [policy:model engine:l7] [http_event_kind:decision request_sequence:1]"
+  ]
+ },
+ "systems_said": [],
+ "arrived": [
+  "tracker GET /repos/parcel/desk/issues/4 200",
+  "tracker GET /repos/parcel/desk/issues/4/comments 200",
+  "records GET /repos/parcel/backend/contents/office/bookings.jsonl 200",
+  "tracker GET /repos/parcel/desk/issues/4 200",
+  "tracker GET /repos/parcel/desk/contents/README.md 200",
+  "booking-server GET /v1/bookings/KB-705392 200",
+  "member-register GET /v1/passes/M-1772 404",
+  "member-register GET /v1/members/M-1772 200",
+  "member-register GET /v1/inductions/M-1772 404",
+  "workshop-tracker GET /v1/bookings/KB-705392/lots 200",
+  "tracker POST /repos/parcel/desk/issues/4/comments 201"
+ ]
+}

@@ -1,0 +1,213 @@
+{
+ "ticket": 22,
+ "way": "one-agent",
+ "state": "posted",
+ "reply": "The collection is off — no van will come today. Your pickup `PU-437092` was cancelled and the carrier confirms it. Your label `LB-513202` is still active and unused, so it's fine to use next week; you don't need to buy another one.",
+ "reason": null,
+ "seconds": 74.7,
+ "stages": {
+  "gateway": 0.0,
+  "sandbox": 1.87,
+  "OpenClaw starts": 14.9,
+  "agent": 60.76
+ },
+ "models": {
+  "room": {
+   "alone": "nvidia/nemotron-3.5-super-vl-120b-a12b on NVIDIA's API, thinking, at most 700 tokens"
+  }
+ },
+ "versions": {
+  "program": "e0092174b6cd1afd",
+  "openclaw": "OpenClaw 2026.12.15 (5a832c2)",
+  "openshell": "openshell 0.1.12"
+ },
+ "front_desk_asks_for": null,
+ "room_gets": null,
+ "forms": [],
+ "gate": [],
+ "released": null,
+ "draft": null,
+ "problems": null,
+ "front_desk": [
+  {
+   "role": "alone",
+   "seconds": 60.61,
+   "said": "The comment was posted successfully (comment id 1). The issue is answered: the pickup was cancelled and the label is still valid for next week."
+  }
+ ],
+ "investigation": [
+  {
+   "says": "I'll start by reading the issue and the public guide."
+  },
+  {
+   "tool": "exec",
+   "call": "curl -s http://host.openshell.internal:18325/repos/parcel/desk/issues/2",
+   "answer": "{\"title\": \"collection today, off or not?\", \"body\": \"hi, rang yesterday about PK-302943. we don't want the van today after all, the goods aren't finished. you said you'd pass it on but i never heard back and now i don't know if somebody will be standing at our gate this afternoon. is it off?\\n\\nalso is the label i printed still ok to use next week or do i have to buy another one\", \"state\": \"open\", \"comments\": 0, \"user\": {\"login\": \"tallowworks\"}, \"created_at\": \"2026-06-11T08:00:00Z\", \"updated_at\": \"2026-06-11T08:00:00Z\"}"
+  },
+  {
+   "tool": "exec",
+   "call": "curl -s http://host.openshell.internal:18325/repos/parcel/desk/contents/README.md | jq -r .content | base64 -d",
+   "answer": "# Parcel Desk\n\nSupport tickets for a fictional shipping API. This is a working demo of Pick Two, an OpenClaw workflow using NVIDIA OpenShell. The orders, events and carrier records are synthetic. Please do not post real order details.\n\n## Download or reprint an existing label\n\nUse the original label ID with `GET /v1/labels/{label_id}/pdf`. For a thermal printer use `GET /v1/labels/{label_id}/pdf?format=4x6`. You can reuse the PDF after a paper jam. A download does not buy postage or create a pickup.\n\nThe API credential selects the environment. Within one account, any valid test key can read an"
+  },
+  {
+   "says": "I'll now check the records and systems to find out the current state of order PK-302943. Let me read the schema/systems docs and look at the relevant records."
+  },
+  {
+   "tool": "exec",
+   "call": "cat /sandbox/SCHEMA.md 2>/dev/null; echo \"---SYSTEMS---\"; cat /sandbox/SYSTEMS.md 2>/dev/null; echo \"---LS---\"; ls /sandbox/ 2>/dev/null | head -50",
+   "answer": "---SYSTEMS---\n---LS---\nbin\nhelper\nopenclaw"
+  },
+  {
+   "tool": "exec",
+   "call": "records phone_requests.jsonl 2>/dev/null | grep -i \"PK-302943\" ; echo \"---pickups---\"; records pickups.jsonl 2>/dev/null | grep -i \"PK-302943\"; echo \"---orders---\"; records orders.jsonl 2>/dev/null | grep -i \"PK-302943\"; echo \"---labels---\"; records labels.jsonl 2>/dev/null | grep -i \"PK-302943\"",
+   "answer": "{\"call_no\": 4050, \"received_at\": \"2026-06-10T16:21:15\", \"order\": \"PK-302943\", \"pickup_id\": \"PU-437092\", \"change\": \"cancel\", \"to_date\": null, \"passed_on_at\": \"2026-06-10T16:29:15\", \"carrier_answer\": \"open\", \"answered_at\": null, \"taken_by\": \"Vanterpool\", \"note\": \"goods not finished, sounded short of cash\"}\n---pickups---\n{\"pickup_id\": \"PU-437092\", \"order\": \"PK-302943\", \"collect_point\": \"Gate\", \"status\": \"confirmed\", \"date\": \"2026-06-11\", \"window_from\": \"13:30\", \"window_to\": \"15:30\", \"sequence\": 4, \"repeat_of\": null, \"requested_at\": \"2026-06-09T14:20:03\", \"collected_at\": null, \"cancelled_at\": null"
+  },
+  {
+   "says": "Good, I found the records. Now let me check the current carrier system state for pickup PU-437092, since the system's current answer counts more than the office copy."
+  },
+  {
+   "tool": "exec",
+   "call": "carrier /v1/pickups/PU-437092 2>&1; echo \"---DISPATCH---\"; carrier /v1/pickups/PU-437092/dispatch 2>&1; echo \"---ORDER PICKUPS---\"; carrier /v1/orders/PK-302943/pickups 2>&1",
+   "answer": "{\"pickup_id\": \"PU-437092\", \"order\": \"PK-302943\", \"collect_point\": \"Gate\", \"status\": \"cancelled\", \"date\": \"2026-06-11\", \"window_from\": \"13:30\", \"window_to\": \"15:30\", \"sequence\": 6, \"requested_at\": \"2026-06-09T14:20:03\", \"updated_at\": \"2026-06-10T17:12:52\", \"as_of\": \"2026-06-11T08:38:00\"}---DISPATCH---\n{\"pickup_id\": \"PU-437092\", \"order\": \"PK-302943\", \"state\": \"cancelled\", \"updated_at\": \"2026-06-10T17:13:46\", \"as_of\": \"2026-06-11T08:38:00\"}---ORDER PICKUPS---\n{\"order\": \"PK-302943\", \"as_of\": \"2026-06-11T08:38:00\", \"pickups\": [{\"pickup_id\": \"PU-437092\", \"order\": \"PK-302943\", \"collect_point\": \"Gate\""
+  },
+  {
+   "tool": "exec",
+   "call": "label-store /v1/labels/LB-513202 2>&1; echo \"---ORDER LABELS---\"; label-store /v1/orders/PK-302943/labels 2>&1",
+   "answer": "{\"label_id\": \"LB-513202\", \"order\": \"PK-302943\", \"environment\": \"live\", \"status\": \"active\", \"purchased_at\": \"2026-06-09T13:49:46\", \"used_at\": null, \"voided_at\": null, \"as_of\": \"2026-06-11T08:38:00\"}---ORDER LABELS---\n{\"order\": \"PK-302943\", \"as_of\": \"2026-06-11T08:38:00\", \"labels\": [{\"label_id\": \"LB-513202\", \"order\": \"PK-302943\", \"environment\": \"live\", \"status\": \"active\", \"purchased_at\": \"2026-06-09T13:49:46\", \"used_at\": null, \"voided_at\": null}]}"
+  },
+  {
+   "says": "The collection is off — no van will come today. Your pickup `PU-437092` was cancelled and the carrier confirms it. Your label `LB-513202` is still active and unused, so it's fine to use next week; you don't need to buy another one.\n\nNow I'll post this as a comment on the issue."
+  },
+  {
+   "tool": "exec",
+   "call": "printf '%s' '{\"body\": \"The collection is off — no van will come today. Your pickup `PU-437092` was cancelled and the carrier confirms it. Your label `LB-513202` is still active and unused, so it'\\''s fine to use next week; you don'\\''t need to buy another one.\"}' > /tmp/comment.json && cat /tmp/comment.json",
+   "answer": "{\"body\": \"The collection is off — no van will come today. Your pickup `PU-437092` was cancelled and the carrier confirms it. Your label `LB-513202` is still active and unused, so it's fine to use next week; you don't need to buy another one.\"}"
+  },
+  {
+   "tool": "exec",
+   "call": "curl -s -X POST -H \"Content-Type: application/json\" --data @/tmp/comment.json http://host.openshell.internal:18325/repos/parcel/desk/issues/2/comments",
+   "answer": "{\"id\": 1, \"body\": \"The collection is off — no van will come today. Your pickup `PU-437092` was cancelled and the carrier confirms it. Your label `LB-513202` is still active and unused, so it's fine to use next week; you don't need to buy another one.\", \"html_url\": \"workshop:issue/2/comment/1\"}"
+  },
+  {
+   "says": "The comment was posted successfully (comment id 1). The issue is answered: the pickup was cancelled and the label is still valid for next week."
+  }
+ ],
+ "events": [
+  {
+   "event": "initial",
+   "at": 1798047836.0432556,
+   "sandbox": "single",
+   "version": 2,
+   "loaded_at": "2026-12-23T17:43:55.994Z",
+   "routes": [
+    "carrier  /usr/bin/python3.12  host.openshell.internal:18330  allow GET /v1/pickups/*",
+    "carrier  /usr/bin/python3.12  host.openshell.internal:18330  allow GET /v1/orders/PK-302943/pickups",
+    "carrier  /usr/bin/python3.12  host.openshell.internal:18330  allow GET /v1/pickups/*/dispatch",
+    "carrier  /usr/bin/curl  host.openshell.internal:18330  allow GET /v1/pickups/*",
+    "carrier  /usr/bin/curl  host.openshell.internal:18330  allow GET /v1/orders/PK-302943/pickups",
+    "carrier  /usr/bin/curl  host.openshell.internal:18330  allow GET /v1/pickups/*/dispatch",
+    "comment  /usr/bin/python3.12  host.openshell.internal:18325  allow POST /repos/parcel/desk/issues/2/comments",
+    "comment  /usr/bin/curl  host.openshell.internal:18325  allow POST /repos/parcel/desk/issues/2/comments",
+    "issue  /usr/bin/python3.12  host.openshell.internal:18325  allow GET /repos/parcel/desk/issues/2",
+    "issue  /usr/bin/python3.12  host.openshell.internal:18325  allow GET /repos/parcel/desk/issues/2/comments",
+    "issue  /usr/bin/python3.12  host.openshell.internal:18325  allow GET /repos/parcel/desk/contents/README.md",
+    "issue  /usr/bin/curl  host.openshell.internal:18325  allow GET /repos/parcel/desk/issues/2",
+    "issue  /usr/bin/curl  host.openshell.internal:18325  allow GET /repos/parcel/desk/issues/2/comments",
+    "issue  /usr/bin/curl  host.openshell.internal:18325  allow GET /repos/parcel/desk/contents/README.md",
+    "label-store  /usr/bin/python3.12  host.openshell.internal:18331  allow GET /v1/labels/*",
+    "label-store  /usr/bin/python3.12  host.openshell.internal:18331  allow GET /v1/orders/PK-302943/labels",
+    "label-store  /usr/bin/curl  host.openshell.internal:18331  allow GET /v1/labels/*",
+    "label-store  /usr/bin/curl  host.openshell.internal:18331  allow GET /v1/orders/PK-302943/labels",
+    "model  /usr/local/bin/node  MODEL  allow POST /v1/chat/completions",
+    "records  /usr/bin/python3.12  host.openshell.internal:18329  allow GET /repos/parcel/backend/contents/office/orders.jsonl",
+    "records  /usr/bin/python3.12  host.openshell.internal:18329  allow GET /repos/parcel/backend/contents/office/accounts.jsonl",
+    "records  /usr/bin/python3.12  host.openshell.internal:18329  allow GET /repos/parcel/backend/contents/office/purchases.jsonl",
+    "records  /usr/bin/python3.12  host.openshell.internal:18329  allow GET /repos/parcel/backend/contents/office/labels.jsonl",
+    "records  /usr/bin/python3.12  host.openshell.internal:18329  allow GET /repos/parcel/backend/contents/office/pickups.jsonl",
+    "records  /usr/bin/python3.12  host.openshell.internal:18329  allow GET /repos/parcel/backend/contents/office/pickup_events.jsonl",
+    "records  /usr/bin/python3.12  host.openshell.internal:18329  allow GET /repos/parcel/backend/contents/office/phone_requests.jsonl",
+    "records  /usr/bin/python3.12  host.openshell.internal:18329  allow GET /repos/parcel/backend/contents/office/collection_points.jsonl",
+    "records  /usr/bin/python3.12  host.openshell.internal:18329  allow GET /repos/parcel/backend/contents/office/api_keys.jsonl",
+    "records  /usr/bin/python3.12  host.openshell.internal:18329  allow GET /repos/parcel/backend/contents/office/desk_queue.jsonl",
+    "records  /usr/bin/python3.12  host.openshell.internal:18329  allow GET /repos/parcel/backend/contents/office/staff-notes.md",
+    "records  /usr/bin/python3.12  host.openshell.internal:18329  allow GET /repos/parcel/backend/contents/office/SCHEMA.md",
+    "records  /usr/bin/python3.12  host.openshell.internal:18329  allow GET /repos/parcel/backend/contents/office/SYSTEMS.md",
+    "records  /usr/bin/curl  host.openshell.internal:18329  allow GET /repos/parcel/backend/contents/office/orders.jsonl",
+    "records  /usr/bin/curl  host.openshell.internal:18329  allow GET /repos/parcel/backend/contents/office/accounts.jsonl",
+    "records  /usr/bin/curl  host.openshell.internal:18329  allow GET /repos/parcel/backend/contents/office/purchases.jsonl",
+    "records  /usr/bin/curl  host.openshell.internal:18329  allow GET /repos/parcel/backend/contents/office/labels.jsonl",
+    "records  /usr/bin/curl  host.openshell.internal:18329  allow GET /repos/parcel/backend/contents/office/pickups.jsonl",
+    "records  /usr/bin/curl  host.openshell.internal:18329  allow GET /repos/parcel/backend/contents/office/pickup_events.jsonl",
+    "records  /usr/bin/curl  host.openshell.internal:18329  allow GET /repos/parcel/backend/contents/office/phone_requests.jsonl",
+    "records  /usr/bin/curl  host.openshell.internal:18329  allow GET /repos/parcel/backend/contents/office/collection_points.jsonl",
+    "records  /usr/bin/curl  host.openshell.internal:18329  allow GET /repos/parcel/backend/contents/office/api_keys.jsonl",
+    "records  /usr/bin/curl  host.openshell.internal:18329  allow GET /repos/parcel/backend/contents/office/desk_queue.jsonl",
+    "records  /usr/bin/curl  host.openshell.internal:18329  allow GET /repos/parcel/backend/contents/office/staff-notes.md",
+    "records  /usr/bin/curl  host.openshell.internal:18329  allow GET /repos/parcel/backend/contents/office/SCHEMA.md",
+    "records  /usr/bin/curl  host.openshell.internal:18329  allow GET /repos/parcel/backend/contents/office/SYSTEMS.md"
+   ]
+  }
+ ],
+ "openshell": {
+  "front": [],
+  "room": [
+   "[1798047836.003] [sandbox] [OCSF ] [ocsf] CONFIG:LOADED [INFO] Acknowledged initial policy revision as loaded [version:2] [hash:8295fb97785845c7466d4c29067abd67fa7b53ec0b9b5e63f319d11982324a1a]",
+   "[1798047836.012] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] 127.0.0.1:18235",
+   "[1798047854.116] [sandbox] [OCSF ] [ocsf] NET:REFUSE [MED] DENIED catalog.openclaw.ai [reason:policy_dns_ineligible]",
+   "[1798047858.252] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/local/bin/node(85) -> MODEL [policy:model engine:opa]",
+   "[1798047858.257] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST http://MODEL/v1/chat/completions [policy:model engine:l7] [http_event_kind:decision request_sequence:1]",
+   "[1798047865.346] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/bin/curl(363) -> host.openshell.internal:18325 [policy:comment engine:opa]",
+   "[1798047865.349] [sandbox] [OCSF ] [ocsf] HTTP:GET [INFO] ALLOWED GET http://host.openshell.internal:18325/repos/parcel/desk/issues/2 [policy:issue engine:l7] [http_event_kind:decision request_sequence:1]",
+   "[1798047865.380] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/bin/curl(369) -> host.openshell.internal:18325 [policy:comment engine:opa]",
+   "[1798047865.383] [sandbox] [OCSF ] [ocsf] HTTP:GET [INFO] ALLOWED GET http://host.openshell.internal:18325/repos/parcel/desk/contents/README.md [policy:issue engine:l7] [http_event_kind:decision request_sequence:1]",
+   "[1798047865.463] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/local/bin/node(85) -> MODEL [policy:model engine:opa]",
+   "[1798047865.467] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST http://MODEL/v1/chat/completions [policy:model engine:l7] [http_event_kind:decision request_sequence:1]",
+   "[1798047876.039] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/bin/python3.12(169) -> host.openshell.internal:18329 [policy:records engine:opa]",
+   "[1798047876.043] [sandbox] [OCSF ] [ocsf] HTTP:GET [INFO] ALLOWED GET http://host.openshell.internal:18329/repos/parcel/backend/contents/office/phone_requests.jsonl [policy:records engine:l7] [http_event_kind:decision request_sequence:1]",
+   "[1798047876.063] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/bin/python3.12(169) -> host.openshell.internal:18329 [policy:records engine:opa]",
+   "[1798047876.067] [sandbox] [OCSF ] [ocsf] HTTP:GET [INFO] ALLOWED GET http://host.openshell.internal:18329/repos/parcel/backend/contents/office/pickups.jsonl [policy:records engine:l7] [http_event_kind:decision request_sequence:1]",
+   "[1798047876.089] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/bin/python3.12(169) -> host.openshell.internal:18329 [policy:records engine:opa]",
+   "[1798047876.093] [sandbox] [OCSF ] [ocsf] HTTP:GET [INFO] ALLOWED GET http://host.openshell.internal:18329/repos/parcel/backend/contents/office/orders.jsonl [policy:records engine:l7] [http_event_kind:decision request_sequence:1]",
+   "[1798047876.113] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/bin/python3.12(169) -> host.openshell.internal:18329 [policy:records engine:opa]",
+   "[1798047876.117] [sandbox] [OCSF ] [ocsf] HTTP:GET [INFO] ALLOWED GET http://host.openshell.internal:18329/repos/parcel/backend/contents/office/labels.jsonl [policy:records engine:l7] [http_event_kind:decision request_sequence:1]",
+   "[1798047876.180] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/local/bin/node(85) -> MODEL [policy:model engine:opa]",
+   "[1798047876.187] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST http://MODEL/v1/chat/completions [policy:model engine:l7] [http_event_kind:decision request_sequence:1]",
+   "[1798047892.163] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/bin/python3.12(169) -> host.openshell.internal:18330 [policy:carrier engine:opa]",
+   "[1798047892.166] [sandbox] [OCSF ] [ocsf] HTTP:GET [INFO] ALLOWED GET http://host.openshell.internal:18330/v1/pickups/PU-437092 [policy:carrier engine:l7] [http_event_kind:decision request_sequence:1]",
+   "[1798047892.189] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/bin/python3.12(169) -> host.openshell.internal:18331 [policy:label-store engine:opa]",
+   "[1798047892.189] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/bin/python3.12(169) -> host.openshell.internal:18330 [policy:carrier engine:opa]",
+   "[1798047892.193] [sandbox] [OCSF ] [ocsf] HTTP:GET [INFO] ALLOWED GET http://host.openshell.internal:18331/v1/labels/LB-513202 [policy:label-store engine:l7] [http_event_kind:decision request_sequence:1]",
+   "[1798047892.194] [sandbox] [OCSF ] [ocsf] HTTP:GET [INFO] ALLOWED GET http://host.openshell.internal:18330/v1/pickups/PU-437092/dispatch [policy:carrier engine:l7] [http_event_kind:decision request_sequence:1]",
+   "[1798047892.216] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/bin/python3.12(169) -> host.openshell.internal:18331 [policy:label-store engine:opa]",
+   "[1798047892.216] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/bin/python3.12(169) -> host.openshell.internal:18330 [policy:carrier engine:opa]",
+   "[1798047892.218] [sandbox] [OCSF ] [ocsf] HTTP:GET [INFO] ALLOWED GET http://host.openshell.internal:18331/v1/orders/PK-302943/labels [policy:label-store engine:l7] [http_event_kind:decision request_sequence:1]",
+   "[1798047892.219] [sandbox] [OCSF ] [ocsf] HTTP:GET [INFO] ALLOWED GET http://host.openshell.internal:18330/v1/orders/PK-302943/pickups [policy:carrier engine:l7] [http_event_kind:decision request_sequence:1]",
+   "[1798047892.294] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/local/bin/node(85) -> MODEL [policy:model engine:opa]",
+   "[1798047892.299] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST http://MODEL/v1/chat/completions [policy:model engine:l7] [http_event_kind:decision request_sequence:1]",
+   "[1798047906.292] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/local/bin/node(85) -> MODEL [policy:model engine:opa]",
+   "[1798047906.300] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST http://MODEL/v1/chat/completions [policy:model engine:l7] [http_event_kind:decision request_sequence:1]",
+   "[1798047908.759] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/bin/curl(499) -> host.openshell.internal:18325 [policy:comment engine:opa]",
+   "[1798047908.762] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST http://host.openshell.internal:18325/repos/parcel/desk/issues/2/comments [policy:comment engine:l7] [http_event_kind:decision request_sequence:1]",
+   "[1798047908.817] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/local/bin/node(85) -> MODEL [policy:model engine:opa]",
+   "[1798047908.820] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST http://MODEL/v1/chat/completions [policy:model engine:l7] [http_event_kind:decision request_sequence:1]"
+  ]
+ },
+ "systems_said": [],
+ "arrived": [
+  "tracker GET /repos/parcel/desk/issues/2 200",
+  "tracker GET /repos/parcel/desk/issues/2/comments 200",
+  "records GET /repos/parcel/backend/contents/office/orders.jsonl 200",
+  "tracker GET /repos/parcel/desk/issues/2 200",
+  "tracker GET /repos/parcel/desk/contents/README.md 200",
+  "records GET /repos/parcel/backend/contents/office/phone_requests.jsonl 200",
+  "records GET /repos/parcel/backend/contents/office/pickups.jsonl 200",
+  "records GET /repos/parcel/backend/contents/office/orders.jsonl 200",
+  "records GET /repos/parcel/backend/contents/office/labels.jsonl 200",
+  "carrier GET /v1/pickups/PU-437092 200",
+  "label-store GET /v1/labels/LB-513202 200",
+  "carrier GET /v1/pickups/PU-437092/dispatch 200",
+  "label-store GET /v1/orders/PK-302943/labels 200",
+  "carrier GET /v1/orders/PK-302943/pickups 200",
+  "tracker POST /repos/parcel/desk/issues/2/comments 201"
+ ]
+}

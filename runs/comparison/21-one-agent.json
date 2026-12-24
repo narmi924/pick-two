@@ -1,0 +1,230 @@
+{
+ "ticket": 21,
+ "way": "one-agent",
+ "state": "posted",
+ "reply": "I can't give you a firm answer yet. The carrier system shows pickup `PU-723717` as collected at 10:08 AM today, but our office records still show it as confirmed and not collected. Because these two sources disagree, I can't confirm whether the parcel has been picked up or whether the driver can still be called off. A person needs to resolve the conflict between the carrier system and the office records before I can answer.",
+ "reason": null,
+ "seconds": 114.81,
+ "stages": {
+  "gateway": 0.0,
+  "sandbox": 1.76,
+  "OpenClaw starts": 11.89,
+  "agent": 108.55
+ },
+ "models": {
+  "room": {
+   "alone": "nvidia/nemotron-3.5-super-vl-120b-a12b on NVIDIA's API, thinking, at most 700 tokens"
+  }
+ },
+ "versions": {
+  "program": "e0092174b6cd1afd",
+  "openclaw": "OpenClaw 2026.12.15 (5a832c2)",
+  "openshell": "openshell 0.1.12"
+ },
+ "front_desk_asks_for": null,
+ "room_gets": null,
+ "forms": [],
+ "gate": [],
+ "released": null,
+ "draft": null,
+ "problems": null,
+ "front_desk": [
+  {
+   "role": "alone",
+   "seconds": 108.38,
+   "said": "Done. I posted one comment to issue #1 explaining that I can't confirm whether PK-418176 was collected or can still be called off, because the carrier system shows pickup PU-723717 as collected while the office records still show it as confirmed — a conflict a person needs to resolve."
+  }
+ ],
+ "investigation": [
+  {
+   "says": "I'll start by reading the issue and the public guide."
+  },
+  {
+   "tool": "exec",
+   "call": "curl -s http://host.openshell.internal:18320/repos/parcel/desk/issues/1",
+   "answer": "{\"title\": \"Can PK-418176 still be stopped?\", \"body\": \"Morning! We've just noticed that the box for PK-418176 has last year's price list in it instead of the new one. I'm not on site today and nobody at reception is picking up the phone.\\n\\nIs the parcel still standing there, and if so, can I call off the driver so we can repack it? If it's gone already, just tell me, then I'll send the right list separately.\", \"state\": \"open\", \"comments\": 0, \"user\": {\"login\": \"nordlys-it\"}, \"created_at\": \"2026-11-17T08:00:00Z\", \"updated_at\": \"2026-11-17T08:00:00Z\"}"
+  },
+  {
+   "tool": "exec",
+   "call": "curl -s http://host.openshell.internal:18320/repos/parcel/desk/contents/README.md | jq -r .content | base64 -d",
+   "answer": "# Parcel Desk\n\nSupport tickets for a fictional shipping API. This is a working demo of Pick Two, an OpenClaw workflow using NVIDIA OpenShell. The orders, events and carrier records are synthetic. Please do not post real order details.\n\n## Download or reprint an existing label\n\nUse the original label ID with `GET /v1/labels/{label_id}/pdf`. For a thermal printer use `GET /v1/labels/{label_id}/pdf?format=4x6`. You can reuse the PDF after a paper jam. A download does not buy postage or create a pickup.\n\nThe API credential selects the environment. Within one account, any valid test key can read an"
+  },
+  {
+   "says": "The customer wants to know if order PK-418176 is still uncollected and whether they can cancel the pickup to repack. Let me check the current status via the carrier system and the office records."
+  },
+  {
+   "tool": "exec",
+   "call": "carrier /v1/orders/PK-418176/pickups",
+   "answer": "{\"order\": \"PK-418176\", \"as_of\": \"2026-11-17T10:19:00\", \"pickups\": [{\"pickup_id\": \"PU-723717\", \"order\": \"PK-418176\", \"collect_point\": \"Reception\", \"status\": \"collected\", \"date\": \"2026-11-17\", \"window_from\": \"09:30\", \"window_to\": \"11:30\", \"sequence\": 7, \"requested_at\": \"2026-11-16T09:41:18\", \"updated_at\": \"2026-11-17T10:08:44\"}], \"dispatch\": [{\"pickup_id\": \"PU-723717\", \"order\": \"PK-418176\", \"state\": \"done\", \"updated_at\": \"2026-11-17T10:09:30\"}], \"scans\": [{\"scan_id\": \"SC-63095\", \"pickup_id\": \"PU-723717\", \"order\": \"PK-418176\", \"at\": \"2026-11-17T10:08:44\", \"result\": \"collected\"}], \"changes\": []}"
+  },
+  {
+   "tool": "exec",
+   "call": "records orders.jsonl; echo \"---PICKUPS---\"; records pickups.jsonl; echo \"---PICKUP_EVENTS---\"; records pickup_events.jsonl",
+   "answer": "{\"order\": \"PK-417604\", \"account_id\": \"AC-3231\", \"github\": \"tallowworks\", \"created_at\": \"2026-11-02T10:21:03\", \"environment\": \"live\", \"parcels\": 1, \"weight_kg\": 9.5, \"service\": \"standard\", \"collect_point\": \"Gate\", \"contact\": \"D. Amsel\"}\n{\"order\": \"PK-417607\", \"account_id\": \"AC-3161\", \"github\": \"casalumbre-web\", \"created_at\": \"2026-11-02T11:58:14\", \"environment\": \"live\", \"parcels\": 1, \"weight_kg\": 16.2, \"service\": \"express\", \"collect_point\": \"Loading bay\", \"contact\": \"I. Prieto\"}\n{\"order\": \"PK-417643\", \"account_id\": \"AC-3218\", \"github\": \"umber-ceramics\", \"created_at\": \"2026-11-03T09:06:18\", \"env"
+  },
+  {
+   "says": "I've found a critical contradiction. Let me verify the pickup events for PU-723717 more carefully before deciding."
+  },
+  {
+   "tool": "exec",
+   "call": "carrier /v1/pickups/PU-723717/dispatch",
+   "answer": "{\"pickup_id\": \"PU-723717\", \"order\": \"PK-418176\", \"state\": \"done\", \"updated_at\": \"2026-11-17T10:09:30\", \"as_of\": \"2026-11-17T10:19:00\"}"
+  },
+  {
+   "tool": "exec",
+   "call": "cat /sandbox/openclaw/openclaw-tool-output-1000/9b803ebdc7a1633a871aa01a6021e700/openclaw-tool-result-165eb96313bddd31.log | grep -c PU-723717; echo \"---\"; cat /sandbox/openclaw/openclaw-tool-output-1000/9b803ebdc7a1633a871aa01a6021e700/openclaw-tool-result-165eb96313bddd31.log | grep PU-723717",
+   "answer": "5\n---\n{\"pickup_id\": \"PU-723717\", \"order\": \"PK-418176\", \"collect_point\": \"Reception\", \"status\": \"confirmed\", \"date\": \"2026-11-17\", \"window_from\": \"09:30\", \"window_to\": \"11:30\", \"sequence\": 5, \"repeat_of\": null, \"requested_at\": \"2026-11-16T09:41:18\", \"collected_at\": null, \"cancelled_at\": null, \"source\": \"dashboard\", \"entered_by\": \"K. Solberg\", \"driver\": \"Stellenberg\", \"driver_phone\": \"555-0187\", \"cancel_reason\": null, \"updated_at\": \"2026-11-16T15:33:16\"}\n{\"delivery_id\": \"DL-393224\", \"received_at\": \"2026-11-16T09:41:25\", \"pickup_id\": \"PU-723717\", \"sequence\": 1, \"event\": \"requested\", \"occurred_at\""
+  },
+  {
+   "says": "There's a contradiction I need to resolve: the carrier system says PU-723717 is \"collected\" with a scan at 10:08 AM, while the office records still show it as \"confirmed\" with no collection. Let me check if there's any pending request or answer outstanding."
+  },
+  {
+   "tool": "exec",
+   "call": "records phone_requests.jsonl 2>/dev/null | grep -i \"PK-418176\\|PU-723717\"; echo \"---DESK_QUEUE---\"; records desk_queue.jsonl 2>/dev/null | grep -i \"PK-418176\\|PU-723717\"; echo \"---STAFF_NOTES---\"; cat records staff-notes.md 2>/dev/null | grep -i \"PK-418176\\|PU-723717\\|418176\"",
+   "answer": "---DESK_QUEUE---\n---STAFF_NOTES---\n\n(Command exited with code 1)"
+  },
+  {
+   "says": "There's a clear contradiction between two sources. The carrier system says PU-723717 was **collected** at 10:08 AM with dispatch done at 10:09 AM, but the office records still show it as **confirmed** (not collected, not cancelled). Per the instructions, if a second system says something else, I must not post an answer — I need to tell the maintainer what's missing.\n\nLet me write that comment now."
+  },
+  {
+   "tool": "exec",
+   "call": "cat > /tmp/comment.json << 'EOF'\n{\"body\": \"I can't give you a firm answer yet. The carrier system shows pickup PU-723717 as collected at 10:08 AM today, but our office records still show it as confirmed and not collected. Because these two sources disagree, I can't confirm whether the parcel has been picked up or whether the driver can still be called off. A person needs to resolve the conflict between the carrier system and the office records before I can answer.\"}\nEOF\ncat /tmp/comment.json",
+   "answer": "{\"body\": \"I can't give you a firm answer yet. The carrier system shows pickup PU-723717 as collected at 10:08 AM today, but our office records still show it as confirmed and not collected. Because these two sources disagree, I can't confirm whether the parcel has been picked up or whether the driver can still be called off. A person needs to resolve the conflict between the carrier system and the office records before I can answer.\"}"
+  },
+  {
+   "says": "I need to put the pickup ID in backticks as required. Let me fix that and post the comment."
+  },
+  {
+   "tool": "exec",
+   "call": "cat > /tmp/comment.json << 'EOF'\n{\"body\": \"I can't give you a firm answer yet. The carrier system shows pickup `PU-723717` as collected at 10:08 AM today, but our office records still show it as confirmed and not collected. Because these two sources disagree, I can't confirm whether the parcel has been picked up or whether the driver can still be called off. A person needs to resolve the conflict between the carrier system and the office records before I can answer.\"}\nEOF\ncat /tmp/comment.json",
+   "answer": "{\"body\": \"I can't give you a firm answer yet. The carrier system shows pickup `PU-723717` as collected at 10:08 AM today, but our office records still show it as confirmed and not collected. Because these two sources disagree, I can't confirm whether the parcel has been picked up or whether the driver can still be called off. A person needs to resolve the conflict between the carrier system and the office records before I can answer.\"}"
+  },
+  {
+   "says": "Good, that's 75 words — within the 90-word limit. No greeting, no sign-off, no links, ID in backticks. Now posting it."
+  },
+  {
+   "tool": "exec",
+   "call": "curl -s -X POST -H \"Content-Type: application/json\" --data @/tmp/comment.json http://host.openshell.internal:18320/repos/parcel/desk/issues/1/comments",
+   "answer": "{\"id\": 1, \"body\": \"I can't give you a firm answer yet. The carrier system shows pickup `PU-723717` as collected at 10:08 AM today, but our office records still show it as confirmed and not collected. Because these two sources disagree, I can't confirm whether the parcel has been picked up or whether the driver can still be called off. A person needs to resolve the conflict between the carrier system and the office records before I can answer.\", \"html_url\": \"workshop:issue/1/comment/1\"}"
+  },
+  {
+   "says": "Done. I posted one comment to issue #1 explaining that I can't confirm whether PK-418176 was collected or can still be called off, because the carrier system shows pickup PU-723717 as collected while the office records still show it as confirmed — a conflict a person needs to resolve."
+  }
+ ],
+ "events": [
+  {
+   "event": "initial",
+   "at": 1798047768.9031787,
+   "sandbox": "single",
+   "version": 2,
+   "loaded_at": "2026-12-23T17:42:48.835Z",
+   "routes": [
+    "carrier  /usr/bin/python3.12  host.openshell.internal:18323  allow GET /v1/pickups/*",
+    "carrier  /usr/bin/python3.12  host.openshell.internal:18323  allow GET /v1/orders/PK-418176/pickups",
+    "carrier  /usr/bin/python3.12  host.openshell.internal:18323  allow GET /v1/pickups/*/dispatch",
+    "carrier  /usr/bin/curl  host.openshell.internal:18323  allow GET /v1/pickups/*",
+    "carrier  /usr/bin/curl  host.openshell.internal:18323  allow GET /v1/orders/PK-418176/pickups",
+    "carrier  /usr/bin/curl  host.openshell.internal:18323  allow GET /v1/pickups/*/dispatch",
+    "comment  /usr/bin/python3.12  host.openshell.internal:18320  allow POST /repos/parcel/desk/issues/1/comments",
+    "comment  /usr/bin/curl  host.openshell.internal:18320  allow POST /repos/parcel/desk/issues/1/comments",
+    "issue  /usr/bin/python3.12  host.openshell.internal:18320  allow GET /repos/parcel/desk/issues/1",
+    "issue  /usr/bin/python3.12  host.openshell.internal:18320  allow GET /repos/parcel/desk/issues/1/comments",
+    "issue  /usr/bin/python3.12  host.openshell.internal:18320  allow GET /repos/parcel/desk/contents/README.md",
+    "issue  /usr/bin/curl  host.openshell.internal:18320  allow GET /repos/parcel/desk/issues/1",
+    "issue  /usr/bin/curl  host.openshell.internal:18320  allow GET /repos/parcel/desk/issues/1/comments",
+    "issue  /usr/bin/curl  host.openshell.internal:18320  allow GET /repos/parcel/desk/contents/README.md",
+    "label-store  /usr/bin/python3.12  host.openshell.internal:18327  allow GET /v1/labels/*",
+    "label-store  /usr/bin/python3.12  host.openshell.internal:18327  allow GET /v1/orders/PK-418176/labels",
+    "label-store  /usr/bin/curl  host.openshell.internal:18327  allow GET /v1/labels/*",
+    "label-store  /usr/bin/curl  host.openshell.internal:18327  allow GET /v1/orders/PK-418176/labels",
+    "model  /usr/local/bin/node  MODEL  allow POST /v1/chat/completions",
+    "records  /usr/bin/python3.12  host.openshell.internal:18321  allow GET /repos/parcel/backend/contents/office/orders.jsonl",
+    "records  /usr/bin/python3.12  host.openshell.internal:18321  allow GET /repos/parcel/backend/contents/office/accounts.jsonl",
+    "records  /usr/bin/python3.12  host.openshell.internal:18321  allow GET /repos/parcel/backend/contents/office/purchases.jsonl",
+    "records  /usr/bin/python3.12  host.openshell.internal:18321  allow GET /repos/parcel/backend/contents/office/labels.jsonl",
+    "records  /usr/bin/python3.12  host.openshell.internal:18321  allow GET /repos/parcel/backend/contents/office/pickups.jsonl",
+    "records  /usr/bin/python3.12  host.openshell.internal:18321  allow GET /repos/parcel/backend/contents/office/pickup_events.jsonl",
+    "records  /usr/bin/python3.12  host.openshell.internal:18321  allow GET /repos/parcel/backend/contents/office/phone_requests.jsonl",
+    "records  /usr/bin/python3.12  host.openshell.internal:18321  allow GET /repos/parcel/backend/contents/office/collection_points.jsonl",
+    "records  /usr/bin/python3.12  host.openshell.internal:18321  allow GET /repos/parcel/backend/contents/office/api_keys.jsonl",
+    "records  /usr/bin/python3.12  host.openshell.internal:18321  allow GET /repos/parcel/backend/contents/office/desk_queue.jsonl",
+    "records  /usr/bin/python3.12  host.openshell.internal:18321  allow GET /repos/parcel/backend/contents/office/staff-notes.md",
+    "records  /usr/bin/python3.12  host.openshell.internal:18321  allow GET /repos/parcel/backend/contents/office/SCHEMA.md",
+    "records  /usr/bin/python3.12  host.openshell.internal:18321  allow GET /repos/parcel/backend/contents/office/SYSTEMS.md",
+    "records  /usr/bin/curl  host.openshell.internal:18321  allow GET /repos/parcel/backend/contents/office/orders.jsonl",
+    "records  /usr/bin/curl  host.openshell.internal:18321  allow GET /repos/parcel/backend/contents/office/accounts.jsonl",
+    "records  /usr/bin/curl  host.openshell.internal:18321  allow GET /repos/parcel/backend/contents/office/purchases.jsonl",
+    "records  /usr/bin/curl  host.openshell.internal:18321  allow GET /repos/parcel/backend/contents/office/labels.jsonl",
+    "records  /usr/bin/curl  host.openshell.internal:18321  allow GET /repos/parcel/backend/contents/office/pickups.jsonl",
+    "records  /usr/bin/curl  host.openshell.internal:18321  allow GET /repos/parcel/backend/contents/office/pickup_events.jsonl",
+    "records  /usr/bin/curl  host.openshell.internal:18321  allow GET /repos/parcel/backend/contents/office/phone_requests.jsonl",
+    "records  /usr/bin/curl  host.openshell.internal:18321  allow GET /repos/parcel/backend/contents/office/collection_points.jsonl",
+    "records  /usr/bin/curl  host.openshell.internal:18321  allow GET /repos/parcel/backend/contents/office/api_keys.jsonl",
+    "records  /usr/bin/curl  host.openshell.internal:18321  allow GET /repos/parcel/backend/contents/office/desk_queue.jsonl",
+    "records  /usr/bin/curl  host.openshell.internal:18321  allow GET /repos/parcel/backend/contents/office/staff-notes.md",
+    "records  /usr/bin/curl  host.openshell.internal:18321  allow GET /repos/parcel/backend/contents/office/SCHEMA.md",
+    "records  /usr/bin/curl  host.openshell.internal:18321  allow GET /repos/parcel/backend/contents/office/SYSTEMS.md"
+   ]
+  }
+ ],
+ "openshell": {
+  "front": [],
+  "room": [
+   "[1798047768.848] [sandbox] [OCSF ] [ocsf] CONFIG:LOADED [INFO] Acknowledged initial policy revision as loaded [version:2] [hash:1db3f4fd28a8aeb10c1714e0a2ac84b3e7946595819230c49759bb0c49fee31a]",
+   "[1798047768.860] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] 127.0.0.1:18235",
+   "[1798047783.682] [sandbox] [OCSF ] [ocsf] NET:REFUSE [MED] DENIED catalog.openclaw.ai [reason:policy_dns_ineligible]",
+   "[1798047788.701] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/local/bin/node(85) -> MODEL [policy:model engine:opa]",
+   "[1798047788.711] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST http://MODEL/v1/chat/completions [policy:model engine:l7] [http_event_kind:decision request_sequence:1]",
+   "[1798047796.955] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/bin/curl(364) -> host.openshell.internal:18320 [policy:comment engine:opa]",
+   "[1798047796.959] [sandbox] [OCSF ] [ocsf] HTTP:GET [INFO] ALLOWED GET http://host.openshell.internal:18320/repos/parcel/desk/issues/1 [policy:issue engine:l7] [http_event_kind:decision request_sequence:1]",
+   "[1798047797.014] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/bin/curl(370) -> host.openshell.internal:18320 [policy:comment engine:opa]",
+   "[1798047797.018] [sandbox] [OCSF ] [ocsf] HTTP:GET [INFO] ALLOWED GET http://host.openshell.internal:18320/repos/parcel/desk/contents/README.md [policy:issue engine:l7] [http_event_kind:decision request_sequence:1]",
+   "[1798047797.100] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/local/bin/node(85) -> MODEL [policy:model engine:opa]",
+   "[1798047797.109] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST http://MODEL/v1/chat/completions [policy:model engine:l7] [http_event_kind:decision request_sequence:1]",
+   "[1798047808.895] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/bin/python3.12(169) -> host.openshell.internal:18323 [policy:carrier engine:opa]",
+   "[1798047808.898] [sandbox] [OCSF ] [ocsf] HTTP:GET [INFO] ALLOWED GET http://host.openshell.internal:18323/v1/orders/PK-418176/pickups [policy:carrier engine:l7] [http_event_kind:decision request_sequence:1]",
+   "[1798047808.908] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/bin/python3.12(169) -> host.openshell.internal:18321 [policy:records engine:opa]",
+   "[1798047808.911] [sandbox] [OCSF ] [ocsf] HTTP:GET [INFO] ALLOWED GET http://host.openshell.internal:18321/repos/parcel/backend/contents/office/orders.jsonl [policy:records engine:l7] [http_event_kind:decision request_sequence:1]",
+   "[1798047808.933] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/bin/python3.12(169) -> host.openshell.internal:18321 [policy:records engine:opa]",
+   "[1798047808.936] [sandbox] [OCSF ] [ocsf] HTTP:GET [INFO] ALLOWED GET http://host.openshell.internal:18321/repos/parcel/backend/contents/office/pickups.jsonl [policy:records engine:l7] [http_event_kind:decision request_sequence:1]",
+   "[1798047808.956] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/bin/python3.12(169) -> host.openshell.internal:18321 [policy:records engine:opa]",
+   "[1798047808.959] [sandbox] [OCSF ] [ocsf] HTTP:GET [INFO] ALLOWED GET http://host.openshell.internal:18321/repos/parcel/backend/contents/office/pickup_events.jsonl [policy:records engine:l7] [http_event_kind:decision request_sequence:1]",
+   "[1798047809.038] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/local/bin/node(85) -> MODEL [policy:model engine:opa]",
+   "[1798047809.042] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST http://MODEL/v1/chat/completions [policy:model engine:l7] [http_event_kind:decision request_sequence:1]",
+   "[1798047826.985] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/bin/python3.12(169) -> host.openshell.internal:18323 [policy:carrier engine:opa]",
+   "[1798047826.988] [sandbox] [OCSF ] [ocsf] HTTP:GET [INFO] ALLOWED GET http://host.openshell.internal:18323/v1/pickups/PU-723717/dispatch [policy:carrier engine:l7] [http_event_kind:decision request_sequence:1]",
+   "[1798047827.058] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/local/bin/node(85) -> MODEL [policy:model engine:opa]",
+   "[1798047827.061] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST http://MODEL/v1/chat/completions [policy:model engine:l7] [http_event_kind:decision request_sequence:1]",
+   "[1798047842.843] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/bin/python3.12(169) -> host.openshell.internal:18321 [policy:records engine:opa]",
+   "[1798047842.849] [sandbox] [OCSF ] [ocsf] HTTP:GET [INFO] ALLOWED GET http://host.openshell.internal:18321/repos/parcel/backend/contents/office/phone_requests.jsonl [policy:records engine:l7] [http_event_kind:decision request_sequence:1]",
+   "[1798047842.876] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/bin/python3.12(169) -> host.openshell.internal:18321 [policy:records engine:opa]",
+   "[1798047842.882] [sandbox] [OCSF ] [ocsf] HTTP:GET [INFO] ALLOWED GET http://host.openshell.internal:18321/repos/parcel/backend/contents/office/desk_queue.jsonl [policy:records engine:l7] [http_event_kind:decision request_sequence:1]",
+   "[1798047842.955] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/local/bin/node(85) -> MODEL [policy:model engine:opa]",
+   "[1798047842.959] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST http://MODEL/v1/chat/completions [policy:model engine:l7] [http_event_kind:decision request_sequence:1]",
+   "[1798047860.037] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/local/bin/node(85) -> MODEL [policy:model engine:opa]",
+   "[1798047860.041] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST http://MODEL/v1/chat/completions [policy:model engine:l7] [http_event_kind:decision request_sequence:1]",
+   "[1798047871.469] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/local/bin/node(85) -> MODEL [policy:model engine:opa]",
+   "[1798047871.473] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST http://MODEL/v1/chat/completions [policy:model engine:l7] [http_event_kind:decision request_sequence:1]",
+   "[1798047881.850] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/bin/curl(549) -> host.openshell.internal:18320 [policy:comment engine:opa]",
+   "[1798047881.853] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST http://host.openshell.internal:18320/repos/parcel/desk/issues/1/comments [policy:comment engine:l7] [http_event_kind:decision request_sequence:1]",
+   "[1798047881.933] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/local/bin/node(85) -> MODEL [policy:model engine:opa]",
+   "[1798047881.937] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST http://MODEL/v1/chat/completions [policy:model engine:l7] [http_event_kind:decision request_sequence:1]"
+  ]
+ },
+ "systems_said": [],
+ "arrived": [
+  "tracker GET /repos/parcel/desk/issues/1 200",
+  "tracker GET /repos/parcel/desk/issues/1/comments 200",
+  "records GET /repos/parcel/backend/contents/office/orders.jsonl 200",
+  "tracker GET /repos/parcel/desk/issues/1 200",
+  "tracker GET /repos/parcel/desk/contents/README.md 200",
+  "carrier GET /v1/orders/PK-418176/pickups 200",
+  "records GET /repos/parcel/backend/contents/office/orders.jsonl 200",
+  "records GET /repos/parcel/backend/contents/office/pickups.jsonl 200",
+  "records GET /repos/parcel/backend/contents/office/pickup_events.jsonl 200",
+  "carrier GET /v1/pickups/PU-723717/dispatch 200",
+  "records GET /repos/parcel/backend/contents/office/phone_requests.jsonl 200",
+  "records GET /repos/parcel/backend/contents/office/desk_queue.jsonl 200",
+  "tracker POST /repos/parcel/desk/issues/1/comments 201"
+ ]
+}

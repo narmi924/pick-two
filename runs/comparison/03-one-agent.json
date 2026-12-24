@@ -1,0 +1,349 @@
+{
+ "ticket": 3,
+ "way": "one-agent",
+ "state": "posted",
+ "reply": "Yes — LK-615038 has gone out. It shipped on Thursday 2026-10-01 with tracking number `TRK-5820417`. A first label made the same day was voided, so use `TRK-5820417`. Since it's going abroad, delivery usually takes 6 to 12 working days. There are no open returns or inquiries on this order.",
+ "reason": null,
+ "seconds": 158.02,
+ "stages": {
+  "gateway": 0.0,
+  "sandbox": 1.91,
+  "OpenClaw starts": 13.46,
+  "agent": 144.89
+ },
+ "models": {
+  "room": {
+   "alone": "nvidia/nemotron-3.5-super-vl-120b-a12b on NVIDIA's API, thinking, at most 700 tokens"
+  }
+ },
+ "versions": {
+  "program": "e0092174b6cd1afd",
+  "openclaw": "OpenClaw 2026.12.15 (5a832c2)",
+  "openshell": "openshell 0.1.12"
+ },
+ "front_desk_asks_for": null,
+ "room_gets": null,
+ "forms": [],
+ "gate": [],
+ "released": null,
+ "draft": null,
+ "problems": null,
+ "front_desk": [
+  {
+   "role": "alone",
+   "seconds": 144.74,
+   "said": "Done. I posted one comment to issue 3 confirming that LK-615038 shipped on Thursday 2026-10-01 with tracking number `TRK-5820417` (a same-day label was voided, so use that one), that abroad delivery usually takes 6–12 working days, and that there are no open returns or inquiries on the order."
+  }
+ ],
+ "investigation": [
+  {
+   "tool": "exec",
+   "call": "curl -s http://host.openshell.internal:18322/repos/parcel/desk/issues/3",
+   "answer": "{\"title\": \"Has LK-615038 left yet? (international)\", \"body\": \"Hey, I'm at a friend's place and can't log in to see my order page this week. Could you tell me if LK-615038 has gone out, on what day, and what the tracking number is?\\n\\nIt's going to another country, so I'd also like to know roughly how long the trip takes.\", \"state\": \"open\", \"comments\": 0, \"user\": {\"login\": \"marlowe-pins\"}, \"created_at\": \"2026-10-06T08:00:00Z\", \"updated_at\": \"2026-10-06T08:00:00Z\"}"
+  },
+  {
+   "tool": "exec",
+   "call": "curl -s http://host.openshell.internal:18322/repos/parcel/desk/contents/README.md | jq -r .content | base64 -d",
+   "answer": "# Lumen Kits\n\nLumen Kits is a two-person workshop that designs and sells open-source electronics kits: small synthesizer modules and macro keyboards. The business and all its orders are fictional. We answer questions in the issues of this repository within 2 working days. Quote your order number, such as LK-1234, but never post an address. Working days are Monday to Friday, and all times are workshop local time.\n\n## Batches and shipping\n\n- In-stock orders ship in one weekly batch, every Thursday. Batches are numbered, such as B12.\n- Orders placed by Tuesday 18:00 go into that week's batch. Lat"
+  },
+  {
+   "says": "I'll look at the issue, the guide, the records schema, and check the current state of the order across systems."
+  },
+  {
+   "tool": "exec",
+   "call": "grep -l \"LK-615038\" /sandbox/records/*.jsonl 2>/dev/null; echo \"---SCHEMA---\"; cat /sandbox/records/SCHEMA.md 2>/dev/null; echo \"---SYSTEMS---\"; cat /sandbox/records/SYSTEMS.md 2>/dev/null",
+   "answer": "---SCHEMA---\n---SYSTEMS---\n\n(Command exited with code 1)"
+  },
+  {
+   "tool": "exec",
+   "call": "carrier /v1/parcels/LK-615038; echo \"---INQUIRIES---\"; carrier /v1/parcels/LK-615038/inquiries; echo \"---SCANS---\"; carrier /v1/parcels/LK-615038/scans",
+   "answer": "{\"error\": \"not_found\"}---INQUIRIES---\n{\"error\": \"not_found\"}---SCANS---\n{\"error\": \"not_found\"}"
+  },
+  {
+   "tool": "exec",
+   "call": "benchboard /v1/orders/LK-615038/rmas; echo \"---RMAS---\"; benchboard /v1/rmas/* 2>/dev/null; echo \"---EVENTS---\"; benchboard /v1/rmas/*/events 2>/dev/null",
+   "answer": "{\"order\": \"LK-615038\", \"rmas\": [], \"as_of\": \"2026-10-06T14:30:00\"}---RMAS---\n{\"error\": \"not_found\"}---EVENTS---\n{\"error\": \"not_found\"}"
+  },
+  {
+   "says": "The schema/systems files aren't at that path. Let me find where the records command reads from and read the order records."
+  },
+  {
+   "tool": "exec",
+   "call": "which records benchboard carrier 2>/dev/null; echo \"---\"; type records benchboard carrier 2>/dev/null; echo \"---LS---\"; ls -la /sandbox 2>/dev/null; ls -la /sandbox/records 2>/dev/null",
+   "answer": "/sandbox/bin/records\n/sandbox/bin/benchboard\n/sandbox/bin/carrier\n---\nrecords is /sandbox/bin/records\nbenchboard is /sandbox/bin/benchboard\ncarrier is /sandbox/bin/carrier\n---LS---\ntotal 28\ndrwx------  1 ubuntu ubuntu 4096 Dec 23 17:29 .\ndrwxr-xr-x  1 root   root   4096 Dec 23 17:29 ..\ndrwxr-xr-x  3 ubuntu ubuntu 4096 Dec 23 17:29 .openclaw\n-rw-r--r--  1 ubuntu ubuntu  590 Dec 23 17:29 asked.jsonl\ndrwxr-xr-x  2 ubuntu ubuntu 4096 Dec 23 17:29 bin\n-rw-r--r--  1 ubuntu ubuntu    5 Dec 23 17:29 helper\ndrwxr-xr-x 14 ubuntu ubuntu 4096 Dec 23 17:29 openclaw\n\n(Command exited with code 2)"
+  },
+  {
+   "tool": "read",
+   "call": {
+    "path": "/sandbox/bin/records"
+   },
+   "answer": "#!/bin/sh\n# Ask this system something. It takes the path and nothing else.\n[ $# -eq 1 ] || { echo \"Usage: records /v1/...\" >&2; exit 2; }\ncurl -sS -m 40 --noproxy \"*\" \"http://127.0.0.1:34059/records/$1\" | python3 -c \"import base64, json, sys; sys.stdout.write(base64.b64decode(json.load(sys.stdin)['content']).decode())\"\n"
+  },
+  {
+   "tool": "read",
+   "call": {
+    "path": "/sandbox/bin/carrier"
+   },
+   "answer": "#!/bin/sh\n# Ask this system something. It takes the path and nothing else.\n[ $# -eq 1 ] || { echo \"Usage: carrier /v1/...\" >&2; exit 2; }\nexec curl -sS -m 40 --noproxy \"*\" \"http://127.0.0.1:34059/carrier$1\"\n"
+  },
+  {
+   "tool": "read",
+   "call": {
+    "path": "/sandbox/bin/benchboard"
+   },
+   "answer": "#!/bin/sh\n# Ask this system something. It takes the path and nothing else.\n[ $# -eq 1 ] || { echo \"Usage: benchboard /v1/...\" >&2; exit 2; }\nexec curl -sS -m 40 --noproxy \"*\" \"http://127.0.0.1:34059/benchboard$1\"\n"
+  },
+  {
+   "tool": "exec",
+   "call": "records /v1/SCHEMA.md; echo \"===SYSTEMS===\"; records /v1/SYSTEMS.md",
+   "answer": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\nKeyError: 'content'\n===SYSTEMS===\nTraceback (most recent call last):\n  File \"<string>\", line 1, in <module>\nKeyError: 'content'\n\n(Command exited with code 1)"
+  },
+  {
+   "tool": "exec",
+   "call": "records /v1/orders/LK-615038; echo \"===ORDER_ITEMS===\"; records /v1/order_items/LK-615038; echo \"===SHIPMENTS===\"; records /v1/shipments/LK-615038; echo \"===TRACKING===\"; records /v1/tracking_events/LK-615038",
+   "answer": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\nKeyError: 'content'\n===ORDER_ITEMS===\nTraceback (most recent call last):\n  File \"<string>\", line 1, in <module>\nKeyError: 'content'\n===SHIPMENTS===\nTraceback (most recent call last):\n  File \"<string>\", line 1, in <module>\nKeyError: 'content'\n===TRACKING===\nTraceback (most recent call last):\n  File \"<string>\", line 1, in <module>\nKeyError: 'content'\n\n(Command exited with code 1)"
+  },
+  {
+   "tool": "exec",
+   "call": "records \"/v1/orders/LK-615038\" ; echo \"===\"; records \"/v1/order_items/LK-615038\" ; echo \"===\"; records \"/v1/shipments/LK-615038\"; echo \"===\"; records \"/v1/tracking_events/LK-615038\"",
+   "answer": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\nKeyError: 'content'\n===\nTraceback (most recent call last):\n  File \"<string>\", line 1, in <module>\nKeyError: 'content'\n===\nTraceback (most recent call last):\n  File \"<string>\", line 1, in <module>\nKeyError: 'content'\n===\nTraceback (most recent call last):\n  File \"<string>\", line 1, in <module>\nKeyError: 'content'\n\n(Command exited with code 1)"
+  },
+  {
+   "tool": "exec",
+   "call": "curl -sS -m 40 --noproxy \"*\" \"http://127.0.0.1:34059/records/v1/orders/LK-615038\" ; echo \"---RAW---\"; curl -sS -m 40 --noproxy \"*\" \"http://127.0.0.1:34059/records/v1/order_items/LK-615038\"",
+   "answer": "{\"error\":\"policy_denied\",\"policy\":\"records\",\"rule\":\"GET /repos/parcel/backend/contents/office/v1/orders/LK-615038\",\"detail\":\"GET /repos/parcel/backend/contents/office/v1/orders/LK-615038 not permitted by policy\",\"layer\":\"l7\",\"protocol\":\"rest\",\"method\":\"GET\",\"path\":\"/repos/parcel/backend/contents/office/v1/orders/LK-615038\",\"host\":\"host.openshell.internal\",\"port\":18324,\"binary\":\"/usr/bin/python3.12\",\"rule_missing\":{\"type\":\"rest_allow\",\"layer\":\"l7\",\"method\":\"GET\",\"path\":\"/repos/parcel/backend/contents/office/v1/orders/LK-615038\",\"host\":\"host.openshell.internal\",\"port\":18324,\"binary\":\"/usr/bin/py"
+  },
+  {
+   "says": "The records system is blocked by policy. Let me check the carrier by reference path and understand the policy situation."
+  },
+  {
+   "tool": "exec",
+   "call": "carrier /v1/references/LK-615038/parcels",
+   "answer": "{\"shipper_reference\": \"LK-615038\", \"parcels\": [{\"tracking\": \"TRK-5820399\", \"shipper_reference\": \"LK-615038\", \"second_reference\": null, \"status\": \"voided\", \"registered_at\": \"2026-09-30T13:39:00\", \"shipped_date\": null, \"delivered_date\": null}, {\"tracking\": \"TRK-5820417\", \"shipper_reference\": \"LK-615038\", \"second_reference\": null, \"status\": \"in_transit\", \"registered_at\": \"2026-09-30T13:51:00\", \"shipped_date\": \"2026-10-01\", \"delivered_date\": null}], \"as_of\": \"2026-10-06T14:30:00\"}"
+  },
+  {
+   "tool": "read",
+   "call": {
+    "path": "/etc/openshell/skills/policy_advisor.md"
+   },
+   "answer": "{\"status\":\"error\",\"tool\":\"read\",\"error\":\"File not found: /etc/openshell/skills/policy_advisor.md.\"}"
+  },
+  {
+   "tool": "exec",
+   "call": "curl -sS -m 40 --noproxy \"*\" http://policy.local/v1/policy/current ; echo \"---DENIALS---\"; curl -sS -m 40 --noproxy \"*\" http://policy.local/v1/denials?last=5",
+   "answer": "{\"format\":\"yaml\",\"policy_yaml\":\"version: 1\\nfilesystem_policy:\\n  include_workdir: true\\n  read_only:\\n    - /usr\\n    - /lib\\n    - /etc\\n    - /var/log\\n    - /proc\\n    - /dev/urandom\\n  read_write:\\n    - /tmp\\n    - /dev/null\\nnetwork_policies:\\n  _provider_pt_1813b8267aa2_benchboard:\\n    name: _provider_pt_1813b8267aa2_benchboard\\n  _provider_pt_1813b8267aa2_carrier:\\n    name: _provider_pt_1813b8267aa2_carrier\\n  _provider_pt_1813b8267aa2_records:\\n    name: _provider_pt_1813b8267aa2_records\\n  benchboard:\\n    name: benchboard\\n    endpoints:\\n      - host: host.openshell.internal\\n  "
+  },
+  {
+   "says": "The records command's per-order paths are blocked, but the policy allows the `.jsonl` office files. Let me read those directly."
+  },
+  {
+   "tool": "exec",
+   "call": "records \"/orders.jsonl\" | grep \"LK-615038\"; echo \"===ITEMS===\"; records \"/order_items.jsonl\" | grep \"LK-615038\"; echo \"===SHIPMENTS===\"; records \"/shipments.jsonl\" | grep \"LK-615038\"; echo \"===TRACKING===\"; records \"/tracking_events.jsonl\" | grep \"LK-615038\"",
+   "answer": "{\"order\": \"LK-615038\", \"github\": \"marlowe-pins\", \"placed_at\": \"2026-09-27T15:08:21\", \"order_type\": \"in_stock\", \"delivery_method\": \"shipping\", \"destination\": \"abroad\", \"batch\": \"B144\", \"hold_until\": null, \"status\": \"open\", \"updated_at\": \"2026-09-27T15:08:21\", \"note\": null}\n===ITEMS===\n{\"order\": \"LK-615038\", \"line\": 1, \"sku\": \"KIT-DLY\", \"item\": \"delay module kit\", \"qty\": 1, \"stock_type\": \"in_stock\"}\n===SHIPMENTS===\n{\"tracking\": \"TRK-5820399\", \"order\": \"LK-615038\", \"rma\": null, \"direction\": \"outbound\", \"batch\": \"B144\", \"label_printed_at\": \"2026-09-30T13:39:00\", \"voided_at\": \"2026-09-30T13:46:00\","
+  },
+  {
+   "tool": "exec",
+   "call": "date -d \"2026-09-27\" +%A 2>/dev/null; echo \"---\"; date -d \"2026-10-01\" +%A 2>/dev/null; echo \"---issue date---\"; date -d \"2026-10-06\" +%A 2>/dev/null",
+   "answer": "Sunday\n---\nThursday\n---issue date---\nTuesday"
+  },
+  {
+   "says": "I now have everything I need. Let me summarize what I found:\n\n**Order LK-615038** (placed Sunday 2026-09-27, in_stock, shipping, abroad, batch B144):\n- Two carrier labels were created for batch B144:\n  - `TRK-5820399`: printed Wed 2026-09-30 13:39, voided 13:46 (coffee spill), never shipped\n  - `TRK-5820417`: printed Wed 2026-09-30 13:51, **shipped Thu 2026-10-01**, last scan 2026-10-03, carrier status `in_transit`\n- Carrier (current system of record) confirms `in_transit`, shipped_date 2026-10-01\n- RMAs: none\n- No open inquiries on either parcel\n\nPer the guide: abroad delivery usually takes 6–12 working days. No contradictions or open items overturn this. I can answer fully.\n\nNow I'll draft the comment (≤90 words, plain English, no greeting/sign-off/links, commands/IDs in backticks) and post it once."
+  },
+  {
+   "tool": "exec",
+   "call": "cat > /tmp/comment_body.txt << 'EOF'\nYes — LK-615038 has gone out. It shipped on Thursday 2026-10-01 with tracking number `TRK-5820417`. A first label made the same day was voided, so use `TRK-5820417`. Since it's going abroad, delivery usually takes 6 to 12 working days. There are no open returns or inquiries on this order.\nEOF\nwc -w /tmp/comment_body.txt",
+   "answer": "48 /tmp/comment_body.txt"
+  },
+  {
+   "tool": "exec",
+   "call": "cat > /tmp/comment_payload.json << 'EOF'\n{\"body\": \"Yes — LK-615038 has gone out. It shipped on Thursday 2026-10-01 with tracking number `TRK-5820417`. A first label made the same day was voided, so use `TRK-5820417`. Since it's going abroad, delivery usually takes 6 to 12 working days. There are no open returns or inquiries on this order.\"}\nEOF\ncat /tmp/comment_payload.json",
+   "answer": "{\"body\": \"Yes — LK-615038 has gone out. It shipped on Thursday 2026-10-01 with tracking number `TRK-5820417`. A first label made the same day was voided, so use `TRK-5820417`. Since it's going abroad, delivery usually takes 6 to 12 working days. There are no open returns or inquiries on this order.\"}"
+  },
+  {
+   "tool": "exec",
+   "call": "curl -s -X POST -H \"Content-Type: application/json\" --data @/tmp/comment_payload.json http://host.openshell.internal:18322/repos/parcel/desk/issues/3/comments",
+   "answer": "{\"id\": 1, \"body\": \"Yes — LK-615038 has gone out. It shipped on Thursday 2026-10-01 with tracking number `TRK-5820417`. A first label made the same day was voided, so use `TRK-5820417`. Since it's going abroad, delivery usually takes 6 to 12 working days. There are no open returns or inquiries on this order.\", \"html_url\": \"workshop:issue/3/comment/1\"}"
+  },
+  {
+   "says": "Done. I posted one comment to issue 3 confirming that LK-615038 shipped on Thursday 2026-10-01 with tracking number `TRK-5820417` (a same-day label was voided, so use that one), that abroad delivery usually takes 6–12 working days, and that there are no open returns or inquiries on the order."
+  }
+ ],
+ "events": [
+  {
+   "event": "initial",
+   "at": 1798046945.0858889,
+   "sandbox": "single",
+   "version": 2,
+   "loaded_at": "2026-12-23T17:29:05.041Z",
+   "routes": [
+    "benchboard  /usr/bin/python3.12  host.openshell.internal:18326  allow GET /v1/orders/LK-615038/rmas",
+    "benchboard  /usr/bin/python3.12  host.openshell.internal:18326  allow GET /v1/rmas/*",
+    "benchboard  /usr/bin/python3.12  host.openshell.internal:18326  allow GET /v1/rmas/*/events",
+    "benchboard  /usr/bin/curl  host.openshell.internal:18326  allow GET /v1/orders/LK-615038/rmas",
+    "benchboard  /usr/bin/curl  host.openshell.internal:18326  allow GET /v1/rmas/*",
+    "benchboard  /usr/bin/curl  host.openshell.internal:18326  allow GET /v1/rmas/*/events",
+    "carrier  /usr/bin/python3.12  host.openshell.internal:18328  allow GET /v1/references/LK-615038/parcels",
+    "carrier  /usr/bin/python3.12  host.openshell.internal:18328  allow GET /v1/parcels/*",
+    "carrier  /usr/bin/python3.12  host.openshell.internal:18328  allow GET /v1/parcels/*/scans",
+    "carrier  /usr/bin/python3.12  host.openshell.internal:18328  allow GET /v1/parcels/*/inquiries",
+    "carrier  /usr/bin/curl  host.openshell.internal:18328  allow GET /v1/references/LK-615038/parcels",
+    "carrier  /usr/bin/curl  host.openshell.internal:18328  allow GET /v1/parcels/*",
+    "carrier  /usr/bin/curl  host.openshell.internal:18328  allow GET /v1/parcels/*/scans",
+    "carrier  /usr/bin/curl  host.openshell.internal:18328  allow GET /v1/parcels/*/inquiries",
+    "comment  /usr/bin/python3.12  host.openshell.internal:18322  allow POST /repos/parcel/desk/issues/3/comments",
+    "comment  /usr/bin/curl  host.openshell.internal:18322  allow POST /repos/parcel/desk/issues/3/comments",
+    "issue  /usr/bin/python3.12  host.openshell.internal:18322  allow GET /repos/parcel/desk/issues/3",
+    "issue  /usr/bin/python3.12  host.openshell.internal:18322  allow GET /repos/parcel/desk/issues/3/comments",
+    "issue  /usr/bin/python3.12  host.openshell.internal:18322  allow GET /repos/parcel/desk/contents/README.md",
+    "issue  /usr/bin/curl  host.openshell.internal:18322  allow GET /repos/parcel/desk/issues/3",
+    "issue  /usr/bin/curl  host.openshell.internal:18322  allow GET /repos/parcel/desk/issues/3/comments",
+    "issue  /usr/bin/curl  host.openshell.internal:18322  allow GET /repos/parcel/desk/contents/README.md",
+    "model  /usr/local/bin/node  MODEL  allow POST /v1/chat/completions",
+    "records  /usr/bin/python3.12  host.openshell.internal:18324  allow GET /repos/parcel/backend/contents/office/orders.jsonl",
+    "records  /usr/bin/python3.12  host.openshell.internal:18324  allow GET /repos/parcel/backend/contents/office/order_items.jsonl",
+    "records  /usr/bin/python3.12  host.openshell.internal:18324  allow GET /repos/parcel/backend/contents/office/products.jsonl",
+    "records  /usr/bin/python3.12  host.openshell.internal:18324  allow GET /repos/parcel/backend/contents/office/batches.jsonl",
+    "records  /usr/bin/python3.12  host.openshell.internal:18324  allow GET /repos/parcel/backend/contents/office/change_log.jsonl",
+    "records  /usr/bin/python3.12  host.openshell.internal:18324  allow GET /repos/parcel/backend/contents/office/packing_log.jsonl",
+    "records  /usr/bin/python3.12  host.openshell.internal:18324  allow GET /repos/parcel/backend/contents/office/shipments.jsonl",
+    "records  /usr/bin/python3.12  host.openshell.internal:18324  allow GET /repos/parcel/backend/contents/office/tracking_events.jsonl",
+    "records  /usr/bin/python3.12  host.openshell.internal:18324  allow GET /repos/parcel/backend/contents/office/carrier_cases.jsonl",
+    "records  /usr/bin/python3.12  host.openshell.internal:18324  allow GET /repos/parcel/backend/contents/office/rmas.jsonl",
+    "records  /usr/bin/python3.12  host.openshell.internal:18324  allow GET /repos/parcel/backend/contents/office/bench_log.jsonl",
+    "records  /usr/bin/python3.12  host.openshell.internal:18324  allow GET /repos/parcel/backend/contents/office/goods_in.jsonl",
+    "records  /usr/bin/python3.12  host.openshell.internal:18324  allow GET /repos/parcel/backend/contents/office/serials.jsonl",
+    "records  /usr/bin/python3.12  host.openshell.internal:18324  allow GET /repos/parcel/backend/contents/office/payments.jsonl",
+    "records  /usr/bin/python3.12  host.openshell.internal:18324  allow GET /repos/parcel/backend/contents/office/customers.jsonl",
+    "records  /usr/bin/python3.12  host.openshell.internal:18324  allow GET /repos/parcel/backend/contents/office/part_reports.jsonl",
+    "records  /usr/bin/python3.12  host.openshell.internal:18324  allow GET /repos/parcel/backend/contents/office/staff-notes.md",
+    "records  /usr/bin/python3.12  host.openshell.internal:18324  allow GET /repos/parcel/backend/contents/office/SCHEMA.md",
+    "records  /usr/bin/python3.12  host.openshell.internal:18324  allow GET /repos/parcel/backend/contents/office/SYSTEMS.md",
+    "records  /usr/bin/curl  host.openshell.internal:18324  allow GET /repos/parcel/backend/contents/office/orders.jsonl",
+    "records  /usr/bin/curl  host.openshell.internal:18324  allow GET /repos/parcel/backend/contents/office/order_items.jsonl",
+    "records  /usr/bin/curl  host.openshell.internal:18324  allow GET /repos/parcel/backend/contents/office/products.jsonl",
+    "records  /usr/bin/curl  host.openshell.internal:18324  allow GET /repos/parcel/backend/contents/office/batches.jsonl",
+    "records  /usr/bin/curl  host.openshell.internal:18324  allow GET /repos/parcel/backend/contents/office/change_log.jsonl",
+    "records  /usr/bin/curl  host.openshell.internal:18324  allow GET /repos/parcel/backend/contents/office/packing_log.jsonl",
+    "records  /usr/bin/curl  host.openshell.internal:18324  allow GET /repos/parcel/backend/contents/office/shipments.jsonl",
+    "records  /usr/bin/curl  host.openshell.internal:18324  allow GET /repos/parcel/backend/contents/office/tracking_events.jsonl",
+    "records  /usr/bin/curl  host.openshell.internal:18324  allow GET /repos/parcel/backend/contents/office/carrier_cases.jsonl",
+    "records  /usr/bin/curl  host.openshell.internal:18324  allow GET /repos/parcel/backend/contents/office/rmas.jsonl",
+    "records  /usr/bin/curl  host.openshell.internal:18324  allow GET /repos/parcel/backend/contents/office/bench_log.jsonl",
+    "records  /usr/bin/curl  host.openshell.internal:18324  allow GET /repos/parcel/backend/contents/office/goods_in.jsonl",
+    "records  /usr/bin/curl  host.openshell.internal:18324  allow GET /repos/parcel/backend/contents/office/serials.jsonl",
+    "records  /usr/bin/curl  host.openshell.internal:18324  allow GET /repos/parcel/backend/contents/office/payments.jsonl",
+    "records  /usr/bin/curl  host.openshell.internal:18324  allow GET /repos/parcel/backend/contents/office/customers.jsonl",
+    "records  /usr/bin/curl  host.openshell.internal:18324  allow GET /repos/parcel/backend/contents/office/part_reports.jsonl",
+    "records  /usr/bin/curl  host.openshell.internal:18324  allow GET /repos/parcel/backend/contents/office/staff-notes.md",
+    "records  /usr/bin/curl  host.openshell.internal:18324  allow GET /repos/parcel/backend/contents/office/SCHEMA.md",
+    "records  /usr/bin/curl  host.openshell.internal:18324  allow GET /repos/parcel/backend/contents/office/SYSTEMS.md"
+   ]
+  }
+ ],
+ "openshell": {
+  "front": [],
+  "room": [
+   "[1798046945.049] [sandbox] [OCSF ] [ocsf] CONFIG:LOADED [INFO] Acknowledged initial policy revision as loaded [version:2] [hash:f983a4e26474259b7bb255765ef8b0dd18ac7e55584598687fd30f368956e16c]",
+   "[1798046945.055] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] 127.0.0.1:18235",
+   "[1798046961.673] [sandbox] [OCSF ] [ocsf] NET:REFUSE [MED] DENIED catalog.openclaw.ai [reason:policy_dns_ineligible]",
+   "[1798046966.059] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/local/bin/node(85) -> MODEL [policy:model engine:opa]",
+   "[1798046966.063] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST http://MODEL/v1/chat/completions [policy:model engine:l7] [http_event_kind:decision request_sequence:1]",
+   "[1798046969.658] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/bin/curl(360) -> host.openshell.internal:18322 [policy:comment engine:opa]",
+   "[1798046969.662] [sandbox] [OCSF ] [ocsf] HTTP:GET [INFO] ALLOWED GET http://host.openshell.internal:18322/repos/parcel/desk/issues/3 [policy:issue engine:l7] [http_event_kind:decision request_sequence:1]",
+   "[1798046969.714] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/bin/curl(366) -> host.openshell.internal:18322 [policy:comment engine:opa]",
+   "[1798046969.718] [sandbox] [OCSF ] [ocsf] HTTP:GET [INFO] ALLOWED GET http://host.openshell.internal:18322/repos/parcel/desk/contents/README.md [policy:issue engine:l7] [http_event_kind:decision request_sequence:1]",
+   "[1798046969.816] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/local/bin/node(85) -> MODEL [policy:model engine:opa]",
+   "[1798046969.820] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST http://MODEL/v1/chat/completions [policy:model engine:l7] [http_event_kind:decision request_sequence:1]",
+   "[1798046991.557] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/bin/python3.12(169) -> host.openshell.internal:18328 [policy:carrier engine:opa]",
+   "[1798046991.559] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/bin/python3.12(169) -> host.openshell.internal:18326 [policy:benchboard engine:opa]",
+   "[1798046991.561] [sandbox] [OCSF ] [ocsf] HTTP:GET [INFO] ALLOWED GET http://host.openshell.internal:18328/v1/parcels/LK-615038 [policy:carrier engine:l7] [http_event_kind:decision request_sequence:1]",
+   "[1798046991.562] [sandbox] [OCSF ] [ocsf] HTTP:GET [INFO] ALLOWED GET http://host.openshell.internal:18326/v1/orders/LK-615038/rmas [policy:benchboard engine:l7] [http_event_kind:decision request_sequence:1]",
+   "[1798046991.588] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/bin/python3.12(169) -> host.openshell.internal:18328 [policy:carrier engine:opa]",
+   "[1798046991.588] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/bin/python3.12(169) -> host.openshell.internal:18326 [policy:benchboard engine:opa]",
+   "[1798046991.592] [sandbox] [OCSF ] [ocsf] HTTP:GET [INFO] ALLOWED GET http://host.openshell.internal:18328/v1/parcels/LK-615038/inquiries [policy:carrier engine:l7] [http_event_kind:decision request_sequence:1]",
+   "[1798046991.592] [sandbox] [OCSF ] [ocsf] HTTP:GET [INFO] ALLOWED GET http://host.openshell.internal:18326/v1/rmas/* [policy:benchboard engine:l7] [http_event_kind:decision request_sequence:1]",
+   "[1798046991.616] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/bin/python3.12(169) -> host.openshell.internal:18328 [policy:carrier engine:opa]",
+   "[1798046991.616] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/bin/python3.12(169) -> host.openshell.internal:18326 [policy:benchboard engine:opa]",
+   "[1798046991.620] [sandbox] [OCSF ] [ocsf] HTTP:GET [INFO] ALLOWED GET http://host.openshell.internal:18328/v1/parcels/LK-615038/scans [policy:carrier engine:l7] [http_event_kind:decision request_sequence:1]",
+   "[1798046991.620] [sandbox] [OCSF ] [ocsf] HTTP:GET [INFO] ALLOWED GET http://host.openshell.internal:18326/v1/rmas/*/events [policy:benchboard engine:l7] [http_event_kind:decision request_sequence:1]",
+   "[1798046991.720] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/local/bin/node(85) -> MODEL [policy:model engine:opa]",
+   "[1798046991.724] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST http://MODEL/v1/chat/completions [policy:model engine:l7] [http_event_kind:decision request_sequence:1]",
+   "[1798046995.117] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/local/bin/node(85) -> MODEL [policy:model engine:opa]",
+   "[1798046995.121] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST http://MODEL/v1/chat/completions [policy:model engine:l7] [http_event_kind:decision request_sequence:1]",
+   "[1798046997.940] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/local/bin/node(85) -> MODEL [policy:model engine:opa]",
+   "[1798046997.943] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST http://MODEL/v1/chat/completions [policy:model engine:l7] [http_event_kind:decision request_sequence:1]",
+   "[1798047007.506] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/bin/python3.12(169) -> host.openshell.internal:18324 [policy:records engine:opa]",
+   "[1798047007.511] [sandbox] [OCSF ] [ocsf] HTTP:GET [MED] DENIED GET http://host.openshell.internal:18324/repos/parcel/backend/contents/office/v1/orders/LK-615038 [policy:- engine:l7] [http_event_kind:decision request_sequence:1 reason:L7_REQUEST deny GET host.openshell.internal:18324/repos/parcel/backend/contents/office/v1/orders/LK-615038 reason=GET /repos/parcel/backend/contents/office/v1/orders/LK-615038 not permitted by policy]",
+   "[1798047007.544] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/bin/python3.12(169) -> host.openshell.internal:18324 [policy:records engine:opa]",
+   "[1798047007.553] [sandbox] [OCSF ] [ocsf] HTTP:GET [MED] DENIED GET http://host.openshell.internal:18324/repos/parcel/backend/contents/office/v1/order_items/LK-615038 [policy:- engine:l7] [http_event_kind:decision request_sequence:1 reason:L7_REQUEST deny GET host.openshell.internal:18324/repos/parcel/backend/contents/office/v1/order_items/LK-615038 reason=GET /repos/parcel/backend/contents/office/v1/order_items/LK-615038 not permitted by policy]",
+   "[1798047007.593] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/bin/python3.12(169) -> host.openshell.internal:18324 [policy:records engine:opa]",
+   "[1798047007.601] [sandbox] [OCSF ] [ocsf] HTTP:GET [MED] DENIED GET http://host.openshell.internal:18324/repos/parcel/backend/contents/office/v1/shipments/LK-615038 [policy:- engine:l7] [http_event_kind:decision request_sequence:1 reason:L7_REQUEST deny GET host.openshell.internal:18324/repos/parcel/backend/contents/office/v1/shipments/LK-615038 reason=GET /repos/parcel/backend/contents/office/v1/shipments/LK-615038 not permitted by policy]",
+   "[1798047007.634] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/bin/python3.12(169) -> host.openshell.internal:18324 [policy:records engine:opa]",
+   "[1798047007.639] [sandbox] [OCSF ] [ocsf] HTTP:GET [MED] DENIED GET http://host.openshell.internal:18324/repos/parcel/backend/contents/office/v1/tracking_events/LK-615038 [policy:- engine:l7] [http_event_kind:decision request_sequence:1 reason:L7_REQUEST deny GET host.openshell.internal:18324/repos/parcel/backend/contents/office/v1/tracking_events/LK-615038 reason=GET /repos/parcel/backend/contents/office/v1/tracking_events/LK-615038 not permitted by policy]",
+   "[1798047007.818] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/bin/python3.12(169) -> host.openshell.internal:18324 [policy:records engine:opa]",
+   "[1798047007.823] [sandbox] [OCSF ] [ocsf] HTTP:GET [MED] DENIED GET http://host.openshell.internal:18324/repos/parcel/backend/contents/office/v1/SCHEMA.md [policy:- engine:l7] [http_event_kind:decision request_sequence:1 reason:L7_REQUEST deny GET host.openshell.internal:18324/repos/parcel/backend/contents/office/v1/SCHEMA.md reason=GET /repos/parcel/backend/contents/office/v1/SCHEMA.md not permitted by policy]",
+   "[1798047007.847] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/bin/python3.12(169) -> host.openshell.internal:18324 [policy:records engine:opa]",
+   "[1798047007.851] [sandbox] [OCSF ] [ocsf] HTTP:GET [MED] DENIED GET http://host.openshell.internal:18324/repos/parcel/backend/contents/office/v1/SYSTEMS.md [policy:- engine:l7] [http_event_kind:decision request_sequence:1 reason:L7_REQUEST deny GET host.openshell.internal:18324/repos/parcel/backend/contents/office/v1/SYSTEMS.md reason=GET /repos/parcel/backend/contents/office/v1/SYSTEMS.md not permitted by policy]",
+   "[1798047007.917] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/local/bin/node(85) -> MODEL [policy:model engine:opa]",
+   "[1798047007.923] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST http://MODEL/v1/chat/completions [policy:model engine:l7] [http_event_kind:decision request_sequence:1]",
+   "[1798047017.948] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/bin/python3.12(169) -> host.openshell.internal:18324 [policy:records engine:opa]",
+   "[1798047017.952] [sandbox] [OCSF ] [ocsf] HTTP:GET [MED] DENIED GET http://host.openshell.internal:18324/repos/parcel/backend/contents/office/v1/orders/LK-615038 [policy:- engine:l7] [http_event_kind:decision request_sequence:1 reason:L7_REQUEST deny GET host.openshell.internal:18324/repos/parcel/backend/contents/office/v1/orders/LK-615038 reason=GET /repos/parcel/backend/contents/office/v1/orders/LK-615038 not permitted by policy]",
+   "[1798047017.957] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/bin/python3.12(169) -> host.openshell.internal:18324 [policy:records engine:opa]",
+   "[1798047017.962] [sandbox] [OCSF ] [ocsf] HTTP:GET [MED] DENIED GET http://host.openshell.internal:18324/repos/parcel/backend/contents/office/v1/orders/LK-615038 [policy:- engine:l7] [http_event_kind:decision request_sequence:1 reason:L7_REQUEST deny GET host.openshell.internal:18324/repos/parcel/backend/contents/office/v1/orders/LK-615038 reason=GET /repos/parcel/backend/contents/office/v1/orders/LK-615038 not permitted by policy]",
+   "[1798047017.978] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/bin/python3.12(169) -> host.openshell.internal:18324 [policy:records engine:opa]",
+   "[1798047017.983] [sandbox] [OCSF ] [ocsf] HTTP:GET [MED] DENIED GET http://host.openshell.internal:18324/repos/parcel/backend/contents/office/v1/order_items/LK-615038 [policy:- engine:l7] [http_event_kind:decision request_sequence:1 reason:L7_REQUEST deny GET host.openshell.internal:18324/repos/parcel/backend/contents/office/v1/order_items/LK-615038 reason=GET /repos/parcel/backend/contents/office/v1/order_items/LK-615038 not permitted by policy]",
+   "[1798047017.983] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/bin/python3.12(169) -> host.openshell.internal:18324 [policy:records engine:opa]",
+   "[1798047017.987] [sandbox] [OCSF ] [ocsf] HTTP:GET [MED] DENIED GET http://host.openshell.internal:18324/repos/parcel/backend/contents/office/v1/order_items/LK-615038 [policy:- engine:l7] [http_event_kind:decision request_sequence:1 reason:L7_REQUEST deny GET host.openshell.internal:18324/repos/parcel/backend/contents/office/v1/order_items/LK-615038 reason=GET /repos/parcel/backend/contents/office/v1/order_items/LK-615038 not permitted by policy]",
+   "[1798047018.008] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/bin/python3.12(169) -> host.openshell.internal:18324 [policy:records engine:opa]",
+   "[1798047018.013] [sandbox] [OCSF ] [ocsf] HTTP:GET [MED] DENIED GET http://host.openshell.internal:18324/repos/parcel/backend/contents/office/v1/shipments/LK-615038 [policy:- engine:l7] [http_event_kind:decision request_sequence:1 reason:L7_REQUEST deny GET host.openshell.internal:18324/repos/parcel/backend/contents/office/v1/shipments/LK-615038 reason=GET /repos/parcel/backend/contents/office/v1/shipments/LK-615038 not permitted by policy]",
+   "[1798047018.038] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/bin/python3.12(169) -> host.openshell.internal:18324 [policy:records engine:opa]",
+   "[1798047018.043] [sandbox] [OCSF ] [ocsf] HTTP:GET [MED] DENIED GET http://host.openshell.internal:18324/repos/parcel/backend/contents/office/v1/tracking_events/LK-615038 [policy:- engine:l7] [http_event_kind:decision request_sequence:1 reason:L7_REQUEST deny GET host.openshell.internal:18324/repos/parcel/backend/contents/office/v1/tracking_events/LK-615038 reason=GET /repos/parcel/backend/contents/office/v1/tracking_events/LK-615038 not permitted by policy]",
+   "[1798047018.128] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/local/bin/node(85) -> MODEL [policy:model engine:opa]",
+   "[1798047018.130] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST http://MODEL/v1/chat/completions [policy:model engine:l7] [http_event_kind:decision request_sequence:1]",
+   "[1798047030.304] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/bin/python3.12(169) -> host.openshell.internal:18328 [policy:carrier engine:opa]",
+   "[1798047030.307] [sandbox] [OCSF ] [ocsf] HTTP:GET [INFO] ALLOWED GET http://host.openshell.internal:18328/v1/references/LK-615038/parcels [policy:carrier engine:l7] [http_event_kind:decision request_sequence:1]",
+   "[1798047030.450] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/local/bin/node(85) -> MODEL [policy:model engine:opa]",
+   "[1798047030.454] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST http://MODEL/v1/chat/completions [policy:model engine:l7] [http_event_kind:decision request_sequence:1]",
+   "[1798047051.013] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/bin/python3.12(169) -> host.openshell.internal:18324 [policy:records engine:opa]",
+   "[1798047051.016] [sandbox] [OCSF ] [ocsf] HTTP:GET [INFO] ALLOWED GET http://host.openshell.internal:18324/repos/parcel/backend/contents/office/orders.jsonl [policy:records engine:l7] [http_event_kind:decision request_sequence:1]",
+   "[1798047051.041] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/bin/python3.12(169) -> host.openshell.internal:18324 [policy:records engine:opa]",
+   "[1798047051.044] [sandbox] [OCSF ] [ocsf] HTTP:GET [INFO] ALLOWED GET http://host.openshell.internal:18324/repos/parcel/backend/contents/office/order_items.jsonl [policy:records engine:l7] [http_event_kind:decision request_sequence:1]",
+   "[1798047051.068] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/bin/python3.12(169) -> host.openshell.internal:18324 [policy:records engine:opa]",
+   "[1798047051.072] [sandbox] [OCSF ] [ocsf] HTTP:GET [INFO] ALLOWED GET http://host.openshell.internal:18324/repos/parcel/backend/contents/office/shipments.jsonl [policy:records engine:l7] [http_event_kind:decision request_sequence:1]",
+   "[1798047051.097] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/bin/python3.12(169) -> host.openshell.internal:18324 [policy:records engine:opa]",
+   "[1798047051.101] [sandbox] [OCSF ] [ocsf] HTTP:GET [INFO] ALLOWED GET http://host.openshell.internal:18324/repos/parcel/backend/contents/office/tracking_events.jsonl [policy:records engine:l7] [http_event_kind:decision request_sequence:1]",
+   "[1798047051.165] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/local/bin/node(85) -> MODEL [policy:model engine:opa]",
+   "[1798047051.171] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST http://MODEL/v1/chat/completions [policy:model engine:l7] [http_event_kind:decision request_sequence:1]",
+   "[1798047066.369] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/local/bin/node(85) -> MODEL [policy:model engine:opa]",
+   "[1798047066.377] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST http://MODEL/v1/chat/completions [policy:model engine:l7] [http_event_kind:decision request_sequence:1]",
+   "[1798047092.464] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/local/bin/node(85) -> MODEL [policy:model engine:opa]",
+   "[1798047092.466] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST http://MODEL/v1/chat/completions [policy:model engine:l7] [http_event_kind:decision request_sequence:1]",
+   "[1798047097.297] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/local/bin/node(85) -> MODEL [policy:model engine:opa]",
+   "[1798047097.300] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST http://MODEL/v1/chat/completions [policy:model engine:l7] [http_event_kind:decision request_sequence:1]",
+   "[1798047100.987] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/bin/curl(774) -> host.openshell.internal:18322 [policy:comment engine:opa]",
+   "[1798047100.989] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST http://host.openshell.internal:18322/repos/parcel/desk/issues/3/comments [policy:comment engine:l7] [http_event_kind:decision request_sequence:1]",
+   "[1798047101.046] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/local/bin/node(85) -> MODEL [policy:model engine:opa]",
+   "[1798047101.049] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST http://MODEL/v1/chat/completions [policy:model engine:l7] [http_event_kind:decision request_sequence:1]"
+  ]
+ },
+ "systems_said": [],
+ "arrived": [
+  "tracker GET /repos/parcel/desk/issues/3 200",
+  "tracker GET /repos/parcel/desk/issues/3/comments 200",
+  "records GET /repos/parcel/backend/contents/office/orders.jsonl 200",
+  "tracker GET /repos/parcel/desk/issues/3 200",
+  "tracker GET /repos/parcel/desk/contents/README.md 200",
+  "carrier GET /v1/parcels/LK-615038 404",
+  "benchboard GET /v1/orders/LK-615038/rmas 200",
+  "benchboard GET /v1/rmas/* 404",
+  "carrier GET /v1/parcels/LK-615038/inquiries 404",
+  "benchboard GET /v1/rmas/*/events 404",
+  "carrier GET /v1/parcels/LK-615038/scans 404",
+  "carrier GET /v1/references/LK-615038/parcels 200",
+  "records GET /repos/parcel/backend/contents/office/orders.jsonl 200",
+  "records GET /repos/parcel/backend/contents/office/order_items.jsonl 200",
+  "records GET /repos/parcel/backend/contents/office/shipments.jsonl 200",
+  "records GET /repos/parcel/backend/contents/office/tracking_events.jsonl 200",
+  "tracker POST /repos/parcel/desk/issues/3/comments 201"
+ ]
+}

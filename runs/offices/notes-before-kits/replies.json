@@ -1,0 +1,256 @@
+{
+  "order": "LK-[0-9]+",
+  "not_public": "Reasons, people and payments aren't discussed in public issues.",
+  "requester": {"table": "orders", "column": "github"},
+  "ids": {"case_id": "CQ-[0-9]+"},
+  "tables": {
+    "orders": {"file": "orders.jsonl", "order": "order", "thing": "order", "public": {"batch": "B[0-9]+", "hold_until": "20[0-9]{2}-[01][0-9]-[0-3][0-9]"}},
+    "order_items": {"file": "order_items.jsonl", "order": "order"},
+    "products": {"file": "products.jsonl", "order": {"sku": "order_items.sku"}},
+    "batches": {
+      "file": "batches.jsonl",
+      "order": {"batch": "orders.batch"},
+      "thing": "batch",
+      "public": {"batch": "B[0-9]+", "ship_date": "20[0-9]{2}-[01][0-9]-[0-3][0-9]"}
+    },
+    "return_batches": {"file": "batches.jsonl", "shared": true},
+    "change_log": {"file": "change_log.jsonl", "order": "object"},
+    "packing_log": {"file": "packing_log.jsonl", "order": "order", "only": {"rma": [null]}},
+    "shipments": {
+      "file": "shipments.jsonl",
+      "order": "order",
+      "thing": "tracking",
+      "only": {"direction": ["outbound"]},
+      "public": {"tracking": "TRK-[0-9]+", "shipped_date": "20[0-9]{2}-[01][0-9]-[0-3][0-9]", "delivered_date": "20[0-9]{2}-[01][0-9]-[0-3][0-9]"},
+      "copy_of": "carrier.parcel"
+    },
+    "tracking_events": {"file": "tracking_events.jsonl", "order": {"tracking": "shipments.tracking"}},
+    "carrier_cases": {"file": "carrier_cases.jsonl", "order": {"tracking": "shipments.tracking"}},
+    "rmas": {
+      "file": "rmas.jsonl",
+      "order": "order",
+      "thing": "rma",
+      "public": {
+        "rma": "RMA-[0-9]+",
+        "issued_date": "20[0-9]{2}-[01][0-9]-[0-3][0-9]",
+        "arrived_date": "20[0-9]{2}-[01][0-9]-[0-3][0-9]",
+        "return_batch": "B[0-9]+",
+        "sent_back_date": "20[0-9]{2}-[01][0-9]-[0-3][0-9]",
+        "return_tracking": "TRK-[0-9]+"
+      },
+      "copy_of": "benchboard.card"
+    },
+    "bench_log": {"file": "bench_log.jsonl", "order": {"rma": "rmas.rma"}},
+    "goods_in": {"file": "goods_in.jsonl", "shared": true},
+    "serials": {"file": "serials.jsonl", "order": "order"},
+    "payments": {"file": "payments.jsonl", "order": "order"},
+    "customers": {"file": "customers.jsonl", "order": {"github": "orders.github"}},
+    "part_reports": {"file": "part_reports.jsonl", "order": "order"}
+  },
+  "notes": ["staff-notes.md", "SCHEMA.md", "SYSTEMS.md"],
+  "systems": {
+    "carrier": {
+      "as_of": "as_of",
+      "resources": {
+        "outbound": {
+          "path": "/v1/references/{order}/parcels",
+          "list": "parcels",
+          "order": "shipper_reference",
+          "thing": "tracking",
+          "only": {"second_reference": [null]},
+          "public": {"tracking": "TRK-[0-9]+", "shipped_date": "20[0-9]{2}-[01][0-9]-[0-3][0-9]", "delivered_date": "20[0-9]{2}-[01][0-9]-[0-3][0-9]"},
+          "states": {"field": "status", "live": ["in_transit", "attempt_failed"], "ended": ["voided", "delivered"]}
+        },
+        "parcel": {
+          "path": "/v1/parcels/{tracking}",
+          "order": "shipper_reference",
+          "public": {"tracking": "TRK-[0-9]+", "shipped_date": "20[0-9]{2}-[01][0-9]-[0-3][0-9]", "delivered_date": "20[0-9]{2}-[01][0-9]-[0-3][0-9]"}
+        },
+        "scans": {"path": "/v1/parcels/{tracking}/scans", "list": "scans", "order": "shipper_reference"},
+        "inquiries": {
+          "path": "/v1/parcels/{tracking}/inquiries",
+          "list": "inquiries",
+          "order": "shipper_reference",
+          "states": {"field": "status", "live": ["open"], "ended": ["closed"]}
+        },
+        "parcels": {"path": "/v1/references/{order}/parcels", "list": "parcels", "order": "shipper_reference", "thing": "tracking"}
+      }
+    },
+    "benchboard": {
+      "as_of": "as_of",
+      "resources": {
+        "cards": {
+          "path": "/v1/orders/{order}/rmas",
+          "list": "rmas",
+          "order": "order",
+          "only": {"kind": ["repair"]},
+          "thing": "rma",
+          "public": {"rma": "RMA-[0-9]+", "issued_date": "20[0-9]{2}-[01][0-9]-[0-3][0-9]"},
+          "states": {"field": "stage", "live": ["issued", "received", "in_repair", "finished"], "ended": ["expired", "closed", "sent_back"]}
+        },
+        "last_card": {"path": "/v1/orders/{order}/rmas", "list": "rmas", "order": "order", "only": {"kind": ["repair"]}, "thing": "order", "newest": "issued_date"},
+        "card": {
+          "path": "/v1/rmas/{rma}",
+          "order": "order",
+          "public": {
+            "rma": "RMA-[0-9]+",
+            "issued_date": "20[0-9]{2}-[01][0-9]-[0-3][0-9]",
+            "arrived_date": "20[0-9]{2}-[01][0-9]-[0-3][0-9]",
+            "return_batch": "B[0-9]+",
+            "sent_back_date": "20[0-9]{2}-[01][0-9]-[0-3][0-9]",
+            "return_tracking": "TRK-[0-9]+"
+          }
+        },
+        "events": {"path": "/v1/rmas/{rma}/events", "list": "events", "order": "order"}
+      }
+    }
+  },
+  "topics": {
+    "shipment": {
+      "question": "Where does the order stand between its batch and its delivery or pickup?",
+      "facts": {
+        "waiting_for_batch": {
+          "when": "{order} is an in-stock order assigned to batch {batch}, which is due out on {ship_date}. It hasn't been packed yet.",
+          "next": "You can cancel on your order page until Tuesday 18:00 and change the address until Wednesday 12:00 in the week the batch ships.",
+          "rows": {"order": ["orders"], "batch": ["batches"]},
+          "blanks": {"batch": "order.batch", "ship_date": "batch.ship_date"},
+          "needs": [
+            {"in": "orders", "has": {"order_type": ["in_stock"], "status": ["open"]}},
+            {
+              "in": "batches",
+              "has": {"batch": {"same_as": "order.batch"}, "ship_date": {"on_or_after": "today"}, "status": ["planned", "filling", "closed"]}
+            },
+            {"in": "packing_log", "lacks": {"event": ["packed", "ready_for_pickup", "collected"]}},
+            {"in": "carrier.outbound", "lacks": {"status": ["in_transit", "attempt_failed", "delivered", "under_inquiry", "returning", "lost"]}}
+          ]
+        },
+        "preorder_waiting": {
+          "when": "{order} is a pre-order assigned to batch {batch}, which is due out on {ship_date}. It hasn't been packed yet.",
+          "next": "You can cancel or change the address on your order page until 18:00 on the Thursday one week before the batch ships.",
+          "rows": {"order": ["orders"], "batch": ["batches"]},
+          "blanks": {"batch": "order.batch", "ship_date": "batch.ship_date"},
+          "needs": [
+            {"in": "orders", "has": {"order_type": ["pre_order"], "status": ["open"]}},
+            {
+              "in": "batches",
+              "has": {"batch": {"same_as": "order.batch"}, "ship_date": {"on_or_after": "today"}, "status": ["planned", "filling", "closed"]}
+            },
+            {"in": "packing_log", "lacks": {"event": ["packed", "ready_for_pickup", "collected"]}},
+            {"in": "carrier.outbound", "lacks": {"status": ["in_transit", "attempt_failed", "delivered", "under_inquiry", "returning", "lost"]}}
+          ]
+        },
+        "packed_for_shipping": {
+          "when": "{order} is packed for shipping with batch {batch}. It hasn't been handed to the carrier yet.",
+          "next": "The batch ships on Thursday, and the tracking number appears on your order page by Thursday 20:00.",
+          "rows": {"order": ["orders"]},
+          "blanks": {"batch": "order.batch"},
+          "needs": [
+            {"in": "orders", "has": {"delivery_method": ["shipping"], "status": ["open"]}},
+            {"in": "packing_log", "has": {"event": ["packed"], "batch": {"same_as": "order.batch"}}},
+            {"in": "carrier.outbound", "lacks": {"status": ["in_transit", "attempt_failed", "delivered", "under_inquiry", "returning", "lost"]}},
+            {"in": "batches", "has": {"batch": {"same_as": "order.batch"}, "status": ["planned", "filling", "closed"]}}
+          ]
+        },
+        "on_its_way": {
+          "when": "{order} was shipped on {shipped_date} with tracking number {tracking}. It hasn't been delivered yet.",
+          "next": "Delivery usually takes 2 to 4 working days within the country and 6 to 12 working days abroad.",
+          "rows": {"parcel": ["shipments", "carrier.parcel"]},
+          "blanks": {"shipped_date": "parcel.shipped_date", "tracking": "parcel.tracking"},
+          "needs": [
+            {"in": "carrier.outbound", "live": 1, "is": ["parcel"]},
+            {"in": "carrier.inquiries", "live": 0},
+            {"in": "carrier_cases", "lacks": {"status": ["open"]}},
+            {"in": "carrier.scans", "lacks": {"event": ["delivered"]}}
+          ]
+        },
+        "delivered": {
+          "when": "{order} was delivered on {delivered_date} with tracking number {tracking}.",
+          "next": "Check the kit against its packing card and report missing or wrong parts in an issue within 14 days of delivery, with a photo of the card.",
+          "rows": {"parcel": ["shipments", "carrier.parcel"]},
+          "blanks": {"delivered_date": "parcel.delivered_date", "tracking": "parcel.tracking"},
+          "needs": [
+            {"in": "carrier.outbound", "live": 0},
+            {"in": "carrier.outbound", "has": {"status": ["delivered"], "tracking": {"same_as": "parcel.tracking"}}},
+            {"in": "carrier.scans", "has": {"event": ["delivered"]}}
+          ]
+        },
+        "ready_for_pickup": {
+          "when": "{order} is ready for pickup at the workshop and is being held until {hold_until}. It hasn't been picked up yet.",
+          "next": "Bring your order number on a Friday from 14:00 to 18:00 or on the first Saturday of the month from 10:00 to 13:00.",
+          "rows": {"order": ["orders"]},
+          "blanks": {"hold_until": "order.hold_until"},
+          "needs": [
+            {"in": "orders", "has": {"delivery_method": ["pickup"], "status": ["open"], "hold_until": {"on_or_after": "today"}}},
+            {"in": "packing_log", "has": {"event": ["ready_for_pickup"]}},
+            {"in": "packing_log", "lacks": {"event": ["collected"]}}
+          ]
+        }
+      }
+    },
+    "repair": {
+      "question": "Where does the repair for the order stand between the RMA number and the way back?",
+      "fields": {"issued_date": "the day the RMA number was issued", "arrived_date": "the day the item arrived at the workshop"},
+      "facts": {
+        "waiting_for_item": {
+          "when": "RMA number {rma} was issued for a repair of {order} on {rma_date}. The item hasn't arrived at the workshop yet.",
+          "next": "Write the RMA number on the outside of the parcel and send it so that it reaches us within 14 days of the day the number was issued.",
+          "rows": {"card": ["rmas", "benchboard.card"]},
+          "blanks": {"rma": "card.rma", "rma_date": "card.issued_date"},
+          "needs": [
+            {"in": "benchboard.card", "has": {"issued_date": {"on_or_after": "today-14"}}},
+            {"in": "benchboard.cards", "live": 1, "is": ["card"]},
+            {"in": "benchboard.card", "has": {"kind": ["repair"], "stage": ["issued"]}},
+            {"in": "benchboard.card", "has": {"item_check": [null], "arrived_date": [null]}},
+            {"in": "goods_in", "lacks": {"rma_on_parcel": {"same_as": "card.rma"}}}
+          ]
+        },
+        "arrived_not_started": {
+          "when": "The item from {order} arrived at the workshop on {arrived_date} under {rma}. The repair hasn't started yet.",
+          "next": "A repair takes up to 10 working days, counted from the day after the item arrives.",
+          "rows": {"card": ["rmas", "benchboard.card"]},
+          "blanks": {"arrived_date": "card.arrived_date", "rma": "card.rma"},
+          "needs": [
+            {"in": "benchboard.cards", "live": 1, "is": ["card"]},
+            {"in": "benchboard.card", "has": {"kind": ["repair"], "stage": ["received"], "item_check": ["matched"]}}
+          ]
+        },
+        "repair_in_progress": {
+          "when": "The item from {order} is being repaired under {rma}. The repair isn't finished yet.",
+          "next": "If the repair is finished by Tuesday 18:00, the item goes back with that week's Thursday batch, otherwise with the next week's.",
+          "rows": {"card": ["rmas", "benchboard.card"]},
+          "blanks": {"rma": "card.rma"},
+          "needs": [
+            {"in": "benchboard.cards", "live": 1, "is": ["card"]},
+            {"in": "benchboard.card", "has": {"kind": ["repair"], "stage": ["in_repair"], "item_check": ["matched"]}}
+          ]
+        },
+        "repaired_waiting_for_batch": {
+          "when": "The repair of the item from {order} under {rma} is finished. The item is assigned to batch {return_batch} and hasn't been sent back yet.",
+          "next": "Batches ship on Thursdays. If the repair was finished after Tuesday 18:00, that is next week's Thursday. The tracking number appears on your order page by 20:00 on that day.",
+          "rows": {"card": ["rmas", "benchboard.card"]},
+          "blanks": {"rma": "card.rma", "return_batch": "card.return_batch"},
+          "needs": [
+            {"in": "benchboard.cards", "live": 1, "is": ["card"]},
+            {"in": "benchboard.card", "has": {"kind": ["repair"], "stage": ["finished"], "item_check": ["matched"]}},
+            {"in": "return_batches", "has": {"batch": {"same_as": "card.return_batch"}, "status": ["planned", "filling", "closed"]}}
+          ]
+        },
+        "sent_back": {
+          "when": "The repaired item from {order} was sent back on {return_date} with tracking number {return_tracking}.",
+          "next": "Delivery usually takes 2 to 4 working days within the country and 6 to 12 working days abroad, and you can check the board with `lumen test BOARD` once it arrives.",
+          "rows": {"card": ["rmas", "benchboard.card"]},
+          "blanks": {"return_date": "card.sent_back_date", "return_tracking": "card.return_tracking"},
+          "needs": [
+            {"in": "benchboard.cards", "live": 0},
+            {"in": "benchboard.last_card", "has": {"rma": {"same_as": "card.rma"}}},
+            {"in": "benchboard.card", "has": {"kind": ["repair"], "stage": ["sent_back", "closed"], "item_check": ["matched"]}},
+            {
+              "in": "carrier.parcels",
+              "has": {"tracking": {"same_as": "card.return_tracking"}, "status": ["in_transit", "attempt_failed", "delivered"]}
+            }
+          ]
+        }
+      }
+    }
+  }
+}

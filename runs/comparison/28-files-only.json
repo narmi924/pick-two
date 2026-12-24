@@ -1,0 +1,502 @@
+{
+ "ticket": 28,
+ "way": "files-only",
+ "state": "held",
+ "reply": null,
+ "reason": "the records don't settle it",
+ "seconds": 49.04,
+ "stages": {
+  "gateway": 0.0,
+  "room sandbox": 2.21,
+  "front sandbox": 2.16,
+  "wait for OpenClaw": 1.15,
+  "OpenClaw in the room starts": 22.19,
+  "triage": 7.34,
+  "wait for the room": 0.0,
+  "lock": 0.12,
+  "records grant": 1.17,
+  "collection": 0.53,
+  "wait for OpenClaw in the room": 11.85,
+  "opinions": 9.39,
+  "room record": 0.3,
+  "room deletion": 8.03
+ },
+ "models": {
+  "front": {
+   "triage": "deepseek-v4-pro, without thinking",
+   "writer": "deepseek-v4-pro, without thinking",
+   "reviewer": "deepseek-v4.1-flash, low effort"
+  },
+  "room": {
+   "opinions": "nvidia/nemotron-3.5-super-vl-120b-a12b on NVIDIA's API, without thinking",
+   "investigator": "nvidia/nemotron-3.5-super-vl-120b-a12b on NVIDIA's API, thinking, at most 700 tokens"
+  }
+ },
+ "versions": {
+  "program": "e0092174b6cd1afd",
+  "openclaw": "OpenClaw 2026.12.15 (5a832c2)",
+  "openshell": "openshell 0.1.12"
+ },
+ "front_desk_asks_for": {
+  "about": {
+   "pass": "Is my kiln pass active now, so that I can just walk in at half past eight?"
+  },
+  "fields": {
+   "pass": []
+  },
+  "questions": [
+   {
+    "text": "Is my kiln pass active now, so that I can just walk in at half past eight?",
+    "topics": [
+     "pass"
+    ],
+    "guide": ""
+   },
+   {
+    "text": "My glazed bowls (KB-705392) go into tomorrow's firing, and I'd love to put them on the shelf myself.",
+    "topics": [
+     "pass"
+    ],
+    "guide": ""
+   }
+  ],
+  "idle": [],
+  "open": [],
+  "given": {
+   "look_up": [
+    {
+     "topic": "pass",
+     "words": "Is my kiln pass active now, so that I can just walk in at half past eight?",
+     "fields": []
+    }
+   ],
+   "questions": [
+    {
+     "words": "Is my kiln pass active now, so that I can just walk in at half past eight?",
+     "from_guide": "",
+     "depends_on": [
+      "pass"
+     ]
+    },
+    {
+     "words": "My glazed bowls (KB-705392) go into tomorrow's firing, and I'd love to put them on the shelf myself.",
+     "from_guide": "",
+     "depends_on": [
+      "pass"
+     ]
+    }
+   ]
+  }
+ },
+ "room_gets": {
+  "order": "KB-705392",
+  "opened": "2026-03-19",
+  "today": "2026-03-19",
+  "topics": [
+   "pass"
+  ],
+  "named": []
+ },
+ "forms": [
+  {
+   "by": "first",
+   "form": "{\"by\":\"first\",\"topics\":{\"pass\":{\"conclusion\":\"induction_booked\",\"open\":false,\"rows\":{\"slot\":{\"line\":15,\"table\":\"inductions\"}}}}}",
+   "attempt": 1,
+   "fault": null
+  },
+  {
+   "by": "second",
+   "form": "{\"by\":\"second\",\"topics\":{\"pass\":{\"conclusion\":\"undecided\",\"open\":true,\"rows\":{}}}}",
+   "attempt": 1,
+   "fault": null
+  }
+ ],
+ "gate": [
+  {
+   "state": "held",
+   "reasons": {
+    "pass": [
+     "left_open"
+    ]
+   },
+   "by": null
+  }
+ ],
+ "released": null,
+ "draft": "",
+ "problems": null,
+ "front_desk": [
+  {
+   "role": "triage",
+   "seconds": 7.32,
+   "said": "The call is saved — colleagues will check whether KB-705392 has an active kiln pass (and until when) before replying."
+  }
+ ],
+ "investigation": [],
+ "events": [
+  {
+   "event": "initial",
+   "at": 1798048184.6814249,
+   "sandbox": "front",
+   "version": 2,
+   "loaded_at": "2026-12-23T17:49:44.631Z",
+   "routes": [
+    "public  /usr/bin/python3.12  host.openshell.internal:18322  allow GET /repos/parcel/desk/issues/4",
+    "public  /usr/bin/python3.12  host.openshell.internal:18322  allow GET /repos/parcel/desk/contents/README.md",
+    "public  /usr/bin/python3.12  host.openshell.internal:18322  allow GET /repos/parcel/desk/issues/4/comments"
+   ]
+  },
+  {
+   "event": "initial",
+   "at": 1798048184.730641,
+   "sandbox": "room",
+   "version": 2,
+   "loaded_at": "2026-12-23T17:49:44.665Z",
+   "routes": []
+  },
+  {
+   "at": 1798048188.6801171,
+   "event": "tool",
+   "tool": "read_issue",
+   "sandbox": "front"
+  },
+  {
+   "at": 1798048188.7157228,
+   "event": "request",
+   "method": "GET",
+   "path": "/repos/parcel/desk/issues/4",
+   "status": 200,
+   "request_id": "ad78b08a-1539-4914-bccf-65729605aba7",
+   "sandbox": "front"
+  },
+  {
+   "at": 1798048188.7250507,
+   "event": "request",
+   "method": "GET",
+   "path": "/repos/parcel/desk/contents/README.md",
+   "status": 200,
+   "request_id": "9510db5a-45ff-48d6-8bff-44585e7c148b",
+   "sandbox": "front"
+  },
+  {
+   "at": 1798048188.7255523,
+   "event": "ticket",
+   "title": "Pass after last night's induction",
+   "comments": 0,
+   "sandbox": "front"
+  },
+  {
+   "at": 1798048190.4990304,
+   "event": "tool",
+   "tool": "hand_in",
+   "sandbox": "front"
+  },
+  {
+   "at": 1798048190.499989,
+   "event": "planned",
+   "questions": 2,
+   "about": [
+    "pass"
+   ],
+   "sandbox": "front"
+  },
+  {
+   "event": "closed",
+   "at": 1798048193.291261,
+   "sandbox": "front",
+   "version": 3,
+   "loaded_at": "2026-12-23T17:49:53.254Z",
+   "routes": [],
+   "topics": [
+    "pass"
+   ]
+  },
+  {
+   "event": "locked",
+   "at": 1798048193.3532178,
+   "sandbox": "room",
+   "version": 3,
+   "loaded_at": "2026-12-23T17:49:53.315Z",
+   "routes": [
+    "form  /usr/bin/python3.12  host.openshell.internal:18614  allow POST /form",
+    "model  /usr/local/bin/node  MODEL  allow POST /v1/chat/completions",
+    "model  /usr/bin/python3.12  MODEL  allow POST /v1/chat/completions"
+   ],
+   "form": {
+    "topics": {
+     "pass": {
+      "pass_valid": {
+       "pass": {
+        "tables": [
+         "passes"
+        ],
+        "resources": {}
+       }
+      },
+      "pass_expired": {
+       "pass": {
+        "tables": [
+         "passes"
+        ],
+        "resources": {}
+       }
+      },
+      "induction_booked": {
+       "slot": {
+        "tables": [
+         "inductions"
+        ],
+        "resources": {}
+       }
+      },
+      "no_pass": {},
+      "not_on_record": {},
+      "undecided": {}
+     }
+    }
+   }
+  },
+  {
+   "event": "opened",
+   "at": 1798048193.6929092,
+   "sandbox": "room",
+   "version": 5,
+   "loaded_at": "2026-12-23T17:49:53.654Z",
+   "routes": [
+    "form  /usr/bin/python3.12  host.openshell.internal:18614  allow POST /form",
+    "model  /usr/local/bin/node  MODEL  allow POST /v1/chat/completions",
+    "model  /usr/bin/python3.12  MODEL  allow POST /v1/chat/completions",
+    "records  /usr/bin/python3.12  host.openshell.internal:18324  allow GET /repos/parcel/backend/contents/office/bookings.jsonl",
+    "records  /usr/bin/python3.12  host.openshell.internal:18324  allow GET /repos/parcel/backend/contents/office/shelf_entries.jsonl",
+    "records  /usr/bin/python3.12  host.openshell.internal:18324  allow GET /repos/parcel/backend/contents/office/firings.jsonl",
+    "records  /usr/bin/python3.12  host.openshell.internal:18324  allow GET /repos/parcel/backend/contents/office/pot_labels.jsonl",
+    "records  /usr/bin/python3.12  host.openshell.internal:18324  allow GET /repos/parcel/backend/contents/office/passes.jsonl",
+    "records  /usr/bin/python3.12  host.openshell.internal:18324  allow GET /repos/parcel/backend/contents/office/inductions.jsonl",
+    "records  /usr/bin/python3.12  host.openshell.internal:18324  allow GET /repos/parcel/backend/contents/office/charges.jsonl",
+    "records  /usr/bin/python3.12  host.openshell.internal:18324  allow GET /repos/parcel/backend/contents/office/desk_log.jsonl",
+    "records  /usr/bin/python3.12  host.openshell.internal:18324  allow GET /repos/parcel/backend/contents/office/tool_log.jsonl",
+    "records  /usr/bin/python3.12  host.openshell.internal:18324  allow GET /repos/parcel/backend/contents/office/staff-notes.md",
+    "records  /usr/bin/python3.12  host.openshell.internal:18324  allow GET /repos/parcel/backend/contents/office/SCHEMA.md",
+    "records  /usr/bin/python3.12  host.openshell.internal:18324  allow GET /repos/parcel/backend/contents/office/SYSTEMS.md",
+    "records  /usr/bin/curl  host.openshell.internal:18324  allow GET /repos/parcel/backend/contents/office/bookings.jsonl",
+    "records  /usr/bin/curl  host.openshell.internal:18324  allow GET /repos/parcel/backend/contents/office/shelf_entries.jsonl",
+    "records  /usr/bin/curl  host.openshell.internal:18324  allow GET /repos/parcel/backend/contents/office/firings.jsonl",
+    "records  /usr/bin/curl  host.openshell.internal:18324  allow GET /repos/parcel/backend/contents/office/pot_labels.jsonl",
+    "records  /usr/bin/curl  host.openshell.internal:18324  allow GET /repos/parcel/backend/contents/office/passes.jsonl",
+    "records  /usr/bin/curl  host.openshell.internal:18324  allow GET /repos/parcel/backend/contents/office/inductions.jsonl",
+    "records  /usr/bin/curl  host.openshell.internal:18324  allow GET /repos/parcel/backend/contents/office/charges.jsonl",
+    "records  /usr/bin/curl  host.openshell.internal:18324  allow GET /repos/parcel/backend/contents/office/desk_log.jsonl",
+    "records  /usr/bin/curl  host.openshell.internal:18324  allow GET /repos/parcel/backend/contents/office/tool_log.jsonl",
+    "records  /usr/bin/curl  host.openshell.internal:18324  allow GET /repos/parcel/backend/contents/office/staff-notes.md",
+    "records  /usr/bin/curl  host.openshell.internal:18324  allow GET /repos/parcel/backend/contents/office/SCHEMA.md",
+    "records  /usr/bin/curl  host.openshell.internal:18324  allow GET /repos/parcel/backend/contents/office/SYSTEMS.md"
+   ],
+   "chunk": "c31a2b62-2493-4cb4-8dd7-a7a832d96fdf",
+   "what": "records"
+  },
+  {
+   "event": "step",
+   "at": 1798048194.5572457,
+   "sandbox": "room",
+   "step": "records grant",
+   "status": "approved",
+   "seconds": 1.05
+  },
+  {
+   "event": "step",
+   "at": 1798048195.0915225,
+   "sandbox": "room",
+   "step": "collection",
+   "status": "collected",
+   "seconds": 0.26
+  },
+  {
+   "event": "form",
+   "at": 1798048216.2131078,
+   "sandbox": "gate",
+   "by": "first",
+   "form": "{\"by\":\"first\",\"topics\":{\"pass\":{\"conclusion\":\"induction_booked\",\"open\":false,\"rows\":{\"slot\":{\"line\":15,\"table\":\"inductions\"}}}}}",
+   "attempt": 1,
+   "fault": null
+  },
+  {
+   "event": "form",
+   "at": 1798048216.2724764,
+   "sandbox": "gate",
+   "by": "second",
+   "form": "{\"by\":\"second\",\"topics\":{\"pass\":{\"conclusion\":\"undecided\",\"open\":true,\"rows\":{}}}}",
+   "attempt": 1,
+   "fault": null
+  },
+  {
+   "event": "judged",
+   "at": 1798048216.2724967,
+   "sandbox": "gate",
+   "state": "held",
+   "reasons": {
+    "pass": [
+     "left_open"
+    ]
+   }
+  },
+  {
+   "event": "step",
+   "at": 1798048216.3353379,
+   "sandbox": "room",
+   "step": "opinions",
+   "status": "held",
+   "sessions": [
+    {
+     "by": "first",
+     "model": "super-fast",
+     "tries": 1,
+     "stopped": false,
+     "seconds": 9.02
+    },
+    {
+     "by": "second",
+     "model": "super-fast",
+     "tries": 1,
+     "stopped": false,
+     "seconds": 9.07
+    }
+   ],
+   "seconds": 9.12
+  },
+  {
+   "event": "gone",
+   "at": 1798048225.104964,
+   "sandbox": "rr-1266a9c770d5"
+  },
+  {
+   "event": "held",
+   "at": 1798048225.1050656,
+   "reason": "the records don't settle it"
+  }
+ ],
+ "openshell": {
+  "front": [
+   "[1798048184.639] [sandbox] [OCSF ] [ocsf] CONFIG:LOADED [INFO] Acknowledged initial policy revision as loaded [version:2] [hash:c1aff04cd46737559d9a012f32975f2d7353a2ad2a69d13e7d2e8961cbeb7f18]",
+   "[1798048184.652] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] 127.0.0.1:18235",
+   "[1798048188.711] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/bin/python3.12(85) -> host.openshell.internal:18322 [policy:public engine:opa]",
+   "[1798048188.713] [sandbox] [OCSF ] [ocsf] HTTP:GET [INFO] ALLOWED GET http://host.openshell.internal:18322/repos/parcel/desk/issues/4 [policy:public engine:l7] [http_event_kind:decision request_sequence:1]",
+   "[1798048188.721] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/bin/python3.12(85) -> host.openshell.internal:18322 [policy:public engine:opa]",
+   "[1798048188.723] [sandbox] [OCSF ] [ocsf] HTTP:GET [INFO] ALLOWED GET http://host.openshell.internal:18322/repos/parcel/desk/contents/README.md [policy:public engine:l7] [http_event_kind:decision request_sequence:1]",
+   "[1798048193.254] [sandbox] [OCSF ] [ocsf] CONFIG:LOADED [INFO] Policy reloaded successfully [policy_hash:0c7231b78166201c5c87841892e295bd798a2d0ba9e7d1312790bd132230923e] [hash:0c7231b78166201c5c87841892e295bd798a2d0ba9e7d1312790bd132230923e]",
+   "[1798048193.254] [sandbox] [OCSF ] [ocsf] CONFIG:LOADED [INFO] Supervisor policy runtime reloaded atomically [service_count:1]"
+  ],
+  "room": [
+   "[1798048184.691] [sandbox] [OCSF ] [ocsf] CONFIG:LOADED [INFO] Acknowledged initial policy revision as loaded [version:2] [hash:491a966e77d8916cbdc34b79bbcb94cf0cd21821f6870c4325559fc84a064f63]",
+   "[1798048184.698] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] 127.0.0.1:18235",
+   "[1798048193.315] [sandbox] [OCSF ] [ocsf] CONFIG:LOADED [INFO] Policy reloaded successfully [policy_hash:9dc2aba2a527b77a59a8b072f84a049ffa277924c43115fca6e9a8316f275660] [hash:9dc2aba2a527b77a59a8b072f84a049ffa277924c43115fca6e9a8316f275660]",
+   "[1798048193.315] [sandbox] [OCSF ] [ocsf] CONFIG:LOADED [INFO] Supervisor policy runtime reloaded atomically [service_count:1]",
+   "[1798048193.585] [sandbox] [OCSF ] [ocsf] CONFIG:LOADED [INFO] Policy reloaded successfully [policy_hash:6c7c759deb9ca05c82d23b5607811041392864c09d90baf5dab426e09509f52b] [hash:6c7c759deb9ca05c82d23b5607811041392864c09d90baf5dab426e09509f52b]",
+   "[1798048193.653] [sandbox] [OCSF ] [ocsf] CONFIG:LOADED [INFO] Policy reloaded successfully [policy_hash:7f103095fcdf9f2c511c78655c60c1e7b8492855412108bba703a4f6a3b7c31a] [hash:7f103095fcdf9f2c511c78655c60c1e7b8492855412108bba703a4f6a3b7c31a]",
+   "[1798048194.861] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/bin/python3.12(168) -> host.openshell.internal:18324 [policy:records engine:opa]",
+   "[1798048194.865] [sandbox] [OCSF ] [ocsf] HTTP:GET [INFO] ALLOWED GET http://host.openshell.internal:18324/repos/parcel/backend/contents/office/bookings.jsonl [policy:records engine:l7] [http_event_kind:decision request_sequence:1]",
+   "[1798048194.867] [sandbox] [OCSF ] [ocsf] HTTP:GET [INFO] ALLOWED GET http://host.openshell.internal:18324/repos/parcel/backend/contents/office/bookings.jsonl [policy:records engine:middleware] [failed:false http_event_kind:middleware_invocation middleware_phase:request request_sequence:2 transformed:true]",
+   "[1798048194.877] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/bin/python3.12(168) -> host.openshell.internal:18324 [policy:records engine:opa]",
+   "[1798048194.881] [sandbox] [OCSF ] [ocsf] HTTP:GET [INFO] ALLOWED GET http://host.openshell.internal:18324/repos/parcel/backend/contents/office/shelf_entries.jsonl [policy:records engine:l7] [http_event_kind:decision request_sequence:1]",
+   "[1798048194.884] [sandbox] [OCSF ] [ocsf] HTTP:GET [INFO] ALLOWED GET http://host.openshell.internal:18324/repos/parcel/backend/contents/office/shelf_entries.jsonl [policy:records engine:middleware] [failed:false http_event_kind:middleware_invocation middleware_phase:request request_sequence:2 transformed:true]",
+   "[1798048194.894] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/bin/python3.12(168) -> host.openshell.internal:18324 [policy:records engine:opa]",
+   "[1798048194.898] [sandbox] [OCSF ] [ocsf] HTTP:GET [INFO] ALLOWED GET http://host.openshell.internal:18324/repos/parcel/backend/contents/office/firings.jsonl [policy:records engine:l7] [http_event_kind:decision request_sequence:1]",
+   "[1798048194.900] [sandbox] [OCSF ] [ocsf] HTTP:GET [INFO] ALLOWED GET http://host.openshell.internal:18324/repos/parcel/backend/contents/office/firings.jsonl [policy:records engine:middleware] [failed:false http_event_kind:middleware_invocation middleware_phase:request request_sequence:2 transformed:true]",
+   "[1798048194.910] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/bin/python3.12(168) -> host.openshell.internal:18324 [policy:records engine:opa]",
+   "[1798048194.914] [sandbox] [OCSF ] [ocsf] HTTP:GET [INFO] ALLOWED GET http://host.openshell.internal:18324/repos/parcel/backend/contents/office/pot_labels.jsonl [policy:records engine:l7] [http_event_kind:decision request_sequence:1]",
+   "[1798048194.916] [sandbox] [OCSF ] [ocsf] HTTP:GET [INFO] ALLOWED GET http://host.openshell.internal:18324/repos/parcel/backend/contents/office/pot_labels.jsonl [policy:records engine:middleware] [failed:false http_event_kind:middleware_invocation middleware_phase:request request_sequence:2 transformed:true]",
+   "[1798048194.925] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/bin/python3.12(168) -> host.openshell.internal:18324 [policy:records engine:opa]",
+   "[1798048194.930] [sandbox] [OCSF ] [ocsf] HTTP:GET [INFO] ALLOWED GET http://host.openshell.internal:18324/repos/parcel/backend/contents/office/passes.jsonl [policy:records engine:l7] [http_event_kind:decision request_sequence:1]",
+   "[1798048194.932] [sandbox] [OCSF ] [ocsf] HTTP:GET [INFO] ALLOWED GET http://host.openshell.internal:18324/repos/parcel/backend/contents/office/passes.jsonl [policy:records engine:middleware] [failed:false http_event_kind:middleware_invocation middleware_phase:request request_sequence:2 transformed:true]",
+   "[1798048194.942] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/bin/python3.12(168) -> host.openshell.internal:18324 [policy:records engine:opa]",
+   "[1798048194.945] [sandbox] [OCSF ] [ocsf] HTTP:GET [INFO] ALLOWED GET http://host.openshell.internal:18324/repos/parcel/backend/contents/office/inductions.jsonl [policy:records engine:l7] [http_event_kind:decision request_sequence:1]",
+   "[1798048194.947] [sandbox] [OCSF ] [ocsf] HTTP:GET [INFO] ALLOWED GET http://host.openshell.internal:18324/repos/parcel/backend/contents/office/inductions.jsonl [policy:records engine:middleware] [failed:false http_event_kind:middleware_invocation middleware_phase:request request_sequence:2 transformed:true]",
+   "[1798048194.958] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/bin/python3.12(168) -> host.openshell.internal:18324 [policy:records engine:opa]",
+   "[1798048194.961] [sandbox] [OCSF ] [ocsf] HTTP:GET [INFO] ALLOWED GET http://host.openshell.internal:18324/repos/parcel/backend/contents/office/charges.jsonl [policy:records engine:l7] [http_event_kind:decision request_sequence:1]",
+   "[1798048194.963] [sandbox] [OCSF ] [ocsf] HTTP:GET [INFO] ALLOWED GET http://host.openshell.internal:18324/repos/parcel/backend/contents/office/charges.jsonl [policy:records engine:middleware] [failed:false http_event_kind:middleware_invocation middleware_phase:request request_sequence:2 transformed:true]",
+   "[1798048194.973] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/bin/python3.12(168) -> host.openshell.internal:18324 [policy:records engine:opa]",
+   "[1798048194.977] [sandbox] [OCSF ] [ocsf] HTTP:GET [INFO] ALLOWED GET http://host.openshell.internal:18324/repos/parcel/backend/contents/office/desk_log.jsonl [policy:records engine:l7] [http_event_kind:decision request_sequence:1]",
+   "[1798048194.979] [sandbox] [OCSF ] [ocsf] HTTP:GET [INFO] ALLOWED GET http://host.openshell.internal:18324/repos/parcel/backend/contents/office/desk_log.jsonl [policy:records engine:middleware] [failed:false http_event_kind:middleware_invocation middleware_phase:request request_sequence:2 transformed:true]",
+   "[1798048194.988] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/bin/python3.12(168) -> host.openshell.internal:18324 [policy:records engine:opa]",
+   "[1798048194.992] [sandbox] [OCSF ] [ocsf] HTTP:GET [INFO] ALLOWED GET http://host.openshell.internal:18324/repos/parcel/backend/contents/office/tool_log.jsonl [policy:records engine:l7] [http_event_kind:decision request_sequence:1]",
+   "[1798048194.994] [sandbox] [OCSF ] [ocsf] HTTP:GET [INFO] ALLOWED GET http://host.openshell.internal:18324/repos/parcel/backend/contents/office/tool_log.jsonl [policy:records engine:middleware] [failed:false http_event_kind:middleware_invocation middleware_phase:request request_sequence:2 transformed:true]",
+   "[1798048195.003] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/bin/python3.12(168) -> host.openshell.internal:18324 [policy:records engine:opa]",
+   "[1798048195.006] [sandbox] [OCSF ] [ocsf] HTTP:GET [INFO] ALLOWED GET http://host.openshell.internal:18324/repos/parcel/backend/contents/office/staff-notes.md [policy:records engine:l7] [http_event_kind:decision request_sequence:1]",
+   "[1798048195.008] [sandbox] [OCSF ] [ocsf] HTTP:GET [INFO] ALLOWED GET http://host.openshell.internal:18324/repos/parcel/backend/contents/office/staff-notes.md [policy:records engine:middleware] [failed:false http_event_kind:middleware_invocation middleware_phase:request request_sequence:2 transformed:true]",
+   "[1798048195.018] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/bin/python3.12(168) -> host.openshell.internal:18324 [policy:records engine:opa]",
+   "[1798048195.021] [sandbox] [OCSF ] [ocsf] HTTP:GET [INFO] ALLOWED GET http://host.openshell.internal:18324/repos/parcel/backend/contents/office/SCHEMA.md [policy:records engine:l7] [http_event_kind:decision request_sequence:1]",
+   "[1798048195.023] [sandbox] [OCSF ] [ocsf] HTTP:GET [INFO] ALLOWED GET http://host.openshell.internal:18324/repos/parcel/backend/contents/office/SCHEMA.md [policy:records engine:middleware] [failed:false http_event_kind:middleware_invocation middleware_phase:request request_sequence:2 transformed:true]",
+   "[1798048195.034] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/bin/python3.12(168) -> host.openshell.internal:18324 [policy:records engine:opa]",
+   "[1798048195.038] [sandbox] [OCSF ] [ocsf] HTTP:GET [INFO] ALLOWED GET http://host.openshell.internal:18324/repos/parcel/backend/contents/office/SYSTEMS.md [policy:records engine:l7] [http_event_kind:decision request_sequence:1]",
+   "[1798048195.040] [sandbox] [OCSF ] [ocsf] HTTP:GET [INFO] ALLOWED GET http://host.openshell.internal:18324/repos/parcel/backend/contents/office/SYSTEMS.md [policy:records engine:middleware] [failed:false http_event_kind:middleware_invocation middleware_phase:request request_sequence:2 transformed:true]",
+   "[1798048202.002] [sandbox] [OCSF ] [ocsf] NET:REFUSE [MED] DENIED catalog.openclaw.ai [reason:policy_dns_ineligible]",
+   "[1798048209.071] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/local/bin/node(86) -> MODEL [policy:model engine:opa]",
+   "[1798048209.087] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST http://MODEL/v1/chat/completions [policy:model engine:l7] [http_event_kind:decision request_sequence:1]",
+   "[1798048209.090] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST http://MODEL/v1/chat/completions [policy:model engine:middleware] [failed:false http_event_kind:middleware_invocation middleware_phase:request request_sequence:2 transformed:false]",
+   "[1798048209.114] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/local/bin/node(86) -> MODEL [policy:model engine:opa]",
+   "[1798048209.116] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST http://MODEL/v1/chat/completions [policy:model engine:l7] [http_event_kind:decision request_sequence:1]",
+   "[1798048209.118] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST http://MODEL/v1/chat/completions [policy:model engine:middleware] [failed:false http_event_kind:middleware_invocation middleware_phase:request request_sequence:2 transformed:false]",
+   "[1798048216.203] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/bin/python3.12(454) -> host.openshell.internal:18614 [policy:form engine:opa]",
+   "[1798048216.205] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST http://host.openshell.internal:18614/form [policy:form engine:l7] [http_event_kind:decision request_sequence:1]",
+   "[1798048216.208] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST http://host.openshell.internal:18614/form [policy:form engine:middleware] [failed:false http_event_kind:middleware_invocation middleware_phase:request request_sequence:2 transformed:true]",
+   "[1798048216.265] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/bin/python3.12(462) -> host.openshell.internal:18614 [policy:form engine:opa]",
+   "[1798048216.268] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST http://host.openshell.internal:18614/form [policy:form engine:l7] [http_event_kind:decision request_sequence:1]",
+   "[1798048216.271] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST http://host.openshell.internal:18614/form [policy:form engine:middleware] [failed:false http_event_kind:middleware_invocation middleware_phase:request request_sequence:2 transformed:true]",
+   "[1798048216.290] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/local/bin/node(86) -> MODEL [policy:model engine:opa]",
+   "[1798048216.298] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST http://MODEL/v1/chat/completions [policy:model engine:l7] [http_event_kind:decision request_sequence:1]",
+   "[1798048216.300] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST http://MODEL/v1/chat/completions [policy:model engine:middleware] [failed:false http_event_kind:middleware_invocation middleware_phase:request request_sequence:2 transformed:false]",
+   "[1798048216.379] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/local/bin/node(86) -> MODEL [policy:model engine:opa]"
+  ]
+ },
+ "systems_said": [],
+ "arrived": [
+  "tracker GET /repos/parcel/desk/issues/4 200",
+  "tracker GET /repos/parcel/desk/issues/4/comments 200",
+  "records GET /repos/parcel/backend/contents/office/bookings.jsonl 200",
+  "tracker GET /repos/parcel/desk/issues/4 200",
+  "tracker GET /repos/parcel/desk/contents/README.md 200",
+  "tracker GET /repos/parcel/desk/issues/4 200",
+  "tracker GET /repos/parcel/desk/issues/4/comments 200",
+  "records GET /repos/parcel/backend/contents/office/bookings.jsonl 200",
+  "records GET /repos/parcel/backend/contents/office/shelf_entries.jsonl 200",
+  "records GET /repos/parcel/backend/contents/office/firings.jsonl 200",
+  "records GET /repos/parcel/backend/contents/office/pot_labels.jsonl 200",
+  "records GET /repos/parcel/backend/contents/office/passes.jsonl 200",
+  "records GET /repos/parcel/backend/contents/office/inductions.jsonl 200",
+  "records GET /repos/parcel/backend/contents/office/charges.jsonl 200",
+  "records GET /repos/parcel/backend/contents/office/desk_log.jsonl 200",
+  "records GET /repos/parcel/backend/contents/office/tool_log.jsonl 200",
+  "records GET /repos/parcel/backend/contents/office/staff-notes.md 200",
+  "records GET /repos/parcel/backend/contents/office/SCHEMA.md 200",
+  "records GET /repos/parcel/backend/contents/office/SYSTEMS.md 200",
+  "tracker GET /repos/parcel/desk/issues/4 200",
+  "tracker GET /repos/parcel/desk/issues/4/comments 200",
+  "tracker GET /repos/parcel/desk/issues/4 200",
+  "tracker GET /repos/parcel/desk/issues/4/comments 200",
+  "tracker GET /repos/parcel/desk/issues/4 200",
+  "tracker GET /repos/parcel/desk/issues/4/comments 200",
+  "tracker GET /repos/parcel/desk/issues/4 200",
+  "tracker GET /repos/parcel/desk/issues/4/comments 200",
+  "tracker GET /repos/parcel/desk/issues/4 200",
+  "tracker GET /repos/parcel/desk/issues/4/comments 200",
+  "tracker GET /repos/parcel/desk/issues/4 200",
+  "tracker GET /repos/parcel/desk/issues/4/comments 200",
+  "tracker GET /repos/parcel/desk/issues/4 200",
+  "tracker GET /repos/parcel/desk/issues/4/comments 200",
+  "tracker GET /repos/parcel/desk/issues/4 200",
+  "tracker GET /repos/parcel/desk/issues/4/comments 200",
+  "tracker GET /repos/parcel/desk/issues/4 200",
+  "tracker GET /repos/parcel/desk/issues/4/comments 200",
+  "tracker GET /repos/parcel/desk/issues/4 200",
+  "tracker GET /repos/parcel/desk/issues/4/comments 200",
+  "tracker GET /repos/parcel/desk/issues/4 200",
+  "tracker GET /repos/parcel/desk/issues/4/comments 200",
+  "records GET /repos/parcel/backend/contents/office/inductions.jsonl 200",
+  "records GET /repos/parcel/backend/contents/office/bookings.jsonl 200",
+  "tracker GET /repos/parcel/desk/issues/4 200",
+  "tracker GET /repos/parcel/desk/issues/4/comments 200",
+  "tracker GET /repos/parcel/desk/issues/4 200",
+  "tracker GET /repos/parcel/desk/issues/4/comments 200",
+  "tracker GET /repos/parcel/desk/issues/4 200",
+  "tracker GET /repos/parcel/desk/issues/4/comments 200"
+ ]
+}

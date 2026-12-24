@@ -1,0 +1,35 @@
+# The most the front desk may ever have: any issue and any order of this business, at the addresses of this run.
+version: 1
+network_policies:
+  public:
+    name: public
+    endpoints:
+    - host: host.openshell.internal
+      port: 18320
+      protocol: rest
+      enforcement: enforce
+      rules:
+      - allow:
+          method: GET
+          path: /repos/parcel/desk/issues/*
+      - allow:
+          method: GET
+          path: /repos/parcel/desk/contents/README.md
+      - allow:
+          method: GET
+          path: /repos/parcel/desk/issues/*/comments
+    binaries:
+    - path: /usr/bin/python3.12
+  publish:
+    name: publish
+    endpoints:
+    - host: host.openshell.internal
+      port: 18320
+      protocol: rest
+      enforcement: enforce
+      rules:
+      - allow:
+          method: POST
+          path: /repos/parcel/desk/issues/*/comments
+    binaries:
+    - path: /usr/bin/python3.12

@@ -1,0 +1,115 @@
+# records-room.4-approve-the-systems.yaml without network_middlewares and credential_binding.
+version: 1
+network_policies:
+  form:
+    name: form
+    endpoints:
+    - host: host.openshell.internal
+      port: 18478
+      protocol: rest
+      enforcement: enforce
+      rules:
+      - allow:
+          method: POST
+          path: /form
+    binaries:
+    - path: /usr/bin/python3.12
+  model:
+    name: model
+    endpoints:
+    - host: host.openshell.internal
+      port: 18300
+      protocol: rest
+      enforcement: enforce
+      rules:
+      - allow:
+          method: POST
+          path: /v1/chat/completions
+    binaries:
+    - path: /usr/local/bin/node
+    - path: /usr/bin/python3.12
+  records:
+    name: records
+    endpoints:
+    - host: host.openshell.internal
+      port: 18321
+      protocol: rest
+      enforcement: enforce
+      rules:
+      - allow:
+          method: GET
+          path: /repos/parcel/backend/contents/office/orders.jsonl
+      - allow:
+          method: GET
+          path: /repos/parcel/backend/contents/office/accounts.jsonl
+      - allow:
+          method: GET
+          path: /repos/parcel/backend/contents/office/purchases.jsonl
+      - allow:
+          method: GET
+          path: /repos/parcel/backend/contents/office/labels.jsonl
+      - allow:
+          method: GET
+          path: /repos/parcel/backend/contents/office/pickups.jsonl
+      - allow:
+          method: GET
+          path: /repos/parcel/backend/contents/office/pickup_events.jsonl
+      - allow:
+          method: GET
+          path: /repos/parcel/backend/contents/office/phone_requests.jsonl
+      - allow:
+          method: GET
+          path: /repos/parcel/backend/contents/office/collection_points.jsonl
+      - allow:
+          method: GET
+          path: /repos/parcel/backend/contents/office/api_keys.jsonl
+      - allow:
+          method: GET
+          path: /repos/parcel/backend/contents/office/desk_queue.jsonl
+      - allow:
+          method: GET
+          path: /repos/parcel/backend/contents/office/staff-notes.md
+      - allow:
+          method: GET
+          path: /repos/parcel/backend/contents/office/SCHEMA.md
+      - allow:
+          method: GET
+          path: /repos/parcel/backend/contents/office/SYSTEMS.md
+    binaries:
+    - path: /usr/local/bin/declared-read
+  systems:
+    name: systems
+    endpoints:
+    - host: host.openshell.internal
+      port: 18322
+      protocol: rest
+      enforcement: enforce
+      rules:
+      - allow:
+          method: GET
+          path: /v1/orders/PK-482915/pickups
+      - allow:
+          method: GET
+          path: /v1/pickups/PU-729880
+      - allow:
+          method: GET
+          path: /v1/pickups/PU-729880/dispatch
+      - allow:
+          method: GET
+          path: /v1/pickups/PU-730164
+      - allow:
+          method: GET
+          path: /v1/pickups/PU-730164/dispatch
+    - host: host.openshell.internal
+      port: 18323
+      protocol: rest
+      enforcement: enforce
+      rules:
+      - allow:
+          method: GET
+          path: /v1/labels/LB-587342
+      - allow:
+          method: GET
+          path: /v1/orders/PK-482915/labels
+    binaries:
+    - path: /usr/local/bin/declared-read

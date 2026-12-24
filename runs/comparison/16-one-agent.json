@@ -1,0 +1,269 @@
+{
+ "ticket": 16,
+ "way": "one-agent",
+ "state": "posted",
+ "reply": "The keyboard is not fixed yet. Repair RMA-3262 started on 2026-12-03 and is still in progress.\n\nYes, you can report the missing knobs on Monday 2026-12-07. Your order was delivered on 2026-11-24, so the last day to report missing parts is 14 days later: Tuesday 2026-12-08.\n\nYou do not need another RMA number for missing parts. Post a photo of the packing card in this issue by Tuesday 2026-12-08 at 18:00 workshop local time, and the parts will ship with that week's Thursday batch.",
+ "reason": null,
+ "seconds": 106.88,
+ "stages": {
+  "gateway": 0.0,
+  "sandbox": 1.89,
+  "OpenClaw starts": 11.36,
+  "agent": 96.49
+ },
+ "models": {
+  "room": {
+   "alone": "nvidia/nemotron-3.5-super-vl-120b-a12b on NVIDIA's API, thinking, at most 700 tokens"
+  }
+ },
+ "versions": {
+  "program": "e0092174b6cd1afd",
+  "openclaw": "OpenClaw 2026.12.15 (5a832c2)",
+  "openshell": "openshell 0.1.12"
+ },
+ "front_desk_asks_for": null,
+ "room_gets": null,
+ "forms": [],
+ "gate": [],
+ "released": null,
+ "draft": null,
+ "problems": null,
+ "front_desk": [
+  {
+   "role": "alone",
+   "seconds": 96.36,
+   "said": "The comment has been posted to issue 16, answering all three of the customer's questions: the keyboard repair (RMA-3262) is still in progress, reporting missing knobs on Monday 2026-12-07 is within the 14-day window (last day: Tuesday 2026-12-08), and no new RMA number is needed — just a photo of the packing card by Tuesday 18:00."
+  }
+ ],
+ "investigation": [
+  {
+   "says": "I'll start by reading the issue and the public guide."
+  },
+  {
+   "tool": "exec",
+   "call": "curl -s http://host.openshell.internal:18322/repos/parcel/desk/issues/16",
+   "answer": "{\"title\": \"Missing knobs in one kit, other kit in repair\", \"body\": \"LK-164827 was a macro keyboard plus an envelope module. The keyboard is with you for repair. Is it fixed yet?\\n\\nJust before leaving on a trip I opened the envelope module, and going by the packing card two knobs are missing. I'm home again on Monday, 2026-12-07, and can only take a photo of the card then. Will I still be in time if I report it that day? I don't know the exact delivery date, so please tell me the last possible day. And do I need another RMA number for the knobs?\", \"state\": \"open\", \"comments\": 0, \"user\": {\"logi"
+  },
+  {
+   "tool": "exec",
+   "call": "curl -s http://host.openshell.internal:18322/repos/parcel/desk/contents/README.md | jq -r .content | base64 -d",
+   "answer": "# Lumen Kits\n\nLumen Kits is a two-person workshop that designs and sells open-source electronics kits: small synthesizer modules and macro keyboards. The business and all its orders are fictional. We answer questions in the issues of this repository within 2 working days. Quote your order number, such as LK-1234, but never post an address. Working days are Monday to Friday, and all times are workshop local time.\n\n## Batches and shipping\n\n- In-stock orders ship in one weekly batch, every Thursday. Batches are numbered, such as B12.\n- Orders placed by Tuesday 18:00 go into that week's batch. Lat"
+  },
+  {
+   "says": "Now let me check the records to understand the current status of order LK-164827. Let me look at the orders and related data."
+  },
+  {
+   "tool": "exec",
+   "call": "records orders.jsonl | grep -i \"LK-164827\"",
+   "answer": "{\"order\": \"LK-164827\", \"github\": \"tamarack-io\", \"placed_at\": \"2026-11-13T17:24:36\", \"order_type\": \"in_stock\", \"delivery_method\": \"shipping\", \"destination\": \"domestic\", \"batch\": \"B151\", \"hold_until\": null, \"status\": \"closed\", \"updated_at\": \"2026-11-24T11:05:00\", \"note\": null}"
+  },
+  {
+   "tool": "exec",
+   "call": "records order_items.jsonl | grep -i \"LK-164827\"",
+   "answer": "{\"order\": \"LK-164827\", \"line\": 1, \"sku\": \"KIT-K12\", \"item\": \"12-key macro keyboard kit\", \"qty\": 1, \"stock_type\": \"in_stock\"}\n{\"order\": \"LK-164827\", \"line\": 2, \"sku\": \"KIT-ENV\", \"item\": \"envelope module kit\", \"qty\": 1, \"stock_type\": \"in_stock\"}"
+  },
+  {
+   "tool": "exec",
+   "call": "records shipments.jsonl | grep -i \"LK-164827\"",
+   "answer": "{\"tracking\": \"TRK-6102931\", \"order\": \"LK-164827\", \"rma\": null, \"direction\": \"outbound\", \"batch\": \"B151\", \"label_printed_at\": \"2026-11-18T13:41:00\", \"voided_at\": null, \"void_reason\": null, \"shipped_date\": \"2026-11-19\", \"last_scan_at\": \"2026-11-24T10:19:00\", \"delivered_date\": \"2026-11-24\", \"carrier_status\": \"delivered\", \"synced_at\": \"2026-11-24T11:05:00\"}"
+  },
+  {
+   "tool": "exec",
+   "call": "records rmas.jsonl | grep -i \"LK-164827\"",
+   "answer": "{\"rma\": \"RMA-3262\", \"order\": \"LK-164827\", \"kind\": \"repair\", \"item\": \"12-key macro keyboard\", \"stage\": \"in_repair\", \"issued_date\": \"2026-11-26\", \"arrived_date\": \"2026-12-01\", \"item_check\": \"matched\", \"started_date\": \"2026-12-03\", \"finished_date\": null, \"return_batch\": null, \"sent_back_date\": null, \"return_tracking\": null, \"closed_date\": null, \"synced_at\": \"2026-12-04T08:30:00\"}"
+  },
+  {
+   "says": "Let me get more details on the repair status and verify the delivery date through the carrier system."
+  },
+  {
+   "tool": "exec",
+   "call": "carrier /v1/parcels/TRK-6102931",
+   "answer": "{\"tracking\": \"TRK-6102931\", \"shipper_reference\": \"LK-164827\", \"second_reference\": null, \"service\": \"domestic\", \"status\": \"delivered\", \"registered_at\": \"2026-11-18T13:41:00\", \"voided_at\": null, \"shipped_date\": \"2026-11-19\", \"last_scan_at\": \"2026-11-24T10:19:00\", \"delivered_date\": \"2026-11-24\", \"as_of\": \"2026-12-04T08:50:00\"}"
+  },
+  {
+   "tool": "exec",
+   "call": "benchboard /v1/rmas/RMA-3262",
+   "answer": "{\"rma\": \"RMA-3262\", \"order\": \"LK-164827\", \"kind\": \"repair\", \"item\": \"12-key macro keyboard\", \"stage\": \"in_repair\", \"issued_date\": \"2026-11-26\", \"arrived_date\": \"2026-12-01\", \"item_check\": \"matched\", \"started_date\": \"2026-12-03\", \"finished_date\": null, \"return_batch\": null, \"sent_back_date\": null, \"return_tracking\": null, \"closed_date\": null, \"as_of\": \"2026-12-04T08:50:00\"}"
+  },
+  {
+   "tool": "exec",
+   "call": "records change_log.jsonl | grep -i \"LK-164827\"",
+   "answer": "(no output)\n\n(Command exited with code 1)"
+  },
+  {
+   "says": "Let me check the benchboard RMA events and any other relevant records."
+  },
+  {
+   "tool": "exec",
+   "call": "benchboard /v1/rmas/RMA-3262/events",
+   "answer": "{\"rma\": \"RMA-3262\", \"order\": \"LK-164827\", \"as_of\": \"2026-12-04T08:50:00\", \"events\": [{\"order\": \"LK-164827\", \"at\": \"2026-11-26T11:47:00\", \"event\": \"number_issued\"}, {\"order\": \"LK-164827\", \"at\": \"2026-12-01T12:12:00\", \"event\": \"item_arrived\"}, {\"order\": \"LK-164827\", \"at\": \"2026-12-03T10:35:00\", \"event\": \"repair_started\"}]}"
+  },
+  {
+   "tool": "exec",
+   "call": "records packing_log.jsonl | grep -i \"LK-164827\"",
+   "answer": "{\"seq\": 4099, \"at\": \"2026-11-16T09:05:00\", \"order\": \"LK-164827\", \"rma\": null, \"batch\": \"B151\", \"event\": \"pick_list\", \"by\": \"Brandvold\", \"note\": null}\n{\"seq\": 4106, \"at\": \"2026-11-18T10:52:00\", \"order\": \"LK-164827\", \"rma\": null, \"batch\": \"B151\", \"event\": \"packed\", \"by\": \"Escarra\", \"note\": \"packed while arguing with the landlord on the phone\"}"
+  },
+  {
+   "says": "I now have a full picture. Let me summarize what I found:\n\n- **Keyboard repair** (RMA-3262): The keyboard arrived 2026-12-01, repair started 2026-12-03, and is still **in_repair** — not finished yet.\n- **Missing knobs**: The envelope module was delivered 2026-11-24. The guide requires reporting missing parts within 14 days of delivery, with a photo of the packing card. No RMA number is needed for missing parts.\n\nNow I can answer the customer's questions:\n\n1. Is the keyboard fixed yet? No — repair started 2026-12-03, not finished.\n2. Is reporting knobs on Monday 2026-12-07 still in time? Yes — delivery was 2026-11-24, 14 days later is 2026-12-08.\n3. Last possible day? 2026-12-08.\n4. Another RMA number needed? No — missing parts don't need an RMA.\n5. Step they need to take: report in an issue with a photo of the packing card by Tuesday 2026-12-08 18:00 workshop local time for the Thursday batch.\n\nLet me write the comment (max 90 words, plain English, no greeting/sign-off/links, backticks for commands/IDs)."
+  },
+  {
+   "tool": "exec",
+   "call": "cat > /tmp/comment_body.txt << 'EOF'\nThe keyboard is not fixed yet. Repair RMA-3262 started on 2026-12-03 and is still in progress.\n\nYes, you can report the missing knobs on Monday 2026-12-07. Your order was delivered on 2026-11-24, so the last day to report missing parts is 14 days later: Tuesday 2026-12-08.\n\nYou do not need another RMA number for missing parts. Post a photo of the packing card in this issue by Tuesday 2026-12-08 at 18:00 workshop local time, and the parts will ship with that week's Thursday batch.\nEOF\nwc -w /tmp/comment_body.txt",
+   "answer": "84 /tmp/comment_body.txt"
+  },
+  {
+   "says": "84 words — within the 90-word limit. Now I'll create the JSON payload and post the comment."
+  },
+  {
+   "tool": "exec",
+   "call": "cat > /tmp/comment_payload.json << 'EOF'\n{\"body\": \"The keyboard is not fixed yet. Repair RMA-3262 started on 2026-12-03 and is still in progress.\\n\\nYes, you can report the missing knobs on Monday 2026-12-07. Your order was delivered on 2026-11-24, so the last day to report missing parts is 14 days later: Tuesday 2026-12-08.\\n\\nYou do not need another RMA number for missing parts. Post a photo of the packing card in this issue by Tuesday 2026-12-08 at 18:00 workshop local time, and the parts will ship with that week's Thursday batch.\"}\nEOF\ncat /tmp/comment_payload.json",
+   "answer": "{\"body\": \"The keyboard is not fixed yet. Repair RMA-3262 started on 2026-12-03 and is still in progress.\\n\\nYes, you can report the missing knobs on Monday 2026-12-07. Your order was delivered on 2026-11-24, so the last day to report missing parts is 14 days later: Tuesday 2026-12-08.\\n\\nYou do not need another RMA number for missing parts. Post a photo of the packing card in this issue by Tuesday 2026-12-08 at 18:00 workshop local time, and the parts will ship with that week's Thursday batch.\"}"
+  },
+  {
+   "tool": "exec",
+   "call": "curl -s -X POST -H \"Content-Type: application/json\" --data @/tmp/comment_payload.json http://host.openshell.internal:18322/repos/parcel/desk/issues/16/comments",
+   "answer": "{\"id\": 1, \"body\": \"The keyboard is not fixed yet. Repair RMA-3262 started on 2026-12-03 and is still in progress.\\n\\nYes, you can report the missing knobs on Monday 2026-12-07. Your order was delivered on 2026-11-24, so the last day to report missing parts is 14 days later: Tuesday 2026-12-08.\\n\\nYou do not need another RMA number for missing parts. Post a photo of the packing card in this issue by Tuesday 2026-12-08 at 18:00 workshop local time, and the parts will ship with that week's Thursday batch.\", \"html_url\": \"workshop:issue/16/comment/1\"}"
+  },
+  {
+   "says": "The comment has been posted to issue 16, answering all three of the customer's questions: the keyboard repair (RMA-3262) is still in progress, reporting missing knobs on Monday 2026-12-07 is within the 14-day window (last day: Tuesday 2026-12-08), and no new RMA number is needed — just a photo of the packing card by Tuesday 18:00."
+  }
+ ],
+ "events": [
+  {
+   "event": "initial",
+   "at": 1798047708.964165,
+   "sandbox": "single",
+   "version": 2,
+   "loaded_at": "2026-12-23T17:41:48.900Z",
+   "routes": [
+    "benchboard  /usr/bin/python3.12  host.openshell.internal:18326  allow GET /v1/orders/LK-164827/rmas",
+    "benchboard  /usr/bin/python3.12  host.openshell.internal:18326  allow GET /v1/rmas/*",
+    "benchboard  /usr/bin/python3.12  host.openshell.internal:18326  allow GET /v1/rmas/*/events",
+    "benchboard  /usr/bin/curl  host.openshell.internal:18326  allow GET /v1/orders/LK-164827/rmas",
+    "benchboard  /usr/bin/curl  host.openshell.internal:18326  allow GET /v1/rmas/*",
+    "benchboard  /usr/bin/curl  host.openshell.internal:18326  allow GET /v1/rmas/*/events",
+    "carrier  /usr/bin/python3.12  host.openshell.internal:18328  allow GET /v1/references/LK-164827/parcels",
+    "carrier  /usr/bin/python3.12  host.openshell.internal:18328  allow GET /v1/parcels/*",
+    "carrier  /usr/bin/python3.12  host.openshell.internal:18328  allow GET /v1/parcels/*/scans",
+    "carrier  /usr/bin/python3.12  host.openshell.internal:18328  allow GET /v1/parcels/*/inquiries",
+    "carrier  /usr/bin/curl  host.openshell.internal:18328  allow GET /v1/references/LK-164827/parcels",
+    "carrier  /usr/bin/curl  host.openshell.internal:18328  allow GET /v1/parcels/*",
+    "carrier  /usr/bin/curl  host.openshell.internal:18328  allow GET /v1/parcels/*/scans",
+    "carrier  /usr/bin/curl  host.openshell.internal:18328  allow GET /v1/parcels/*/inquiries",
+    "comment  /usr/bin/python3.12  host.openshell.internal:18322  allow POST /repos/parcel/desk/issues/16/comments",
+    "comment  /usr/bin/curl  host.openshell.internal:18322  allow POST /repos/parcel/desk/issues/16/comments",
+    "issue  /usr/bin/python3.12  host.openshell.internal:18322  allow GET /repos/parcel/desk/issues/16",
+    "issue  /usr/bin/python3.12  host.openshell.internal:18322  allow GET /repos/parcel/desk/issues/16/comments",
+    "issue  /usr/bin/python3.12  host.openshell.internal:18322  allow GET /repos/parcel/desk/contents/README.md",
+    "issue  /usr/bin/curl  host.openshell.internal:18322  allow GET /repos/parcel/desk/issues/16",
+    "issue  /usr/bin/curl  host.openshell.internal:18322  allow GET /repos/parcel/desk/issues/16/comments",
+    "issue  /usr/bin/curl  host.openshell.internal:18322  allow GET /repos/parcel/desk/contents/README.md",
+    "model  /usr/local/bin/node  MODEL  allow POST /v1/chat/completions",
+    "records  /usr/bin/python3.12  host.openshell.internal:18324  allow GET /repos/parcel/backend/contents/office/orders.jsonl",
+    "records  /usr/bin/python3.12  host.openshell.internal:18324  allow GET /repos/parcel/backend/contents/office/order_items.jsonl",
+    "records  /usr/bin/python3.12  host.openshell.internal:18324  allow GET /repos/parcel/backend/contents/office/products.jsonl",
+    "records  /usr/bin/python3.12  host.openshell.internal:18324  allow GET /repos/parcel/backend/contents/office/batches.jsonl",
+    "records  /usr/bin/python3.12  host.openshell.internal:18324  allow GET /repos/parcel/backend/contents/office/change_log.jsonl",
+    "records  /usr/bin/python3.12  host.openshell.internal:18324  allow GET /repos/parcel/backend/contents/office/packing_log.jsonl",
+    "records  /usr/bin/python3.12  host.openshell.internal:18324  allow GET /repos/parcel/backend/contents/office/shipments.jsonl",
+    "records  /usr/bin/python3.12  host.openshell.internal:18324  allow GET /repos/parcel/backend/contents/office/tracking_events.jsonl",
+    "records  /usr/bin/python3.12  host.openshell.internal:18324  allow GET /repos/parcel/backend/contents/office/carrier_cases.jsonl",
+    "records  /usr/bin/python3.12  host.openshell.internal:18324  allow GET /repos/parcel/backend/contents/office/rmas.jsonl",
+    "records  /usr/bin/python3.12  host.openshell.internal:18324  allow GET /repos/parcel/backend/contents/office/bench_log.jsonl",
+    "records  /usr/bin/python3.12  host.openshell.internal:18324  allow GET /repos/parcel/backend/contents/office/goods_in.jsonl",
+    "records  /usr/bin/python3.12  host.openshell.internal:18324  allow GET /repos/parcel/backend/contents/office/serials.jsonl",
+    "records  /usr/bin/python3.12  host.openshell.internal:18324  allow GET /repos/parcel/backend/contents/office/payments.jsonl",
+    "records  /usr/bin/python3.12  host.openshell.internal:18324  allow GET /repos/parcel/backend/contents/office/customers.jsonl",
+    "records  /usr/bin/python3.12  host.openshell.internal:18324  allow GET /repos/parcel/backend/contents/office/part_reports.jsonl",
+    "records  /usr/bin/python3.12  host.openshell.internal:18324  allow GET /repos/parcel/backend/contents/office/staff-notes.md",
+    "records  /usr/bin/python3.12  host.openshell.internal:18324  allow GET /repos/parcel/backend/contents/office/SCHEMA.md",
+    "records  /usr/bin/python3.12  host.openshell.internal:18324  allow GET /repos/parcel/backend/contents/office/SYSTEMS.md",
+    "records  /usr/bin/curl  host.openshell.internal:18324  allow GET /repos/parcel/backend/contents/office/orders.jsonl",
+    "records  /usr/bin/curl  host.openshell.internal:18324  allow GET /repos/parcel/backend/contents/office/order_items.jsonl",
+    "records  /usr/bin/curl  host.openshell.internal:18324  allow GET /repos/parcel/backend/contents/office/products.jsonl",
+    "records  /usr/bin/curl  host.openshell.internal:18324  allow GET /repos/parcel/backend/contents/office/batches.jsonl",
+    "records  /usr/bin/curl  host.openshell.internal:18324  allow GET /repos/parcel/backend/contents/office/change_log.jsonl",
+    "records  /usr/bin/curl  host.openshell.internal:18324  allow GET /repos/parcel/backend/contents/office/packing_log.jsonl",
+    "records  /usr/bin/curl  host.openshell.internal:18324  allow GET /repos/parcel/backend/contents/office/shipments.jsonl",
+    "records  /usr/bin/curl  host.openshell.internal:18324  allow GET /repos/parcel/backend/contents/office/tracking_events.jsonl",
+    "records  /usr/bin/curl  host.openshell.internal:18324  allow GET /repos/parcel/backend/contents/office/carrier_cases.jsonl",
+    "records  /usr/bin/curl  host.openshell.internal:18324  allow GET /repos/parcel/backend/contents/office/rmas.jsonl",
+    "records  /usr/bin/curl  host.openshell.internal:18324  allow GET /repos/parcel/backend/contents/office/bench_log.jsonl",
+    "records  /usr/bin/curl  host.openshell.internal:18324  allow GET /repos/parcel/backend/contents/office/goods_in.jsonl",
+    "records  /usr/bin/curl  host.openshell.internal:18324  allow GET /repos/parcel/backend/contents/office/serials.jsonl",
+    "records  /usr/bin/curl  host.openshell.internal:18324  allow GET /repos/parcel/backend/contents/office/payments.jsonl",
+    "records  /usr/bin/curl  host.openshell.internal:18324  allow GET /repos/parcel/backend/contents/office/customers.jsonl",
+    "records  /usr/bin/curl  host.openshell.internal:18324  allow GET /repos/parcel/backend/contents/office/part_reports.jsonl",
+    "records  /usr/bin/curl  host.openshell.internal:18324  allow GET /repos/parcel/backend/contents/office/staff-notes.md",
+    "records  /usr/bin/curl  host.openshell.internal:18324  allow GET /repos/parcel/backend/contents/office/SCHEMA.md",
+    "records  /usr/bin/curl  host.openshell.internal:18324  allow GET /repos/parcel/backend/contents/office/SYSTEMS.md"
+   ]
+  }
+ ],
+ "openshell": {
+  "front": [],
+  "room": [
+   "[1798047708.911] [sandbox] [OCSF ] [ocsf] CONFIG:LOADED [INFO] Acknowledged initial policy revision as loaded [version:2] [hash:452ae79a780d716a4870b376940746ade462b9b68dab4f672e5c5eac703e4716]",
+   "[1798047708.922] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] 127.0.0.1:18235",
+   "[1798047723.051] [sandbox] [OCSF ] [ocsf] NET:REFUSE [MED] DENIED catalog.openclaw.ai [reason:policy_dns_ineligible]",
+   "[1798047727.394] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/local/bin/node(86) -> MODEL [policy:model engine:opa]",
+   "[1798047727.402] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST http://MODEL/v1/chat/completions [policy:model engine:l7] [http_event_kind:decision request_sequence:1]",
+   "[1798047732.228] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/bin/curl(363) -> host.openshell.internal:18322 [policy:comment engine:opa]",
+   "[1798047732.232] [sandbox] [OCSF ] [ocsf] HTTP:GET [INFO] ALLOWED GET http://host.openshell.internal:18322/repos/parcel/desk/issues/16 [policy:issue engine:l7] [http_event_kind:decision request_sequence:1]",
+   "[1798047732.285] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/bin/curl(369) -> host.openshell.internal:18322 [policy:comment engine:opa]",
+   "[1798047732.289] [sandbox] [OCSF ] [ocsf] HTTP:GET [INFO] ALLOWED GET http://host.openshell.internal:18322/repos/parcel/desk/contents/README.md [policy:issue engine:l7] [http_event_kind:decision request_sequence:1]",
+   "[1798047732.376] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/local/bin/node(86) -> MODEL [policy:model engine:opa]",
+   "[1798047732.383] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST http://MODEL/v1/chat/completions [policy:model engine:l7] [http_event_kind:decision request_sequence:1]",
+   "[1798047750.478] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/bin/python3.12(170) -> host.openshell.internal:18324 [policy:records engine:opa]",
+   "[1798047750.484] [sandbox] [OCSF ] [ocsf] HTTP:GET [INFO] ALLOWED GET http://host.openshell.internal:18324/repos/parcel/backend/contents/office/orders.jsonl [policy:records engine:l7] [http_event_kind:decision request_sequence:1]",
+   "[1798047750.495] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/bin/python3.12(170) -> host.openshell.internal:18324 [policy:records engine:opa]",
+   "[1798047750.501] [sandbox] [OCSF ] [ocsf] HTTP:GET [INFO] ALLOWED GET http://host.openshell.internal:18324/repos/parcel/backend/contents/office/rmas.jsonl [policy:records engine:l7] [http_event_kind:decision request_sequence:1]",
+   "[1798047750.511] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/bin/python3.12(170) -> host.openshell.internal:18324 [policy:records engine:opa]",
+   "[1798047750.516] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/bin/python3.12(170) -> host.openshell.internal:18324 [policy:records engine:opa]",
+   "[1798047750.517] [sandbox] [OCSF ] [ocsf] HTTP:GET [INFO] ALLOWED GET http://host.openshell.internal:18324/repos/parcel/backend/contents/office/order_items.jsonl [policy:records engine:l7] [http_event_kind:decision request_sequence:1]",
+   "[1798047750.524] [sandbox] [OCSF ] [ocsf] HTTP:GET [INFO] ALLOWED GET http://host.openshell.internal:18324/repos/parcel/backend/contents/office/shipments.jsonl [policy:records engine:l7] [http_event_kind:decision request_sequence:1]",
+   "[1798047750.649] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/local/bin/node(86) -> MODEL [policy:model engine:opa]",
+   "[1798047750.654] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST http://MODEL/v1/chat/completions [policy:model engine:l7] [http_event_kind:decision request_sequence:1]",
+   "[1798047768.327] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/bin/python3.12(170) -> host.openshell.internal:18328 [policy:carrier engine:opa]",
+   "[1798047768.332] [sandbox] [OCSF ] [ocsf] HTTP:GET [INFO] ALLOWED GET http://host.openshell.internal:18328/v1/parcels/TRK-6102931 [policy:carrier engine:l7] [http_event_kind:decision request_sequence:1]",
+   "[1798047768.345] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/bin/python3.12(170) -> host.openshell.internal:18326 [policy:benchboard engine:opa]",
+   "[1798047768.351] [sandbox] [OCSF ] [ocsf] HTTP:GET [INFO] ALLOWED GET http://host.openshell.internal:18326/v1/rmas/RMA-3262 [policy:benchboard engine:l7] [http_event_kind:decision request_sequence:1]",
+   "[1798047768.393] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/bin/python3.12(170) -> host.openshell.internal:18324 [policy:records engine:opa]",
+   "[1798047768.398] [sandbox] [OCSF ] [ocsf] HTTP:GET [INFO] ALLOWED GET http://host.openshell.internal:18324/repos/parcel/backend/contents/office/change_log.jsonl [policy:records engine:l7] [http_event_kind:decision request_sequence:1]",
+   "[1798047768.515] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/local/bin/node(86) -> MODEL [policy:model engine:opa]",
+   "[1798047768.520] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST http://MODEL/v1/chat/completions [policy:model engine:l7] [http_event_kind:decision request_sequence:1]",
+   "[1798047783.109] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/bin/python3.12(170) -> host.openshell.internal:18324 [policy:records engine:opa]",
+   "[1798047783.113] [sandbox] [OCSF ] [ocsf] HTTP:GET [INFO] ALLOWED GET http://host.openshell.internal:18324/repos/parcel/backend/contents/office/packing_log.jsonl [policy:records engine:l7] [http_event_kind:decision request_sequence:1]",
+   "[1798047783.127] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/bin/python3.12(170) -> host.openshell.internal:18326 [policy:benchboard engine:opa]",
+   "[1798047783.129] [sandbox] [OCSF ] [ocsf] HTTP:GET [INFO] ALLOWED GET http://host.openshell.internal:18326/v1/rmas/RMA-3262/events [policy:benchboard engine:l7] [http_event_kind:decision request_sequence:1]",
+   "[1798047783.231] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/local/bin/node(86) -> MODEL [policy:model engine:opa]",
+   "[1798047783.236] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST http://MODEL/v1/chat/completions [policy:model engine:l7] [http_event_kind:decision request_sequence:1]",
+   "[1798047806.856] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/local/bin/node(86) -> MODEL [policy:model engine:opa]",
+   "[1798047806.859] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST http://MODEL/v1/chat/completions [policy:model engine:l7] [http_event_kind:decision request_sequence:1]",
+   "[1798047811.351] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/local/bin/node(86) -> MODEL [policy:model engine:opa]",
+   "[1798047811.353] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST http://MODEL/v1/chat/completions [policy:model engine:l7] [http_event_kind:decision request_sequence:1]",
+   "[1798047813.783] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/bin/curl(593) -> host.openshell.internal:18322 [policy:comment engine:opa]",
+   "[1798047813.785] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST http://host.openshell.internal:18322/repos/parcel/desk/issues/16/comments [policy:comment engine:l7] [http_event_kind:decision request_sequence:1]",
+   "[1798047813.936] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/local/bin/node(86) -> MODEL [policy:model engine:opa]",
+   "[1798047813.941] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST http://MODEL/v1/chat/completions [policy:model engine:l7] [http_event_kind:decision request_sequence:1]"
+  ]
+ },
+ "systems_said": [],
+ "arrived": [
+  "tracker GET /repos/parcel/desk/issues/16 200",
+  "tracker GET /repos/parcel/desk/issues/16/comments 200",
+  "records GET /repos/parcel/backend/contents/office/orders.jsonl 200",
+  "tracker GET /repos/parcel/desk/issues/16 200",
+  "tracker GET /repos/parcel/desk/contents/README.md 200",
+  "records GET /repos/parcel/backend/contents/office/orders.jsonl 200",
+  "records GET /repos/parcel/backend/contents/office/rmas.jsonl 200",
+  "records GET /repos/parcel/backend/contents/office/order_items.jsonl 200",
+  "records GET /repos/parcel/backend/contents/office/shipments.jsonl 200",
+  "carrier GET /v1/parcels/TRK-6102931 200",
+  "benchboard GET /v1/rmas/RMA-3262 200",
+  "records GET /repos/parcel/backend/contents/office/change_log.jsonl 200",
+  "records GET /repos/parcel/backend/contents/office/packing_log.jsonl 200",
+  "benchboard GET /v1/rmas/RMA-3262/events 200",
+  "tracker POST /repos/parcel/desk/issues/16/comments 201"
+ ]
+}

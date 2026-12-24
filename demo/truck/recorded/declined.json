@@ -1,0 +1,127 @@
+{
+ "run": "pt-04518bce0e75",
+ "recorded": "2026-12-23",
+ "commit": "",
+ "program": "e0092174b6cd1afd",
+ "models": {
+  "front": {
+   "model": "deepseek-v4-pro",
+   "reviewers": "deepseek-v4.1-flash",
+   "service": "DeepSeek's API"
+  },
+  "room": {
+   "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+   "service": "NVIDIA's API"
+  }
+ },
+ "issue": 2,
+ "seconds": 273.27,
+ "triage": {
+  "look_up": [
+   {
+    "topic": "pickup",
+    "words": "Is tomorrow's pickup for PK-7718 actually booked, or should we book it now?",
+    "fields": [
+     "date"
+    ]
+   }
+  ],
+  "questions": [
+   {
+    "words": "Do we need to book another truck?",
+    "from_guide": "",
+    "depends_on": [
+     "pickup"
+    ]
+   },
+   {
+    "words": "Is it actually booked, or should we book it now?",
+    "from_guide": "",
+    "depends_on": [
+     "pickup"
+    ]
+   }
+  ]
+ },
+ "opinions": {
+  "first": {
+   "open": "The reinstatement request for PU-957904 for 2026-12-15 is still open: the carrier has not answered (carrier_answer: open). Also, accounts says pickups are on hold until two unpaid invoices are paid; the billing hold is not reflected as resolved in the records.",
+   "form": {
+    "by": "first",
+    "topics": {
+     "pickup": {
+      "conclusion": "undecided",
+      "open": true,
+      "rows": {}
+     }
+    }
+   }
+  },
+  "second": {
+   "open": "carrier_answer for reinstatement call 3483 is open (no answer yet)",
+   "form": {
+    "by": "second",
+    "topics": {
+     "pickup": {
+      "conclusion": "undecided",
+      "open": true,
+      "rows": {}
+     }
+    }
+   }
+  }
+ },
+ "investigator": {
+  "steps": [
+   {
+    "said": "",
+    "command": "cat /sandbox/office/SYSTEMS.md"
+   },
+   {
+    "said": "",
+    "command": "cat /sandbox/office/SCHEMA.md"
+   },
+   {
+    "said": "",
+    "command": "carrier /v1/orders/PK-7718/pickups"
+   },
+   {
+    "said": "",
+    "command": "label-store /v1/orders/PK-7718/labels"
+   },
+   {
+    "said": "The carrier system answered, and it's important: the reinstatement change (CH-40719) has state `refused` with a `decided_at` timestamp. The office's `phone_requests.jsonl` still shows `carrier_answer: open`, but per SYSTEMS.md, the system's answer settles it — the office is just behind. Let me also check the per-pickup and dispatch endpoints to be thorough.",
+    "command": "carrier /v1/pickups/PU-957904"
+   },
+   {
+    "said": "",
+    "command": "carrier /v1/pickups/PU-957904/dispatch"
+   },
+   {
+    "said": "",
+    "command": "label-store /v1/labels/LB-758871"
+   }
+  ],
+  "found": "Checked SYSTEMS.md and SCHEMA.md, then queried the carrier system for order PK-7718 and the label store for its label. The carrier holds one booking, PU-957904, status cancelled (date 2026-12-15, window 09:00–11:00), with dispatch also cancelled and no scans. The reinstatement change (CH-40719 / call 3483) has state refused, decided at 2026-12-14T10:21:30 — the office's phone_requests.jsonl still shows carrier_answer: open, but the carrier has now answered, so it is settled. Label LB-758871 is active and unused.",
+  "form": {
+   "by": "investigator",
+   "topics": {
+    "pickup": {
+     "conclusion": "no_pickup",
+     "open": false,
+     "rows": {}
+    }
+   }
+  }
+ },
+ "gate": "released",
+ "reasons": {},
+ "release": {
+  "pickup": {
+   "conclusion": "no_pickup",
+   "values": {},
+   "fields": {}
+  }
+ },
+ "reply": "No pickup is booked for PK-7718, and the crate is still with you. The dashboard is right: the phone call hasn't created a pickup. Book a new one now. To get it collected tomorrow, submit the request by 14:00 tomorrow, Tuesday 15 December; after that it is offered the next working day."
+}

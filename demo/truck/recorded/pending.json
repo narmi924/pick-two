@@ -1,0 +1,133 @@
+{
+ "run": "pt-7571cfee8a2e",
+ "recorded": "2026-12-23",
+ "commit": "",
+ "program": "e0092174b6cd1afd",
+ "models": {
+  "front": {
+   "model": "deepseek-v4-pro",
+   "reviewers": "deepseek-v4.1-flash",
+   "service": "DeepSeek's API"
+  },
+  "room": {
+   "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+   "service": "NVIDIA's API"
+  }
+ },
+ "issue": 3,
+ "seconds": 153.26,
+ "triage": {
+  "look_up": [
+   {
+    "topic": "pickup",
+    "words": "Is tomorrow's pickup for PK-7718 actually booked?",
+    "fields": [
+     "date"
+    ]
+   }
+  ],
+  "questions": [
+   {
+    "words": "Is it actually booked?",
+    "from_guide": "",
+    "depends_on": [
+     "pickup"
+    ]
+   },
+   {
+    "words": "should we book it now?",
+    "from_guide": "",
+    "depends_on": [
+     "pickup"
+    ]
+   },
+   {
+    "words": "Do we need to book another truck?",
+    "from_guide": "",
+    "depends_on": [
+     "pickup"
+    ]
+   }
+  ]
+ },
+ "opinions": {
+  "first": {
+   "open": "The reinstatement request passed to the carrier on 2026-12-14 has no carrier answer yet (carrier_answer: open). Also the account is flagged with unpaid invoices and pickups are on hold until paid, which may bear on whether the carrier can act. Nothing is collected and no other booking exists.",
+   "form": {
+    "by": "first",
+    "topics": {
+     "pickup": {
+      "conclusion": "undecided",
+      "open": true,
+      "rows": {}
+     }
+    }
+   }
+  },
+  "second": {
+   "open": "nothing",
+   "form": {
+    "by": "second",
+    "topics": {
+     "pickup": {
+      "conclusion": "undecided",
+      "open": true,
+      "rows": {}
+     }
+    }
+   }
+  }
+ },
+ "investigator": {
+  "steps": [
+   {
+    "said": "I'll start by reading the office's systems documentation and checking the current files.",
+    "command": "cat /sandbox/office/SYSTEMS.md"
+   },
+   {
+    "said": "",
+    "command": "ls -la /sandbox/office"
+   },
+   {
+    "said": "I've read `SYSTEMS.md`. Now let me query the two systems for order PK-7718, as instructed.",
+    "command": "carrier /v1/orders/PK-7718/pickups"
+   },
+   {
+    "said": "",
+    "command": "label-store /v1/orders/PK-7718/labels"
+   },
+   {
+    "said": "Now let me check the per-pickup and dispatch details from the carrier system to fully confirm the state.",
+    "command": "carrier /v1/pickups/PU-957904"
+   },
+   {
+    "said": "",
+    "command": "carrier /v1/pickups/PU-957904/dispatch"
+   },
+   {
+    "said": "",
+    "command": "label-store /v1/labels/LB-758871"
+   }
+  ],
+  "found": "For PK-7718, the only booking PU-957904 is cancelled at both the carrier's booking office and dispatch, with no scans — so nothing is collected and no courier is currently coming. A reinstate request (CH-40719 / call 3483) for 2026-12-15 was passed to the carrier on 2026-12-14 09:55 but its state is \"received\" with decided_at null, meaning the carrier has not answered yet. The account AC-2241 is flagged for unpaid invoices with pickups on hold until paid, which may bear on whether the carrier can act. Label LB-758871 is active and unused.",
+  "form": {
+   "by": "investigator",
+   "topics": {
+    "pickup": {
+     "conclusion": "undecided",
+     "open": true,
+     "rows": {}
+    }
+   }
+  }
+ },
+ "gate": "held",
+ "reasons": {
+  "pickup": [
+   "left_open",
+   "left_open"
+  ]
+ },
+ "release": null,
+ "reply": null
+}

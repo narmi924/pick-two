@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>Answer a held ticket | Pick Two</title>
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script src="common.js" defer></script>
+  <script src="review.js" defer></script>
+</head>
+<body class="review">
+  <header class="page mast">
+    <a class="brand" id="home">Pick Two</a>
+    <nav aria-label="Pick Two"><a id="back" hidden href="index.html" data-zh="返回首页">Back to the main page</a></nav>
+    <button class="language" lang="zh" type="button">中文</button>
+  </header>
+  <main class="page">
+    <p id="error" class="red" role="alert"></p>
+    <div id="desk" hidden>
+      <div class="pick"><label for="queue" id="waiting" data-zh="等你处理">Waiting for you</label><select id="queue"></select><span class="note" id="target"></span></div>
+      <h1 id="title"></h1>
+      <div class="columns">
+        <section>
+          <div id="asks">
+            <h2 data-zh="客户提问">The customer asks</h2>
+            <p class="plain" id="issue"></p>
+            <div id="comments"></div>
+            <p class="note" id="asker"></p>
+            <p><a id="view" target="_blank" rel="noreferrer" data-zh="打开 GitHub 工单">Open the issue on GitHub</a></p>
+          </div>
+          <div id="behind">
+            <h2 data-zh="档案室查到的">What the records room found</h2>
+            <div id="found"></div>
+            <div id="evidence"></div>
+            <div id="guide"></div>
+          </div>
+        </section>
+        <section>
+          <div id="compose">
+            <h2 id="reason"></h2>
+            <div id="check"></div>
+            <ul id="why"></ul>
+            <div id="facts"></div>
+            <div id="told" role="status" tabindex="-1" hidden></div>
+            <fieldset class="answer-of" id="which" hidden>
+              <legend data-zh="告诉客户什么">What to tell the customer</legend>
+              <div><label><input type="radio" name="which" value="now"><span data-zh="现在就发">Now</span></label><label><input type="radio" name="which" value="reply"><span data-zh="弄清楚之后">Once it’s clear</span></label></div>
+            </fieldset>
+            <h2><label for="reply" id="whose"></label></h2>
+            <p class="note" id="only" hidden data-zh="前提是情况没有变。如果变了，先改这段文字。">Only if nothing has changed. If something has, change the text first.</p>
+            <ul id="problems"></ul>
+            <textarea id="reply" rows="8" maxlength="1200" spellcheck="false" autocomplete="off"></textarea>
+            <p id="overlap" class="note" role="status"></p>
+            <details id="grounds" hidden><summary data-zh="每句话的依据">What each sentence rests on</summary><div></div></details>
+            <div class="actions">
+              <button class="button" id="preview" type="button" data-zh="预览">Preview</button>
+              <button class="text-button" type="button" id="restore" data-zh="恢复原稿">Restore the draft</button>
+            </div>
+          </div>
+          <div id="delivery" hidden role="status" tabindex="-1">
+            <h2 id="result"></h2>
+            <p class="plain" id="answer"></p>
+            <p id="feedback" class="note" hidden></p>
+            <div class="actions">
+              <button id="next" class="button" hidden type="button" data-zh="下一条">Next ticket</button>
+              <button id="revise" class="text-button" hidden type="button" data-zh="再改一次">Edit it again</button>
+              <a id="link" target="_blank" rel="noreferrer" data-zh="看已发布的评论">See the comment</a>
+            </div>
+          </div>
+        </section>
+      </div>
+      <p class="note" id="notice" data-zh="由你在沙箱之外发出。OpenClaw 没有这项权限。">You send this from outside the sandboxes. OpenClaw can’t.</p>
+    </div>
+  </main>
+  <dialog aria-labelledby="confirm-title">
+    <h2 id="confirm-title"></h2>
+    <p class="plain" id="exact"></p>
+    <p class="note" id="marks" data-zh="蓝色的词出自私有记录，工单里没有出现过。">Blue words come from the private records. They are not in the issue.</p>
+    <p class="note" id="where"></p>
+    <p id="problem" class="red" role="alert"></p>
+    <form method="dialog" class="actions">
+      <button type="button" class="button" id="approve"></button>
+      <button class="text-button" value="cancel" autofocus data-zh="返回修改">Back to editing</button>
+    </form>
+  </dialog>
+</body>
+</html>

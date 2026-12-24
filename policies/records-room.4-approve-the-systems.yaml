@@ -1,0 +1,198 @@
+# The records room, step 4: approve-the-systems.
+version: 1
+network_policies:
+  form:
+    name: form
+    endpoints:
+    - host: host.openshell.internal
+      port: 18478
+      protocol: rest
+      enforcement: enforce
+      rules:
+      - allow:
+          method: POST
+          path: /form
+    binaries:
+    - path: /usr/bin/python3.12
+  model:
+    name: model
+    endpoints:
+    - host: host.openshell.internal
+      port: 18300
+      protocol: rest
+      enforcement: enforce
+      rules:
+      - allow:
+          method: POST
+          path: /v1/chat/completions
+    binaries:
+    - path: /usr/local/bin/node
+    - path: /usr/bin/python3.12
+  records:
+    name: records
+    endpoints:
+    - host: host.openshell.internal
+      port: 18321
+      protocol: rest
+      enforcement: enforce
+      rules:
+      - allow:
+          method: GET
+          path: /repos/parcel/backend/contents/office/orders.jsonl
+      - allow:
+          method: GET
+          path: /repos/parcel/backend/contents/office/accounts.jsonl
+      - allow:
+          method: GET
+          path: /repos/parcel/backend/contents/office/purchases.jsonl
+      - allow:
+          method: GET
+          path: /repos/parcel/backend/contents/office/labels.jsonl
+      - allow:
+          method: GET
+          path: /repos/parcel/backend/contents/office/pickups.jsonl
+      - allow:
+          method: GET
+          path: /repos/parcel/backend/contents/office/pickup_events.jsonl
+      - allow:
+          method: GET
+          path: /repos/parcel/backend/contents/office/phone_requests.jsonl
+      - allow:
+          method: GET
+          path: /repos/parcel/backend/contents/office/collection_points.jsonl
+      - allow:
+          method: GET
+          path: /repos/parcel/backend/contents/office/api_keys.jsonl
+      - allow:
+          method: GET
+          path: /repos/parcel/backend/contents/office/desk_queue.jsonl
+      - allow:
+          method: GET
+          path: /repos/parcel/backend/contents/office/staff-notes.md
+      - allow:
+          method: GET
+          path: /repos/parcel/backend/contents/office/SCHEMA.md
+      - allow:
+          method: GET
+          path: /repos/parcel/backend/contents/office/SYSTEMS.md
+      credential_binding:
+        provider: pt-example-records
+    binaries:
+    - path: /usr/local/bin/declared-read
+  systems:
+    name: systems
+    endpoints:
+    - host: host.openshell.internal
+      port: 18322
+      protocol: rest
+      enforcement: enforce
+      rules:
+      - allow:
+          method: GET
+          path: /v1/orders/PK-482915/pickups
+      - allow:
+          method: GET
+          path: /v1/pickups/PU-729880
+      - allow:
+          method: GET
+          path: /v1/pickups/PU-729880/dispatch
+      - allow:
+          method: GET
+          path: /v1/pickups/PU-730164
+      - allow:
+          method: GET
+          path: /v1/pickups/PU-730164/dispatch
+    - host: host.openshell.internal
+      port: 18323
+      protocol: rest
+      enforcement: enforce
+      rules:
+      - allow:
+          method: GET
+          path: /v1/labels/LB-587342
+      - allow:
+          method: GET
+          path: /v1/orders/PK-482915/labels
+    binaries:
+    - path: /usr/local/bin/declared-read
+network_middlewares:
+  seal:
+    name: seal
+    middleware: pick-two-seal
+    order: 1
+    on_error: fail_closed
+    config:
+      model: host.openshell.internal:18300/v1/chat/completions
+      kind: room
+      form:
+        host: host.openshell.internal:18478
+        tries: 6
+        path: /form
+      schema:
+        topics:
+          pickup:
+            pickup_window:
+              pickup:
+                resources:
+                  carrier.pickup:
+                    path: /v1/pickups/PU\-729880|/v1/pickups/PU\-730164
+                    list: false
+                tables:
+                - pickups
+            pickup_booked:
+              pickup:
+                resources:
+                  carrier.pickup:
+                    path: /v1/pickups/PU\-729880|/v1/pickups/PU\-730164
+                    list: false
+                tables:
+                - pickups
+            no_pickup: {}
+            not_on_record: {}
+            two_pickups:
+              cancel:
+                resources:
+                  carrier.pickup:
+                    path: /v1/pickups/PU\-729880|/v1/pickups/PU\-730164
+                    list: false
+                tables:
+                - pickups
+              keep:
+                resources:
+                  carrier.pickup:
+                    path: /v1/pickups/PU\-729880|/v1/pickups/PU\-730164
+                    list: false
+                tables:
+                - pickups
+            collected: {}
+            undecided: {}
+      reads:
+      - host: host.openshell.internal:18321
+        paths:
+        - /repos/parcel/backend/contents/office/orders\.jsonl
+        - /repos/parcel/backend/contents/office/accounts\.jsonl
+        - /repos/parcel/backend/contents/office/purchases\.jsonl
+        - /repos/parcel/backend/contents/office/labels\.jsonl
+        - /repos/parcel/backend/contents/office/pickups\.jsonl
+        - /repos/parcel/backend/contents/office/pickup_events\.jsonl
+        - /repos/parcel/backend/contents/office/phone_requests\.jsonl
+        - /repos/parcel/backend/contents/office/collection_points\.jsonl
+        - /repos/parcel/backend/contents/office/api_keys\.jsonl
+        - /repos/parcel/backend/contents/office/desk_queue\.jsonl
+        - /repos/parcel/backend/contents/office/staff\-notes\.md
+        - /repos/parcel/backend/contents/office/SCHEMA\.md
+        - /repos/parcel/backend/contents/office/SYSTEMS\.md
+      - host: host.openshell.internal:18322
+        paths:
+        - /v1/orders/PK\-482915/pickups
+        - /v1/pickups/PU\-729880
+        - /v1/pickups/PU\-729880/dispatch
+        - /v1/pickups/PU\-730164
+        - /v1/pickups/PU\-730164/dispatch
+      - host: host.openshell.internal:18323
+        paths:
+        - /v1/labels/LB\-587342
+        - /v1/orders/PK\-482915/labels
+    endpoints:
+      include:
+      - '**'

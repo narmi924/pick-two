@@ -1,0 +1,216 @@
+{
+  "order": "PK-[0-9]+",
+  "not_public": "We don't discuss reasons, people or bills in public issues.",
+  "requester": {"table": "orders", "column": "github"},
+  "tables": {
+    "orders": {"file": "orders.jsonl", "order": "order"},
+    "accounts": {"file": "accounts.jsonl", "order": {"account_id": "orders.account_id"}},
+    "purchases": {"file": "purchases.jsonl", "order": "order"},
+    "labels": {
+      "file": "labels.jsonl",
+      "order": "order",
+      "thing": "label_id",
+      "public": {"label_id": "LB-[0-9]+", "bought_on": {"column": "purchased_at", "form": "20[0-9]{2}-[01][0-9]-[0-3][0-9]", "first": 10}},
+      "states": {"field": "status", "live": ["active", "used"], "ended": ["voided"]},
+      "copy_of": "label-store.label"
+    },
+    "pickups": {
+      "file": "pickups.jsonl",
+      "order": "order",
+      "thing": "pickup_id",
+      "public": {
+        "pickup_id": "PU-[0-9]+",
+        "date": "20[0-9]{2}-[01][0-9]-[0-3][0-9]",
+        "from": {"column": "window_from", "form": "[0-2][0-9]:[0-5][0-9]"},
+        "to": {"column": "window_to", "form": "[0-2][0-9]:[0-5][0-9]"}
+      },
+      "states": {"field": "status", "live": ["requested", "confirmed"], "ended": ["cancelled", "failed"]},
+      "copy_of": "carrier.pickup"
+    },
+    "pickup_events": {"file": "pickup_events.jsonl", "order": {"pickup_id": "pickups.pickup_id"}},
+    "phone_requests": {"file": "phone_requests.jsonl", "order": "order"},
+    "collection_points": {"file": "collection_points.jsonl", "order": {"account_id": "orders.account_id"}},
+    "api_keys": {"file": "api_keys.jsonl", "order": {"account_id": "orders.account_id"}},
+    "desk_queue": {"file": "desk_queue.jsonl", "order": "order"}
+  },
+  "notes": ["staff-notes.md", "SCHEMA.md", "SYSTEMS.md"],
+  "systems": {
+    "carrier": {
+      "as_of": "as_of",
+      "resources": {
+        "pickup": {
+          "path": "/v1/pickups/{pickup_id}",
+          "order": "order",
+          "public": {
+            "pickup_id": "PU-[0-9]+",
+            "date": "20[0-9]{2}-[01][0-9]-[0-3][0-9]",
+            "from": {"column": "window_from", "form": "[0-2][0-9]:[0-5][0-9]"},
+            "to": {"column": "window_to", "form": "[0-2][0-9]:[0-5][0-9]"}
+          },
+          "states": {"field": "status", "live": ["requested", "confirmed"], "ended": ["cancelled", "failed"]}
+        },
+        "pickups": {
+          "path": "/v1/orders/{order}/pickups",
+          "list": "pickups",
+          "order": "order",
+          "thing": "pickup_id",
+          "public": {
+            "pickup_id": "PU-[0-9]+",
+            "date": "20[0-9]{2}-[01][0-9]-[0-3][0-9]",
+            "from": {"column": "window_from", "form": "[0-2][0-9]:[0-5][0-9]"},
+            "to": {"column": "window_to", "form": "[0-2][0-9]:[0-5][0-9]"}
+          },
+          "states": {"field": "status", "live": ["requested", "confirmed"], "ended": ["cancelled", "failed"]}
+        },
+        "dispatch": {
+          "path": "/v1/orders/{order}/pickups",
+          "list": "dispatch",
+          "order": "order",
+          "thing": "pickup_id",
+          "public": {"pickup_id": "PU-[0-9]+"},
+          "states": {"field": "state", "live": ["waiting", "planned"], "ended": ["cancelled", "failed"]}
+        },
+        "changes": {
+          "path": "/v1/orders/{order}/pickups",
+          "list": "changes",
+          "order": "order",
+          "states": {"field": "state", "live": ["received"], "ended": ["accepted", "refused"]}
+        },
+        "scans": {"path": "/v1/orders/{order}/pickups", "list": "scans", "order": "order"},
+        "pickup_at_dispatch": {"path": "/v1/pickups/{pickup_id}/dispatch", "order": "order"}
+      }
+    },
+    "label-store": {
+      "as_of": "as_of",
+      "resources": {
+        "label": {
+          "path": "/v1/labels/{label_id}",
+          "order": "order",
+          "public": {"label_id": "LB-[0-9]+", "bought_on": {"column": "purchased_at", "form": "20[0-9]{2}-[01][0-9]-[0-3][0-9]", "first": 10}},
+          "states": {"field": "status", "live": ["active", "used"], "ended": ["voided"]}
+        },
+        "labels": {
+          "path": "/v1/orders/{order}/labels",
+          "list": "labels",
+          "order": "order",
+          "thing": "label_id",
+          "public": {"label_id": "LB-[0-9]+", "bought_on": {"column": "purchased_at", "form": "20[0-9]{2}-[01][0-9]-[0-3][0-9]", "first": 10}},
+          "states": {"field": "status", "live": ["active", "used"], "ended": ["voided"]}
+        }
+      }
+    }
+  },
+  "topics": {
+    "pickup": {
+      "question": "Is a courier coming, and when? Or does the carrier have the parcel already?",
+      "fields": {"date": "the day of the pickup"},
+      "facts": {
+        "pickup_window": {
+          "when": "One pickup is booked for {order}: {pickup_id}, with a window from {from} to {to}.",
+          "next": "There's no need to book another one.",
+          "rows": {"pickup": ["pickups", "carrier.pickup"]},
+          "blanks": {"pickup_id": "pickup.pickup_id", "from": "pickup.from", "to": "pickup.to"},
+          "needs": [
+            {"in": "carrier.pickups", "live": 1, "is": ["pickup"]},
+            {"in": "carrier.dispatch", "live": 1, "is": ["pickup"]},
+            {"in": "carrier.changes", "live": 0},
+            {"in": "carrier.scans", "lacks": {"result": ["collected"]}}
+          ]
+        },
+        "pickup_booked": {
+          "when": "One pickup is booked for {order}: {pickup_id}. It is confirmed, but its time isn't known yet.",
+          "next": "There's no need to book another one.",
+          "rows": {"pickup": ["pickups", "carrier.pickup"]},
+          "blanks": {"pickup_id": "pickup.pickup_id"},
+          "requires": {"pickup": {"status": ["confirmed"], "from": [null]}},
+          "needs": [
+            {"in": "carrier.pickups", "live": 1, "is": ["pickup"]},
+            {"in": "carrier.dispatch", "live": 1, "is": ["pickup"]},
+            {"in": "carrier.changes", "live": 0},
+            {"in": "carrier.scans", "lacks": {"result": ["collected"]}}
+          ]
+        },
+        "two_pickups": {
+          "when": "Two pickups are booked for {order}, but you only need one, and the carrier hasn't collected anything yet. Please keep {keep} and cancel {cancel}.",
+          "next": "You can cancel it with DELETE /v1/pickups/{cancel}.",
+          "rows": {"keep": ["pickups", "carrier.pickup"], "cancel": ["pickups", "carrier.pickup"]},
+          "blanks": {"keep": "keep.pickup_id", "cancel": "cancel.pickup_id"},
+          "needs": [
+            {"in": "carrier.pickups", "live": 2, "is": ["keep", "cancel"]},
+            {"in": "carrier.dispatch", "live": 2, "is": ["keep", "cancel"]},
+            {"in": "carrier.changes", "live": 0},
+            {"in": "carrier.scans", "lacks": {"result": ["collected"]}},
+            {"in": "orders", "has": {"collect_point": {"same_as": "keep.collect_point"}, "parcels": [1]}},
+            {"in": "collection_points", "has": {"collect_point": {"same_as": "keep.collect_point"}, "state": ["open"]}},
+            {
+              "any": [
+                {"in": "orders", "lacks": {"collect_point": {"same_as": "cancel.collect_point"}}},
+                {"in": "collection_points", "lacks": {"collect_point": {"same_as": "cancel.collect_point"}, "state": ["open"]}},
+                {"earlier": ["keep.requested_at", "cancel.requested_at"]}
+              ]
+            }
+          ]
+        },
+        "no_pickup": {
+          "when": "No pickup is booked for {order}, and the parcel is still with you.",
+          "next": "If you want it collected, please book a new pickup.",
+          "needs": [
+            {"in": "carrier.pickups", "live": 0},
+            {"in": "carrier.dispatch", "live": 0},
+            {"in": "carrier.changes", "live": 0},
+            {"in": "carrier.scans", "lacks": {"result": ["collected"]}},
+            {"in": "orders", "has": {"environment": ["live"]}}
+          ]
+        },
+        "collected": {
+          "when": "The carrier already has the parcel for {order}.",
+          "next": "It's too late to cancel or change it.",
+          "needs": [
+            {"in": "carrier.scans", "has": {"result": ["collected"]}},
+            {"in": "carrier.dispatch", "has": {"state": ["done"]}},
+            {"in": "carrier.pickups", "has": {"status": ["collected"]}}
+          ]
+        }
+      }
+    },
+    "purchase": {
+      "question": "Did the purchase of a label go through, and which label is it?",
+      "fields": {"bought_on": "the day the label was bought"},
+      "facts": {
+        "label_ready": {
+          "when": "There is a working label for {order}, with ID {label_id}.",
+          "next": "You can download its PDF with GET /v1/labels/{label_id}/pdf.",
+          "rows": {"label": ["labels", "label-store.label"]},
+          "blanks": {"label_id": "label.label_id"},
+          "needs": [
+            {"in": "label-store.labels", "live": 1, "is": ["label"]},
+            {"in": "label-store.labels", "covers": {"in": "purchases", "by": "label_id", "where": {"outcome": ["completed"]}}},
+            {"in": "purchases", "covers": {"in": "label-store.labels", "by": "label_id"}},
+            {"in": "orders", "has": {"environment": ["live"]}}
+          ]
+        },
+        "not_bought": {
+          "when": "No label was bought for {order}.",
+          "next": "Please buy one.",
+          "needs": [
+            {"in": "carrier.scans", "lacks": {"result": ["collected"]}},
+            {"in": "label-store.labels", "lacks": {"status": ["active", "used", "voided", "sample"]}},
+            {"in": "purchases", "lacks": {"outcome": ["completed"]}},
+            {"in": "orders", "has": {"environment": ["live"]}}
+          ]
+        },
+        "label_voided": {
+          "when": "The label for {order} was voided, and there is no new one.",
+          "next": "Please buy a new one.",
+          "needs": [
+            {"in": "carrier.scans", "lacks": {"result": ["collected"]}},
+            {"in": "label-store.labels", "live": 0},
+            {"in": "label-store.labels", "has": {"status": ["voided"]}},
+            {"in": "label-store.labels", "covers": {"in": "purchases", "by": "label_id", "where": {"outcome": ["completed"]}}},
+            {"in": "purchases", "covers": {"in": "label-store.labels", "by": "label_id"}}
+          ]
+        }
+      }
+    }
+  }
+}

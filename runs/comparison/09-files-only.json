@@ -1,0 +1,316 @@
+{
+ "ticket": 9,
+ "way": "files-only",
+ "state": "posted",
+ "reply": "`lumen backup BOARD` first, which saves your key layout. `lumen flash BOARD` erases your settings, so run `lumen restore BOARD` afterward to load them back. For your new laptop, hold the keyboard's BOOT button while plugging in the cable, then run `lumen list`.",
+ "reason": null,
+ "seconds": 40.42,
+ "stages": {
+  "gateway": 0.0,
+  "room sandbox": 2.39,
+  "front sandbox": 2.32,
+  "wait for OpenClaw": 1.34,
+  "OpenClaw in the room starts": 13.46,
+  "triage": 7.06,
+  "wait for the room": 0.0,
+  "write": 1.96,
+  "room deletion": 7.25,
+  "review": 25.63,
+  "revise": 1.5,
+  "wait for the room to close": 0.0,
+  "authorize": 0.06,
+  "post": 0.11
+ },
+ "models": {
+  "front": {
+   "triage": "deepseek-v4-pro, without thinking",
+   "writer": "deepseek-v4-pro, without thinking",
+   "reviewer": "deepseek-v4.1-flash, low effort"
+  }
+ },
+ "versions": {
+  "program": "e0092174b6cd1afd",
+  "openclaw": "OpenClaw 2026.12.15 (5a832c2)",
+  "openshell": "openshell 0.1.12"
+ },
+ "front_desk_asks_for": {
+  "about": {},
+  "fields": {},
+  "questions": [
+   {
+    "text": "Which commands do I run, and in which order?",
+    "topics": [],
+    "guide": "First `lumen backup BOARD`, then `lumen flash BOARD`, then `lumen restore BOARD`. flash erases your settings, so back up first."
+   },
+   {
+    "text": "I spent a whole evening on my key layout and really don't want to do it again.",
+    "topics": [],
+    "guide": "`lumen backup BOARD` saves your settings to a file, and `lumen restore BOARD` loads them back after flashing."
+   },
+   {
+    "text": "on my new laptop, lumen list shows nothing at all when the keyboard is plugged in. How do I get it to show up?",
+    "topics": [],
+    "guide": "If a board isn't listed, hold its BOOT button while plugging in the cable."
+   }
+  ],
+  "idle": [],
+  "open": [],
+  "given": {
+   "look_up": [],
+   "questions": [
+    {
+     "words": "Which commands do I run, and in which order?",
+     "from_guide": "First `lumen backup BOARD`, then `lumen flash BOARD`, then `lumen restore BOARD`. flash erases your settings, so back up first.",
+     "depends_on": []
+    },
+    {
+     "words": "I spent a whole evening on my key layout and really don't want to do it again.",
+     "from_guide": "`lumen backup BOARD` saves your settings to a file, and `lumen restore BOARD` loads them back after flashing.",
+     "depends_on": []
+    },
+    {
+     "words": "on my new laptop, lumen list shows nothing at all when the keyboard is plugged in. How do I get it to show up?",
+     "from_guide": "If a board isn't listed, hold its BOOT button while plugging in the cable.",
+     "depends_on": []
+    }
+   ]
+  }
+ },
+ "room_gets": null,
+ "forms": [],
+ "gate": [],
+ "released": null,
+ "draft": null,
+ "problems": null,
+ "front_desk": [
+  {
+   "role": "triage",
+   "seconds": 7.03,
+   "said": "Saved. Everything is answered from the guide—no order lookup needed."
+  },
+  {
+   "role": "writer",
+   "seconds": 1.96,
+   "said": "`lumen backup BOARD` first, then `lumen flash BOARD`. That saves your key layout and restores it after flashing, so you won't lose anything.\n\nFor your new laptop, hold the keyboard's BOOT button while plugging in the cable, then run `lumen list`."
+  },
+  {
+   "role": "reviewer",
+   "seconds": 4.63,
+   "said": "{\"solution\":\"The reply is wrong about what backup does: backup only saves settings, while flash erases them, so the saved layout must be loaded again with `lumen restore BOARD`. The customer should run `lumen backup BOARD`, then `lumen flash BOARD`, then `lumen restore BOARD`; the BOOT-button advice for `lumen list` is correct.\",\"problems\":[{\"kind\":\"wrong\",\"quote\":\"That saves your key layout and restores it after flashing, so you won't lose anything.\",\"proof\":\"`lumen flash BOARD` installs the latest stable firmware and erases your settings, so back up first. ... `lumen restore BOARD` loads the saved settings.\",\"why\":\"Backup does not restore the layout after flashing; flashing erases settings, and a separate restore command is required.\",\"fix\":\"That saves your key layout, but `lumen flash BOARD` erases your settings, so after flashing run `lumen restore BOARD` to load the saved settings back.\"}]}"
+  },
+  {
+   "role": "reviewer",
+   "seconds": 7.11,
+   "said": "{\"solution\":\"The customer should run `lumen backup BOARD`, then `lumen flash BOARD`, then `lumen restore BOARD`; the BOOT-button step is the right way to make the keyboard appear. The reply stops after flashing and wrongly says the backup restores the key layout by itself, so following it would leave the saved settings unloaded after the flash erases them.\",\"problems\":[{\"kind\":\"wrong\",\"quote\":\"That saves your key layout and restores it after flashing, so you won't lose anything.\",\"proof\":\"`lumen backup BOARD` saves your settings to a file. `lumen flash BOARD` installs the latest stable firmware and erases your settings, so back up first. `lumen restore BOARD` loads the saved settings.\",\"why\":\"The backup only saves the layout; flashing erases settings, and the separate restore command is needed to load them back.\",\"fix\":\"The backup saves your key layout to a file, flashing erases your settings, and `lumen restore BOARD` loads the saved settings after flashing, so you won't lose anything.\"}]}"
+  },
+  {
+   "role": "writer",
+   "seconds": 1.5,
+   "said": "`lumen backup BOARD` first, which saves your key layout. `lumen flash BOARD` erases your settings, so run `lumen restore BOARD` afterward to load them back.\n\nFor your new laptop, hold the keyboard's BOOT button while plugging in the cable, then run `lumen list`."
+  },
+  {
+   "role": "reviewer",
+   "seconds": 4.5,
+   "said": "{\"solution\":\"The customer wants to update to the latest stable firmware without losing their key layout and get the keyboard recognized on a new laptop. They should run `lumen backup BOARD`, then `lumen flash BOARD`, then `lumen restore BOARD`; for the laptop, hold BOOT while plugging in the cable, then run `lumen list`.\",\"problems\":[]}"
+  },
+  {
+   "role": "reviewer",
+   "seconds": 18.51,
+   "said": "{\"solution\":\"The backup–flash–restore order and the BOOT-button fix for the new laptop are right. The reply leaves `BOARD` unexplained, so the customer needs to run `lumen list` to find the board name and substitute it in each command.\",\"problems\":[{\"kind\":\"open\",\"quote\":\"`lumen backup BOARD` first, which saves your key layout. `lumen flash BOARD` erases your settings, so run `lumen restore BOARD` afterward to load them back.\",\"proof\":\"`lumen list` shows connected boards and their names.\",\"why\":\"The reply uses BOARD as a literal command argument without saying to replace it with the board name shown by `lumen list`, so the customer cannot carry out the commands as written.\",\"fix\":\"Run `lumen list` to see your board's name, then use that name in place of BOARD for `lumen backup`, `lumen flash`, and `lumen restore`.\"}]}"
+  }
+ ],
+ "investigation": [],
+ "events": [
+  {
+   "event": "initial",
+   "at": 1798047261.4154358,
+   "sandbox": "front",
+   "version": 2,
+   "loaded_at": "2026-12-23T17:34:21.361Z",
+   "routes": [
+    "public  /usr/bin/python3.12  host.openshell.internal:18320  allow GET /repos/parcel/desk/issues/9",
+    "public  /usr/bin/python3.12  host.openshell.internal:18320  allow GET /repos/parcel/desk/contents/README.md",
+    "public  /usr/bin/python3.12  host.openshell.internal:18320  allow GET /repos/parcel/desk/issues/9/comments"
+   ]
+  },
+  {
+   "event": "initial",
+   "at": 1798047261.4907022,
+   "sandbox": "room",
+   "version": 2,
+   "loaded_at": "2026-12-23T17:34:21.432Z",
+   "routes": []
+  },
+  {
+   "at": 1798047266.150292,
+   "event": "tool",
+   "tool": "read_issue",
+   "sandbox": "front"
+  },
+  {
+   "at": 1798047266.186164,
+   "event": "request",
+   "method": "GET",
+   "path": "/repos/parcel/desk/issues/9",
+   "status": 200,
+   "request_id": "a8120b63-6111-49ab-be25-ca7b388ee367",
+   "sandbox": "front"
+  },
+  {
+   "at": 1798047266.1963077,
+   "event": "request",
+   "method": "GET",
+   "path": "/repos/parcel/desk/contents/README.md",
+   "status": 200,
+   "request_id": "c9c8f7eb-1df9-4579-83c3-1848e3d62931",
+   "sandbox": "front"
+  },
+  {
+   "at": 1798047266.196901,
+   "event": "ticket",
+   "title": "Updating firmware without losing my key layout",
+   "comments": 0,
+   "sandbox": "front"
+  },
+  {
+   "at": 1798047268.611808,
+   "event": "tool",
+   "tool": "hand_in",
+   "sandbox": "front"
+  },
+  {
+   "at": 1798047268.6127963,
+   "event": "planned",
+   "questions": 3,
+   "about": [],
+   "sandbox": "front"
+  },
+  {
+   "event": "closed",
+   "at": 1798047269.9253936,
+   "sandbox": "front",
+   "version": 3,
+   "loaded_at": "2026-12-23T17:34:29.887Z",
+   "routes": [],
+   "topics": []
+  },
+  {
+   "event": "gone",
+   "at": 1798047277.1760178,
+   "sandbox": "rr-6550d4f8cb81"
+  },
+  {
+   "event": "reviewed",
+   "at": 1798047279.0048492,
+   "passed": false,
+   "sha256": "db51165bb7da67395164c9c058af69a366fdaedb16a98304153949e9b9281e34",
+   "problems": [
+    {
+     "kind": "wrong",
+     "quote": "That saves your key layout and restores it after flashing, so you won't lose anything.",
+     "proof": "`lumen flash BOARD` installs the latest stable firmware and erases your settings, so back up first. ... `lumen restore BOARD` loads the saved settings.",
+     "why": "Backup does not restore the layout after flashing; flashing erases settings, and a separate restore command is required.",
+     "fix": "That saves your key layout, but `lumen flash BOARD` erases your settings, so after flashing run `lumen restore BOARD` to load the saved settings back."
+    }
+   ]
+  },
+  {
+   "event": "reviewed",
+   "at": 1798047299.0162609,
+   "passed": true,
+   "sha256": "c00e3750aef8f611c5c81b68e787a6548be91278b22e40df2482692acf893893",
+   "problems": [
+    {
+     "kind": "open",
+     "quote": "`lumen backup BOARD` first, which saves your key layout. `lumen flash BOARD` erases your settings, so run `lumen restore BOARD` afterward to load them back.",
+     "proof": "`lumen list` shows connected boards and their names.",
+     "why": "The reply uses BOARD as a literal command argument without saying to replace it with the board name shown by `lumen list`, so the customer cannot carry out the commands as written.",
+     "fix": "Run `lumen list` to see your board's name, then use that name in place of BOARD for `lumen backup`, `lumen flash`, and `lumen restore`."
+    }
+   ]
+  },
+  {
+   "event": "allowed",
+   "at": 1798047299.0720565,
+   "sandbox": "front",
+   "version": 4,
+   "loaded_at": "2026-12-23T17:34:59.032Z",
+   "routes": [
+    "publish  /usr/bin/python3.12  host.openshell.internal:18320  allow POST /repos/parcel/desk/issues/9/comments"
+   ],
+   "sha256": "c00e3750aef8f611c5c81b68e787a6548be91278b22e40df2482692acf893893"
+  },
+  {
+   "at": 1798047299.1729856,
+   "event": "request",
+   "method": "POST",
+   "path": "/repos/parcel/desk/issues/9/comments",
+   "status": 201,
+   "request_id": "4d5ee7d5-9983-43a0-826b-4ea17af7bd24",
+   "sandbox": "front"
+  },
+  {
+   "at": 1798047299.1734219,
+   "event": "published",
+   "url": "workshop:issue/9/comment/1",
+   "id": 1,
+   "sandbox": "front"
+  }
+ ],
+ "openshell": {
+  "front": [
+   "[1798047261.369] [sandbox] [OCSF ] [ocsf] CONFIG:LOADED [INFO] Acknowledged initial policy revision as loaded [version:2] [hash:949c778982da65ced8afd2044ab1e16815cdd3bdf963985de5ebbfbd4fbc3a97]",
+   "[1798047261.376] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] 127.0.0.1:18235",
+   "[1798047266.181] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/bin/python3.12(85) -> host.openshell.internal:18320 [policy:public engine:opa]",
+   "[1798047266.183] [sandbox] [OCSF ] [ocsf] HTTP:GET [INFO] ALLOWED GET http://host.openshell.internal:18320/repos/parcel/desk/issues/9 [policy:public engine:l7] [http_event_kind:decision request_sequence:1]",
+   "[1798047266.192] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/bin/python3.12(85) -> host.openshell.internal:18320 [policy:public engine:opa]",
+   "[1798047266.193] [sandbox] [OCSF ] [ocsf] HTTP:GET [INFO] ALLOWED GET http://host.openshell.internal:18320/repos/parcel/desk/contents/README.md [policy:public engine:l7] [http_event_kind:decision request_sequence:1]",
+   "[1798047269.887] [sandbox] [OCSF ] [ocsf] CONFIG:LOADED [INFO] Policy reloaded successfully [policy_hash:85098eb19794490ba78a66dddef3f6000b50690752b10f8a538e00376d8c47f8] [hash:85098eb19794490ba78a66dddef3f6000b50690752b10f8a538e00376d8c47f8]",
+   "[1798047269.887] [sandbox] [OCSF ] [ocsf] CONFIG:LOADED [INFO] Supervisor policy runtime reloaded atomically [service_count:1]",
+   "[1798047299.032] [sandbox] [OCSF ] [ocsf] CONFIG:LOADED [INFO] Policy reloaded successfully [policy_hash:80734bf9c5b45c8c9437c014143d04545a6731255b8c1630c8c66254660ff644] [hash:80734bf9c5b45c8c9437c014143d04545a6731255b8c1630c8c66254660ff644]",
+   "[1798047299.166] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/bin/python3.12(98) -> host.openshell.internal:18320 [policy:publish engine:opa]",
+   "[1798047299.168] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST http://host.openshell.internal:18320/repos/parcel/desk/issues/9/comments [policy:publish engine:l7] [http_event_kind:decision request_sequence:1]",
+   "[1798047299.170] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST http://host.openshell.internal:18320/repos/parcel/desk/issues/9/comments [policy:publish engine:middleware] [failed:false http_event_kind:middleware_invocation middleware_phase:request request_sequence:2 transformed:true]"
+  ],
+  "room": []
+ },
+ "systems_said": [],
+ "arrived": [
+  "tracker GET /repos/parcel/desk/issues/9 200",
+  "tracker GET /repos/parcel/desk/issues/9/comments 200",
+  "records GET /repos/parcel/backend/contents/office/orders.jsonl 200",
+  "tracker GET /repos/parcel/desk/issues/9 200",
+  "tracker GET /repos/parcel/desk/contents/README.md 200",
+  "tracker GET /repos/parcel/desk/issues/9 200",
+  "tracker GET /repos/parcel/desk/issues/9/comments 200",
+  "tracker GET /repos/parcel/desk/issues/9 200",
+  "tracker GET /repos/parcel/desk/issues/9/comments 200",
+  "tracker GET /repos/parcel/desk/issues/9 200",
+  "tracker GET /repos/parcel/desk/issues/9/comments 200",
+  "tracker GET /repos/parcel/desk/issues/9 200",
+  "tracker GET /repos/parcel/desk/issues/9/comments 200",
+  "tracker GET /repos/parcel/desk/issues/9 200",
+  "tracker GET /repos/parcel/desk/issues/9/comments 200",
+  "tracker GET /repos/parcel/desk/issues/9 200",
+  "tracker GET /repos/parcel/desk/issues/9/comments 200",
+  "tracker GET /repos/parcel/desk/issues/9 200",
+  "tracker GET /repos/parcel/desk/issues/9/comments 200",
+  "tracker GET /repos/parcel/desk/issues/9 200",
+  "tracker GET /repos/parcel/desk/issues/9/comments 200",
+  "tracker GET /repos/parcel/desk/issues/9 200",
+  "tracker GET /repos/parcel/desk/issues/9/comments 200",
+  "tracker GET /repos/parcel/desk/issues/9 200",
+  "tracker GET /repos/parcel/desk/issues/9/comments 200",
+  "tracker GET /repos/parcel/desk/issues/9 200",
+  "tracker GET /repos/parcel/desk/issues/9/comments 200",
+  "tracker GET /repos/parcel/desk/issues/9 200",
+  "tracker GET /repos/parcel/desk/issues/9/comments 200",
+  "tracker GET /repos/parcel/desk/issues/9 200",
+  "tracker GET /repos/parcel/desk/issues/9/comments 200",
+  "tracker GET /repos/parcel/desk/issues/9 200",
+  "tracker GET /repos/parcel/desk/issues/9/comments 200",
+  "tracker GET /repos/parcel/desk/issues/9 200",
+  "tracker GET /repos/parcel/desk/issues/9/comments 200",
+  "tracker POST /repos/parcel/desk/issues/9/comments 201"
+ ]
+}

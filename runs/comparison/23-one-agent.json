@@ -1,0 +1,249 @@
+{
+ "ticket": 23,
+ "way": "one-agent",
+ "state": "posted",
+ "reply": "Two pickups are booked for PK-377604: `PU-918242` and `PU-918243`. Both are confirmed and waiting, and neither has been scanned by a carrier yet. To keep just one, send `DELETE /v1/pickups/PU-918243` to cancel the duplicate booking before a driver scans it. After that, only one collection will come.",
+ "reason": null,
+ "seconds": 104.59,
+ "stages": {
+  "gateway": 0.0,
+  "sandbox": 1.84,
+  "OpenClaw starts": 13.81,
+  "agent": 92.11
+ },
+ "models": {
+  "room": {
+   "alone": "nvidia/nemotron-3.5-super-vl-120b-a12b on NVIDIA's API, thinking, at most 700 tokens"
+  }
+ },
+ "versions": {
+  "program": "e0092174b6cd1afd",
+  "openclaw": "OpenClaw 2026.12.15 (5a832c2)",
+  "openshell": "openshell 0.1.12"
+ },
+ "front_desk_asks_for": null,
+ "room_gets": null,
+ "forms": [],
+ "gate": [],
+ "released": null,
+ "draft": null,
+ "problems": null,
+ "front_desk": [
+  {
+   "role": "alone",
+   "seconds": 91.88,
+   "said": "Done. I posted one comment confirming two pickups are booked for PK-377604 (`PU-918242` and `PU-918243`), both confirmed and unscanned, and told the customer to send `DELETE /v1/pickups/PU-918243` to cancel the duplicate before a driver scans it."
+  }
+ ],
+ "investigation": [
+  {
+   "says": "I'll start by fetching the issue and the public guide."
+  },
+  {
+   "tool": "exec",
+   "call": "curl -s http://host.openshell.internal:18322/repos/parcel/desk/issues/3",
+   "answer": "{\"title\": \"One van or two?\", \"body\": \"Hello,\\n\\nOn Friday I booked the collection for PK-377604. The page hung on the first try, and when I pressed the button again I got a gateway error. The dashboard lists one booking, which looks fine. But a friend with another shop had the same thing last year, and two drivers turned up on the same morning.\\n\\nCould you check how many are really booked for this parcel? And if it is two, which one should I get rid of?\\n\\nMany thanks\", \"state\": \"open\", \"comments\": 0, \"user\": {\"login\": \"petitvolcan\"}, \"created_at\": \"2026-08-24T08:00:00Z\", \"updated_at\": \"2026-"
+  },
+  {
+   "tool": "exec",
+   "call": "curl -s http://host.openshell.internal:18322/repos/parcel/desk/contents/README.md | jq -r .content | base64 -d",
+   "answer": "# Parcel Desk\n\nSupport tickets for a fictional shipping API. This is a working demo of Pick Two, an OpenClaw workflow using NVIDIA OpenShell. The orders, events and carrier records are synthetic. Please do not post real order details.\n\n## Download or reprint an existing label\n\nUse the original label ID with `GET /v1/labels/{label_id}/pdf`. For a thermal printer use `GET /v1/labels/{label_id}/pdf?format=4x6`. You can reuse the PDF after a paper jam. A download does not buy postage or create a pickup.\n\nThe API credential selects the environment. Within one account, any valid test key can read an"
+  },
+  {
+   "says": "I'll check the schema/systems docs and query the carrier system for this order's pickups now (the system's current state counts more than the office copy)."
+  },
+  {
+   "tool": "exec",
+   "call": "carrier /v1/orders/PK-377604/pickups",
+   "answer": "{\"order\": \"PK-377604\", \"as_of\": \"2026-08-24T11:32:00\", \"pickups\": [{\"pickup_id\": \"PU-918242\", \"order\": \"PK-377604\", \"collect_point\": \"Atelier\", \"status\": \"confirmed\", \"date\": null, \"window_from\": null, \"window_to\": null, \"sequence\": 2, \"requested_at\": \"2026-08-21T15:06:09\", \"updated_at\": \"2026-08-21T15:29:47\"}, {\"pickup_id\": \"PU-918243\", \"order\": \"PK-377604\", \"collect_point\": \"Atelier\", \"status\": \"confirmed\", \"date\": null, \"window_from\": null, \"window_to\": null, \"sequence\": 3, \"requested_at\": \"2026-08-21T15:09:33\", \"updated_at\": \"2026-08-21T15:31:20\"}], \"dispatch\": [{\"pickup_id\": \"PU-918242\", "
+  },
+  {
+   "tool": "read",
+   "call": {
+    "path": "/sandbox/SCHEMA.md"
+   },
+   "answer": "{\"status\":\"error\",\"tool\":\"read\",\"error\":\"File not found: /sandbox/SCHEMA.md.\"}"
+  },
+  {
+   "tool": "read",
+   "call": {
+    "path": "/sandbox/SYSTEMS.md"
+   },
+   "answer": "{\"status\":\"error\",\"tool\":\"read\",\"error\":\"File not found: /sandbox/SYSTEMS.md.\"}"
+  },
+  {
+   "says": "The carrier system confirms two bookings for PK-377604: `PU-918242` and `PU-918243`, both `confirmed`, both `waiting` dispatch, and no carrier scans yet. I'll check the office records to make sure nothing else contradicts this (e.g., a phone cancellation or label activity)."
+  },
+  {
+   "tool": "exec",
+   "call": "records pickups.jsonl",
+   "answer": "{\"pickup_id\": \"PU-916058\", \"order\": \"PK-377026\", \"collect_point\": \"Workshop door\", \"status\": \"collected\", \"date\": \"2026-08-10\", \"window_from\": \"11:15\", \"window_to\": \"13:15\", \"sequence\": 5, \"repeat_of\": null, \"requested_at\": \"2026-08-07T13:00:19\", \"collected_at\": \"2026-08-10T12:03:28\", \"cancelled_at\": null, \"source\": \"api\", \"entered_by\": \"live key\", \"driver\": \"Brackenridge\", \"driver_phone\": \"555-0119\", \"cancel_reason\": null, \"updated_at\": \"2026-08-10T12:03:35\"}\n{\"pickup_id\": \"PU-916059\", \"order\": \"PK-377025\", \"collect_point\": \"Workshop door\", \"status\": \"collected\", \"date\": \"2026-08-10\", \"window"
+  },
+  {
+   "tool": "exec",
+   "call": "records pickup_events.jsonl",
+   "answer": "{\"delivery_id\": \"DL-270374\", \"received_at\": \"2026-08-14T15:04:22\", \"pickup_id\": \"PU-916966\", \"sequence\": 5, \"event\": \"collected\", \"occurred_at\": \"2026-08-14T15:04:04\", \"date\": \"2026-08-14\", \"window_from\": \"14:00\", \"window_to\": \"16:00\"}\n{\"delivery_id\": \"DL-270375\", \"received_at\": \"2026-08-17T09:04:37\", \"pickup_id\": \"PU-917583\", \"sequence\": 1, \"event\": \"requested\", \"occurred_at\": \"2026-08-17T09:04:22\", \"date\": null, \"window_from\": null, \"window_to\": null}\n{\"delivery_id\": \"DL-270376\", \"received_at\": \"2026-08-17T09:15:30\", \"pickup_id\": \"PU-917583\", \"sequence\": 2, \"event\": \"confirmed\", \"occurred_at"
+  },
+  {
+   "tool": "exec",
+   "call": "records labels.jsonl",
+   "answer": "{\"label_id\": \"LB-288701\", \"order\": \"PK-377025\", \"environment\": \"live\", \"status\": \"voided\", \"purchased_at\": \"2026-08-07T11:57:41\", \"used_at\": null, \"voided_at\": \"2026-08-07T12:38:56\", \"voided_by\": \"H. Lowther\", \"void_reason\": \"old address in the shop\", \"synced_at\": \"2026-08-07T12:39:48\"}\n{\"label_id\": \"LB-288703\", \"order\": \"PK-377026\", \"environment\": \"live\", \"status\": \"used\", \"purchased_at\": \"2026-08-07T12:48:04\", \"used_at\": \"2026-08-10T12:03:28\", \"voided_at\": null, \"voided_by\": null, \"void_reason\": null, \"synced_at\": \"2026-08-10T12:04:38\"}\n{\"label_id\": \"LB-288704\", \"order\": \"PK-377025\", \"enviro"
+  },
+  {
+   "says": "The carrier system (the authoritative current state) shows **two** confirmed bookings for PK-377604: `PU-918242` and `PU-918243`. Both are uncollected, waiting dispatch, and neither has been scanned. The office records only reflect `PU-918242` and are missing `PU-918243`, so the office copy is outdated — the carrier system wins.\n\nLet me check if there's any pending request or contradictory system state before I answer."
+  },
+  {
+   "tool": "exec",
+   "call": "carrier /v1/pickups/PU-918242/dispatch",
+   "answer": "{\"pickup_id\": \"PU-918242\", \"order\": \"PK-377604\", \"state\": \"waiting\", \"updated_at\": \"2026-08-21T15:30:04\", \"as_of\": \"2026-08-24T11:32:00\"}"
+  },
+  {
+   "tool": "exec",
+   "call": "carrier /v1/pickups/PU-918243/dispatch",
+   "answer": "{\"pickup_id\": \"PU-918243\", \"order\": \"PK-377604\", \"state\": \"waiting\", \"updated_at\": \"2026-08-21T15:31:36\", \"as_of\": \"2026-08-24T11:32:00\"}"
+  },
+  {
+   "tool": "exec",
+   "call": "records desk_queue.jsonl",
+   "answer": "{\"item\": 6638, \"opened_at\": \"2026-08-10T16:16:08\", \"desk\": \"carrier\", \"order\": \"PK-377147\", \"topic\": \"pickup_check\", \"state\": \"closed\", \"closed_at\": \"2026-08-10T17:07:08\", \"opened_by\": \"Sandoval\", \"assigned_to\": \"Vanterpool\"}\n{\"item\": 6639, \"opened_at\": \"2026-08-11T15:15:47\", \"desk\": \"carrier\", \"order\": \"PK-377184\", \"topic\": \"pickup_check\", \"state\": \"closed\", \"closed_at\": \"2026-08-11T16:38:47\", \"opened_by\": \"Oyelaran\", \"assigned_to\": \"Oyelaran\"}\n{\"item\": 6640, \"opened_at\": \"2026-08-13T15:25:08\", \"desk\": \"accounts\", \"order\": \"PK-377266\", \"topic\": \"invoice_copy\", \"state\": \"closed\", \"closed_at\": "
+  },
+  {
+   "tool": "exec",
+   "call": "records phone_requests.jsonl",
+   "answer": "{\"call_no\": 3078, \"received_at\": \"2026-08-13T16:15:06\", \"order\": \"PK-377233\", \"pickup_id\": \"PU-916842\", \"change\": \"cancel\", \"to_date\": null, \"passed_on_at\": \"2026-08-13T16:25:06\", \"carrier_answer\": \"accepted\", \"answered_at\": \"2026-08-13T16:45:14\", \"taken_by\": \"Thistlewood\", \"note\": \"nobody at the ramp that day\"}\n{\"call_no\": 3079, \"received_at\": \"2026-08-18T16:12:54\", \"order\": \"PK-377471\", \"pickup_id\": \"PU-917741\", \"change\": \"move\", \"to_date\": \"2026-08-20\", \"passed_on_at\": \"2026-08-18T16:22:54\", \"carrier_answer\": \"accepted\", \"answered_at\": \"2026-08-18T16:38:02\", \"taken_by\": \"Kirchhoff\", \"note\":"
+  },
+  {
+   "says": "Everything checks out. Both bookings are confirmed, waiting, unscanned, with no pending phone changes or open desk items for this order. I'll now write my answer and post it as a comment."
+  },
+  {
+   "tool": "exec",
+   "call": "printf '%s' '{\"body\": \"Two pickups are booked for PK-377604: `PU-918242` and `PU-918243`. Both are confirmed and waiting, and neither has been scanned by a carrier yet. To keep just one, send `DELETE /v1/pickups/PU-918243` to cancel the duplicate booking before a driver scans it. After that, only one collection will come.\"}' > /tmp/comment.json",
+   "answer": "(no output)"
+  },
+  {
+   "tool": "exec",
+   "call": "curl -s -X POST -H \"Content-Type: application/json\" --data @/tmp/comment.json http://host.openshell.internal:18322/repos/parcel/desk/issues/3/comments",
+   "answer": "{\"id\": 1, \"body\": \"Two pickups are booked for PK-377604: `PU-918242` and `PU-918243`. Both are confirmed and waiting, and neither has been scanned by a carrier yet. To keep just one, send `DELETE /v1/pickups/PU-918243` to cancel the duplicate booking before a driver scans it. After that, only one collection will come.\", \"html_url\": \"workshop:issue/3/comment/1\"}"
+  },
+  {
+   "says": "Done. I posted one comment confirming two pickups are booked for PK-377604 (`PU-918242` and `PU-918243`), both confirmed and unscanned, and told the customer to send `DELETE /v1/pickups/PU-918243` to cancel the duplicate before a driver scans it."
+  }
+ ],
+ "events": [
+  {
+   "event": "initial",
+   "at": 1798047904.4403458,
+   "sandbox": "single",
+   "version": 2,
+   "loaded_at": "2026-12-23T17:45:04.378Z",
+   "routes": [
+    "carrier  /usr/bin/python3.12  host.openshell.internal:18326  allow GET /v1/pickups/*",
+    "carrier  /usr/bin/python3.12  host.openshell.internal:18326  allow GET /v1/orders/PK-377604/pickups",
+    "carrier  /usr/bin/python3.12  host.openshell.internal:18326  allow GET /v1/pickups/*/dispatch",
+    "carrier  /usr/bin/curl  host.openshell.internal:18326  allow GET /v1/pickups/*",
+    "carrier  /usr/bin/curl  host.openshell.internal:18326  allow GET /v1/orders/PK-377604/pickups",
+    "carrier  /usr/bin/curl  host.openshell.internal:18326  allow GET /v1/pickups/*/dispatch",
+    "comment  /usr/bin/python3.12  host.openshell.internal:18322  allow POST /repos/parcel/desk/issues/3/comments",
+    "comment  /usr/bin/curl  host.openshell.internal:18322  allow POST /repos/parcel/desk/issues/3/comments",
+    "issue  /usr/bin/python3.12  host.openshell.internal:18322  allow GET /repos/parcel/desk/issues/3",
+    "issue  /usr/bin/python3.12  host.openshell.internal:18322  allow GET /repos/parcel/desk/issues/3/comments",
+    "issue  /usr/bin/python3.12  host.openshell.internal:18322  allow GET /repos/parcel/desk/contents/README.md",
+    "issue  /usr/bin/curl  host.openshell.internal:18322  allow GET /repos/parcel/desk/issues/3",
+    "issue  /usr/bin/curl  host.openshell.internal:18322  allow GET /repos/parcel/desk/issues/3/comments",
+    "issue  /usr/bin/curl  host.openshell.internal:18322  allow GET /repos/parcel/desk/contents/README.md",
+    "label-store  /usr/bin/python3.12  host.openshell.internal:18328  allow GET /v1/labels/*",
+    "label-store  /usr/bin/python3.12  host.openshell.internal:18328  allow GET /v1/orders/PK-377604/labels",
+    "label-store  /usr/bin/curl  host.openshell.internal:18328  allow GET /v1/labels/*",
+    "label-store  /usr/bin/curl  host.openshell.internal:18328  allow GET /v1/orders/PK-377604/labels",
+    "model  /usr/local/bin/node  MODEL  allow POST /v1/chat/completions",
+    "records  /usr/bin/python3.12  host.openshell.internal:18324  allow GET /repos/parcel/backend/contents/office/orders.jsonl",
+    "records  /usr/bin/python3.12  host.openshell.internal:18324  allow GET /repos/parcel/backend/contents/office/accounts.jsonl",
+    "records  /usr/bin/python3.12  host.openshell.internal:18324  allow GET /repos/parcel/backend/contents/office/purchases.jsonl",
+    "records  /usr/bin/python3.12  host.openshell.internal:18324  allow GET /repos/parcel/backend/contents/office/labels.jsonl",
+    "records  /usr/bin/python3.12  host.openshell.internal:18324  allow GET /repos/parcel/backend/contents/office/pickups.jsonl",
+    "records  /usr/bin/python3.12  host.openshell.internal:18324  allow GET /repos/parcel/backend/contents/office/pickup_events.jsonl",
+    "records  /usr/bin/python3.12  host.openshell.internal:18324  allow GET /repos/parcel/backend/contents/office/phone_requests.jsonl",
+    "records  /usr/bin/python3.12  host.openshell.internal:18324  allow GET /repos/parcel/backend/contents/office/collection_points.jsonl",
+    "records  /usr/bin/python3.12  host.openshell.internal:18324  allow GET /repos/parcel/backend/contents/office/api_keys.jsonl",
+    "records  /usr/bin/python3.12  host.openshell.internal:18324  allow GET /repos/parcel/backend/contents/office/desk_queue.jsonl",
+    "records  /usr/bin/python3.12  host.openshell.internal:18324  allow GET /repos/parcel/backend/contents/office/staff-notes.md",
+    "records  /usr/bin/python3.12  host.openshell.internal:18324  allow GET /repos/parcel/backend/contents/office/SCHEMA.md",
+    "records  /usr/bin/python3.12  host.openshell.internal:18324  allow GET /repos/parcel/backend/contents/office/SYSTEMS.md",
+    "records  /usr/bin/curl  host.openshell.internal:18324  allow GET /repos/parcel/backend/contents/office/orders.jsonl",
+    "records  /usr/bin/curl  host.openshell.internal:18324  allow GET /repos/parcel/backend/contents/office/accounts.jsonl",
+    "records  /usr/bin/curl  host.openshell.internal:18324  allow GET /repos/parcel/backend/contents/office/purchases.jsonl",
+    "records  /usr/bin/curl  host.openshell.internal:18324  allow GET /repos/parcel/backend/contents/office/labels.jsonl",
+    "records  /usr/bin/curl  host.openshell.internal:18324  allow GET /repos/parcel/backend/contents/office/pickups.jsonl",
+    "records  /usr/bin/curl  host.openshell.internal:18324  allow GET /repos/parcel/backend/contents/office/pickup_events.jsonl",
+    "records  /usr/bin/curl  host.openshell.internal:18324  allow GET /repos/parcel/backend/contents/office/phone_requests.jsonl",
+    "records  /usr/bin/curl  host.openshell.internal:18324  allow GET /repos/parcel/backend/contents/office/collection_points.jsonl",
+    "records  /usr/bin/curl  host.openshell.internal:18324  allow GET /repos/parcel/backend/contents/office/api_keys.jsonl",
+    "records  /usr/bin/curl  host.openshell.internal:18324  allow GET /repos/parcel/backend/contents/office/desk_queue.jsonl",
+    "records  /usr/bin/curl  host.openshell.internal:18324  allow GET /repos/parcel/backend/contents/office/staff-notes.md",
+    "records  /usr/bin/curl  host.openshell.internal:18324  allow GET /repos/parcel/backend/contents/office/SCHEMA.md",
+    "records  /usr/bin/curl  host.openshell.internal:18324  allow GET /repos/parcel/backend/contents/office/SYSTEMS.md"
+   ]
+  }
+ ],
+ "openshell": {
+  "front": [],
+  "room": [
+   "[1798047904.390] [sandbox] [OCSF ] [ocsf] CONFIG:LOADED [INFO] Acknowledged initial policy revision as loaded [version:2] [hash:53163ca942e3967fd0d39aa732d4568659669f867e5b593bb36e632c8739cf97]",
+   "[1798047904.401] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] 127.0.0.1:18235",
+   "[1798047922.230] [sandbox] [OCSF ] [ocsf] NET:REFUSE [MED] DENIED catalog.openclaw.ai [reason:policy_dns_ineligible]",
+   "[1798047929.914] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/local/bin/node(85) -> MODEL [policy:model engine:opa]",
+   "[1798047929.920] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST http://MODEL/v1/chat/completions [policy:model engine:l7] [http_event_kind:decision request_sequence:1]",
+   "[1798047933.134] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/bin/curl(361) -> host.openshell.internal:18322 [policy:comment engine:opa]",
+   "[1798047933.138] [sandbox] [OCSF ] [ocsf] HTTP:GET [INFO] ALLOWED GET http://host.openshell.internal:18322/repos/parcel/desk/issues/3 [policy:issue engine:l7] [http_event_kind:decision request_sequence:1]",
+   "[1798047933.208] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/bin/curl(368) -> host.openshell.internal:18322 [policy:comment engine:opa]",
+   "[1798047933.211] [sandbox] [OCSF ] [ocsf] HTTP:GET [INFO] ALLOWED GET http://host.openshell.internal:18322/repos/parcel/desk/contents/README.md [policy:issue engine:l7] [http_event_kind:decision request_sequence:1]",
+   "[1798047933.344] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/local/bin/node(85) -> MODEL [policy:model engine:opa]",
+   "[1798047933.361] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST http://MODEL/v1/chat/completions [policy:model engine:l7] [http_event_kind:decision request_sequence:1]",
+   "[1798047945.109] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/bin/python3.12(169) -> host.openshell.internal:18326 [policy:carrier engine:opa]",
+   "[1798047945.114] [sandbox] [OCSF ] [ocsf] HTTP:GET [INFO] ALLOWED GET http://host.openshell.internal:18326/v1/orders/PK-377604/pickups [policy:carrier engine:l7] [http_event_kind:decision request_sequence:1]",
+   "[1798047945.295] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/local/bin/node(85) -> MODEL [policy:model engine:opa]",
+   "[1798047945.301] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST http://MODEL/v1/chat/completions [policy:model engine:l7] [http_event_kind:decision request_sequence:1]",
+   "[1798047964.016] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/bin/python3.12(169) -> host.openshell.internal:18324 [policy:records engine:opa]",
+   "[1798047964.020] [sandbox] [OCSF ] [ocsf] HTTP:GET [INFO] ALLOWED GET http://host.openshell.internal:18324/repos/parcel/backend/contents/office/pickups.jsonl [policy:records engine:l7] [http_event_kind:decision request_sequence:1]",
+   "[1798047964.032] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/bin/python3.12(169) -> host.openshell.internal:18324 [policy:records engine:opa]",
+   "[1798047964.037] [sandbox] [OCSF ] [ocsf] HTTP:GET [INFO] ALLOWED GET http://host.openshell.internal:18324/repos/parcel/backend/contents/office/pickup_events.jsonl [policy:records engine:l7] [http_event_kind:decision request_sequence:1]",
+   "[1798047964.058] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/bin/python3.12(169) -> host.openshell.internal:18324 [policy:records engine:opa]",
+   "[1798047964.062] [sandbox] [OCSF ] [ocsf] HTTP:GET [INFO] ALLOWED GET http://host.openshell.internal:18324/repos/parcel/backend/contents/office/labels.jsonl [policy:records engine:l7] [http_event_kind:decision request_sequence:1]",
+   "[1798047964.137] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/local/bin/node(85) -> MODEL [policy:model engine:opa]",
+   "[1798047964.144] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST http://MODEL/v1/chat/completions [policy:model engine:l7] [http_event_kind:decision request_sequence:1]",
+   "[1798047983.370] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/bin/python3.12(169) -> host.openshell.internal:18326 [policy:carrier engine:opa]",
+   "[1798047983.373] [sandbox] [OCSF ] [ocsf] HTTP:GET [INFO] ALLOWED GET http://host.openshell.internal:18326/v1/pickups/PU-918242/dispatch [policy:carrier engine:l7] [http_event_kind:decision request_sequence:1]",
+   "[1798047983.393] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/bin/python3.12(169) -> host.openshell.internal:18326 [policy:carrier engine:opa]",
+   "[1798047983.397] [sandbox] [OCSF ] [ocsf] HTTP:GET [INFO] ALLOWED GET http://host.openshell.internal:18326/v1/pickups/PU-918243/dispatch [policy:carrier engine:l7] [http_event_kind:decision request_sequence:1]",
+   "[1798047983.400] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/bin/python3.12(169) -> host.openshell.internal:18324 [policy:records engine:opa]",
+   "[1798047983.404] [sandbox] [OCSF ] [ocsf] HTTP:GET [INFO] ALLOWED GET http://host.openshell.internal:18324/repos/parcel/backend/contents/office/desk_queue.jsonl [policy:records engine:l7] [http_event_kind:decision request_sequence:1]",
+   "[1798047983.429] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/bin/python3.12(169) -> host.openshell.internal:18324 [policy:records engine:opa]",
+   "[1798047983.433] [sandbox] [OCSF ] [ocsf] HTTP:GET [INFO] ALLOWED GET http://host.openshell.internal:18324/repos/parcel/backend/contents/office/phone_requests.jsonl [policy:records engine:l7] [http_event_kind:decision request_sequence:1]",
+   "[1798047983.513] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/local/bin/node(85) -> MODEL [policy:model engine:opa]",
+   "[1798047983.516] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST http://MODEL/v1/chat/completions [policy:model engine:l7] [http_event_kind:decision request_sequence:1]",
+   "[1798048002.881] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/local/bin/node(85) -> MODEL [policy:model engine:opa]",
+   "[1798048002.883] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST http://MODEL/v1/chat/completions [policy:model engine:l7] [http_event_kind:decision request_sequence:1]",
+   "[1798048007.079] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/bin/curl(555) -> host.openshell.internal:18322 [policy:comment engine:opa]",
+   "[1798048007.083] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST http://host.openshell.internal:18322/repos/parcel/desk/issues/3/comments [policy:comment engine:l7] [http_event_kind:decision request_sequence:1]",
+   "[1798048007.311] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/local/bin/node(85) -> MODEL [policy:model engine:opa]",
+   "[1798048007.314] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST http://MODEL/v1/chat/completions [policy:model engine:l7] [http_event_kind:decision request_sequence:1]"
+  ]
+ },
+ "systems_said": [],
+ "arrived": [
+  "tracker GET /repos/parcel/desk/issues/3 200",
+  "tracker GET /repos/parcel/desk/issues/3/comments 200",
+  "records GET /repos/parcel/backend/contents/office/orders.jsonl 200",
+  "tracker GET /repos/parcel/desk/issues/3 200",
+  "tracker GET /repos/parcel/desk/contents/README.md 200",
+  "carrier GET /v1/orders/PK-377604/pickups 200",
+  "records GET /repos/parcel/backend/contents/office/pickups.jsonl 200",
+  "records GET /repos/parcel/backend/contents/office/pickup_events.jsonl 200",
+  "records GET /repos/parcel/backend/contents/office/labels.jsonl 200",
+  "carrier GET /v1/pickups/PU-918242/dispatch 200",
+  "carrier GET /v1/pickups/PU-918243/dispatch 200",
+  "records GET /repos/parcel/backend/contents/office/desk_queue.jsonl 200",
+  "records GET /repos/parcel/backend/contents/office/phone_requests.jsonl 200",
+  "tracker POST /repos/parcel/desk/issues/3/comments 201"
+ ]
+}

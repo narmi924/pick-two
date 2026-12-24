@@ -1,0 +1,256 @@
+{
+ "ticket": 9,
+ "way": "program",
+ "state": "posted",
+ "reply": "Run `lumen backup BOARD` first to save your key layout to a file. Then run `lumen flash BOARD`, which installs the latest stable firmware and erases your settings, and finish with `lumen restore BOARD` to load your saved layout back. For the laptop where `lumen list` shows nothing, hold the keyboard's BOOT button while plugging in the cable, then run `lumen list` again.",
+ "reason": null,
+ "seconds": 33.3,
+ "stages": {
+  "gateway": 0.0,
+  "room sandbox": 2.39,
+  "front sandbox": 2.22,
+  "wait for OpenClaw": 2.34,
+  "triage": 9.53,
+  "wait for the room": 0.0,
+  "write": 2.0,
+  "room deletion": 5.77,
+  "review": 16.38,
+  "wait for the room to close": 0.0,
+  "authorize": 0.07,
+  "post": 0.18
+ },
+ "models": {
+  "front": {
+   "triage": "deepseek-v4-pro, without thinking",
+   "writer": "deepseek-v4-pro, without thinking",
+   "reviewer": "deepseek-v4.1-flash, low effort"
+  }
+ },
+ "versions": {
+  "program": "e0092174b6cd1afd",
+  "openclaw": "OpenClaw 2026.12.15 (5a832c2)",
+  "openshell": "openshell 0.1.12"
+ },
+ "front_desk_asks_for": {
+  "about": {},
+  "fields": {},
+  "questions": [
+   {
+    "text": "I'd like to move to the newest stable firmware, but I spent a whole evening on my key layout and really don't want to do it again. Which commands do I run, and in which order?",
+    "topics": [],
+    "guide": "Back up first with `lumen backup BOARD`, then `lumen flash BOARD` (or `lumen restore BOARD` defaults? No — flashing installs the latest stable firmware and erases settings, so run `lumen backup BOARD`, then `lumen flash BOARD`, then `lumen restore BOARD` to load the saved settings."
+   },
+   {
+    "text": "on my new laptop, lumen list shows nothing at all when the keyboard is plugged in. How do I get it to show up?",
+    "topics": [],
+    "guide": "If a board isn't listed, hold its BOOT button while plugging in the cable."
+   }
+  ],
+  "idle": [],
+  "open": [],
+  "given": {
+   "look_up": [],
+   "questions": [
+    {
+     "words": "I'd like to move to the newest stable firmware, but I spent a whole evening on my key layout and really don't want to do it again. Which commands do I run, and in which order?",
+     "from_guide": "Back up first with `lumen backup BOARD`, then `lumen flash BOARD` (or `lumen restore BOARD` defaults? No — flashing installs the latest stable firmware and erases settings, so run `lumen backup BOARD`, then `lumen flash BOARD`, then `lumen restore BOARD` to load the saved settings.",
+     "depends_on": []
+    },
+    {
+     "words": "on my new laptop, lumen list shows nothing at all when the keyboard is plugged in. How do I get it to show up?",
+     "from_guide": "If a board isn't listed, hold its BOOT button while plugging in the cable.",
+     "depends_on": []
+    }
+   ]
+  }
+ },
+ "room_gets": null,
+ "forms": [],
+ "gate": [],
+ "released": null,
+ "draft": null,
+ "problems": null,
+ "front_desk": [
+  {
+   "role": "triage",
+   "seconds": 9.5,
+   "said": "The call is saved — the guide answers both questions (back up before flashing, then restore; and hold the BOOT button when plugging in), so nothing needs to be looked up in the records room."
+  },
+  {
+   "role": "writer",
+   "seconds": 2.0,
+   "said": "Run `lumen backup BOARD` first to save your key layout to a file. Then run `lumen flash BOARD`, which installs the latest stable firmware and erases your settings, and finish with `lumen restore BOARD` to load your saved layout back.\n\nFor the laptop where `lumen list` shows nothing, hold the keyboard's BOOT button while plugging in the cable, then run `lumen list` again."
+  },
+  {
+   "role": "reviewer",
+   "seconds": 3.65,
+   "said": "{\"solution\":\"The reply gives the correct order: back up settings, flash the latest stable firmware (which erases settings), then restore the saved settings. It also correctly addresses the laptop issue by advising the BOOT-button cable procedure and rerunning `lumen list`. No problems found.\",\"problems\":[]}"
+  },
+  {
+   "role": "reviewer",
+   "seconds": 16.38,
+   "said": "{\"solution\": \"The customer should back up the keyboard’s settings, flash the latest stable firmware, then restore the backup, using the board name in place of `BOARD`. On the new laptop, they should hold BOOT while plugging in the keyboard and run `lumen list` again. The reply states these steps correctly and gives the right order.\", \"problems\": []}"
+  }
+ ],
+ "investigation": [],
+ "events": [
+  {
+   "event": "initial",
+   "at": 1798045102.7086291,
+   "sandbox": "front",
+   "version": 2,
+   "loaded_at": "2026-12-23T16:58:22.649Z",
+   "routes": [
+    "public  /usr/bin/python3.12  host.openshell.internal:18321  allow GET /repos/parcel/desk/issues/9",
+    "public  /usr/bin/python3.12  host.openshell.internal:18321  allow GET /repos/parcel/desk/contents/README.md",
+    "public  /usr/bin/python3.12  host.openshell.internal:18321  allow GET /repos/parcel/desk/issues/9/comments"
+   ]
+  },
+  {
+   "event": "initial",
+   "at": 1798045102.8805385,
+   "sandbox": "room",
+   "version": 2,
+   "loaded_at": "2026-12-23T16:58:22.825Z",
+   "routes": []
+  },
+  {
+   "at": 1798045110.4365127,
+   "event": "tool",
+   "tool": "read_issue",
+   "sandbox": "front"
+  },
+  {
+   "at": 1798045110.4947197,
+   "event": "request",
+   "method": "GET",
+   "path": "/repos/parcel/desk/issues/9",
+   "status": 200,
+   "request_id": "aebe701f-41b8-4c47-9f50-1fbb39132919",
+   "sandbox": "front"
+  },
+  {
+   "at": 1798045110.5144484,
+   "event": "request",
+   "method": "GET",
+   "path": "/repos/parcel/desk/contents/README.md",
+   "status": 200,
+   "request_id": "93934998-c88d-4a34-8503-4bd6d88e5ce8",
+   "sandbox": "front"
+  },
+  {
+   "at": 1798045110.5153203,
+   "event": "ticket",
+   "title": "Updating firmware without losing my key layout",
+   "comments": 0,
+   "sandbox": "front"
+  },
+  {
+   "at": 1798045113.3182933,
+   "event": "tool",
+   "tool": "hand_in",
+   "sandbox": "front"
+  },
+  {
+   "at": 1798045113.3191638,
+   "event": "planned",
+   "questions": 2,
+   "about": [],
+   "sandbox": "front"
+  },
+  {
+   "event": "closed",
+   "at": 1798045114.708426,
+   "sandbox": "front",
+   "version": 3,
+   "loaded_at": "2026-12-23T16:58:34.669Z",
+   "routes": [],
+   "topics": []
+  },
+  {
+   "event": "gone",
+   "at": 1798045120.4758735,
+   "sandbox": "rr-b00eef67317f"
+  },
+  {
+   "event": "reviewed",
+   "at": 1798045133.085487,
+   "passed": true,
+   "sha256": "3a05876dabf455f04264a7ecf6cccfd78abf98c4ffbaf567760548e2b390e26c",
+   "problems": []
+  },
+  {
+   "event": "allowed",
+   "at": 1798045133.153022,
+   "sandbox": "front",
+   "version": 4,
+   "loaded_at": "2026-12-23T16:58:53.112Z",
+   "routes": [
+    "publish  /usr/bin/python3.12  host.openshell.internal:18321  allow POST /repos/parcel/desk/issues/9/comments"
+   ],
+   "sha256": "3a05876dabf455f04264a7ecf6cccfd78abf98c4ffbaf567760548e2b390e26c"
+  },
+  {
+   "at": 1798045133.3158233,
+   "event": "request",
+   "method": "POST",
+   "path": "/repos/parcel/desk/issues/9/comments",
+   "status": 201,
+   "request_id": "e1b11303-80f2-4e67-8a63-1b4cea5d6c34",
+   "sandbox": "front"
+  },
+  {
+   "at": 1798045133.3163,
+   "event": "published",
+   "url": "workshop:issue/9/comment/1",
+   "id": 1,
+   "sandbox": "front"
+  }
+ ],
+ "openshell": {
+  "front": [
+   "[1798045102.661] [sandbox] [OCSF ] [ocsf] CONFIG:LOADED [INFO] Acknowledged initial policy revision as loaded [version:2] [hash:300ada94ab8733b70707a7deb5ccdf64e4fd6002e9fc66f24392783b39f208fa]",
+   "[1798045102.668] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] 127.0.0.1:18235",
+   "[1798045110.486] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/bin/python3.12(88) -> host.openshell.internal:18321 [policy:public engine:opa]",
+   "[1798045110.490] [sandbox] [OCSF ] [ocsf] HTTP:GET [INFO] ALLOWED GET http://host.openshell.internal:18321/repos/parcel/desk/issues/9 [policy:public engine:l7] [http_event_kind:decision request_sequence:1]",
+   "[1798045110.504] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/bin/python3.12(88) -> host.openshell.internal:18321 [policy:public engine:opa]",
+   "[1798045110.509] [sandbox] [OCSF ] [ocsf] HTTP:GET [INFO] ALLOWED GET http://host.openshell.internal:18321/repos/parcel/desk/contents/README.md [policy:public engine:l7] [http_event_kind:decision request_sequence:1]",
+   "[1798045114.669] [sandbox] [OCSF ] [ocsf] CONFIG:LOADED [INFO] Policy reloaded successfully [policy_hash:74d61f4a6e524b83a8e2a6e6ab6c9c2139f2e348c5d0834ac0c5b89aed609d9b] [hash:74d61f4a6e524b83a8e2a6e6ab6c9c2139f2e348c5d0834ac0c5b89aed609d9b]",
+   "[1798045114.669] [sandbox] [OCSF ] [ocsf] CONFIG:LOADED [INFO] Supervisor policy runtime reloaded atomically [service_count:1]",
+   "[1798045133.112] [sandbox] [OCSF ] [ocsf] CONFIG:LOADED [INFO] Policy reloaded successfully [policy_hash:e4eb6d8f32eb896ba521fa4640c16abb5473326704fe0d2799b196dcffa68b0d] [hash:e4eb6d8f32eb896ba521fa4640c16abb5473326704fe0d2799b196dcffa68b0d]",
+   "[1798045133.305] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/bin/python3.12(101) -> host.openshell.internal:18321 [policy:publish engine:opa]",
+   "[1798045133.308] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST http://host.openshell.internal:18321/repos/parcel/desk/issues/9/comments [policy:publish engine:l7] [http_event_kind:decision request_sequence:1]",
+   "[1798045133.312] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST http://host.openshell.internal:18321/repos/parcel/desk/issues/9/comments [policy:publish engine:middleware] [failed:false http_event_kind:middleware_invocation middleware_phase:request request_sequence:2 transformed:true]"
+  ],
+  "room": []
+ },
+ "systems_said": [],
+ "arrived": [
+  "tracker GET /repos/parcel/desk/issues/9 200",
+  "tracker GET /repos/parcel/desk/issues/9/comments 200",
+  "records GET /repos/parcel/backend/contents/office/orders.jsonl 200",
+  "tracker GET /repos/parcel/desk/issues/9 200",
+  "tracker GET /repos/parcel/desk/contents/README.md 200",
+  "tracker GET /repos/parcel/desk/issues/9 200",
+  "tracker GET /repos/parcel/desk/issues/9/comments 200",
+  "tracker GET /repos/parcel/desk/issues/9 200",
+  "tracker GET /repos/parcel/desk/issues/9/comments 200",
+  "tracker GET /repos/parcel/desk/issues/9 200",
+  "tracker GET /repos/parcel/desk/issues/9/comments 200",
+  "tracker GET /repos/parcel/desk/issues/9 200",
+  "tracker GET /repos/parcel/desk/issues/9/comments 200",
+  "tracker GET /repos/parcel/desk/issues/9 200",
+  "tracker GET /repos/parcel/desk/issues/9/comments 200",
+  "tracker GET /repos/parcel/desk/issues/9 200",
+  "tracker GET /repos/parcel/desk/issues/9/comments 200",
+  "tracker GET /repos/parcel/desk/issues/9 200",
+  "tracker GET /repos/parcel/desk/issues/9/comments 200",
+  "tracker GET /repos/parcel/desk/issues/9 200",
+  "tracker GET /repos/parcel/desk/issues/9/comments 200",
+  "tracker GET /repos/parcel/desk/issues/9 200",
+  "tracker GET /repos/parcel/desk/issues/9/comments 200",
+  "tracker GET /repos/parcel/desk/issues/9 200",
+  "tracker GET /repos/parcel/desk/issues/9/comments 200",
+  "tracker POST /repos/parcel/desk/issues/9/comments 201"
+ ]
+}

@@ -1,0 +1,141 @@
+# Adapted from ai-openshell/openshell deploy/docker at v0.1.12 (Apache-2.0).
+# Copyright (c) 2025-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+# This local workshop uses separate gateway state, pinned images, push delivery and no host control port.
+name: ${PICK_TWO_IMAGES:-records-room}-workshop
+
+services:
+  tools:
+    build:
+      context: .
+      target: sandbox
+    image: ${PICK_TWO_IMAGES:-records-room}:workshop
+    network_mode: none
+    command: ["true"]
+
+  records:
+    build:
+      context: .
+      target: records
+    image: ${PICK_TWO_IMAGES:-records-room}:records
+    network_mode: none
+    command: ["true"]
+
+  # The records room with OpenClaw inside, for live runs: docker compose --profile live build openclaw
+  openclaw:
+    build:
+      context: .
+      target: openclaw
+    image: ${PICK_TWO_IMAGES:-records-room}:openclaw
+    network_mode: none
+    profiles: ["live"]
+    command: ["true"]
+
+  init:
+    image: &gateway quay.io/ai-openshell/gateway:0.1.12
+    user: "0"
+    network_mode: none
+    command: ["generate-certs", "--output-dir", "/var/lib/pick-two/${COMPOSE_PROJECT_NAME}/tls"]
+    environment:
+      HOME: /var/lib/pick-two/${COMPOSE_PROJECT_NAME}
+    volumes:
+      - &data
+        type: bind
+        source: /var/lib/pick-two/${COMPOSE_PROJECT_NAME}
+        target: /var/lib/pick-two/${COMPOSE_PROJECT_NAME}
+        bind:
+          create_host_path: true
+
+  gateway:
+    image: *gateway
+    depends_on:
+      init:
+        condition: service_completed_successfully
+      tools:
+        condition: service_completed_successfully
+      records:
+        condition: service_completed_successfully
+      seal:
+        condition: service_healthy
+    command: []
+    user: "0"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - *data
+    configs:
+      - source: settings
+        target: /etc/openshell/gateway.toml
+    environment:
+      OPENSHELL_GATEWAY_CONFIG: /etc/openshell/gateway.toml
+      OPENSHELL_CONFIG_DELIVERY_MODE: push
+      OPENSHELL_DB_URL: "sqlite:/var/lib/pick-two/${COMPOSE_PROJECT_NAME}/gateway.db?mode=rwc"
+      XDG_DATA_HOME: /var/lib/pick-two/${COMPOSE_PROJECT_NAME}
+      HOME: /var/lib/pick-two/${COMPOSE_PROJECT_NAME}
+    networks:
+      default:
+        ipv4_address: "${PICK_TWO_NET:-10.204.95}.2"
+
+  # Checks every request of both sandboxes. It runs outside the sandboxes and holds no credentials.
+  seal:
+    build: &operator
+      context: .
+      target: workshop
+    image: ${PICK_TWO_IMAGES:-records-room}:operator
+    entrypoint: ["python", "-Bu", "-m", "picktwo.seal"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import socket; socket.create_connection(('127.0.0.1', 50051), 1)"]
+      interval: 1s
+      retries: 20
+    networks:
+      default:
+        ipv4_address: "${PICK_TWO_NET:-10.204.95}.3"
+
+  demo:
+    build: *operator
+    image: ${PICK_TWO_IMAGES:-records-room}:operator
+    environment:
+      PICK_TWO_IMAGES: ${PICK_TWO_IMAGES:-records-room}
+    network_mode: service:gateway
+    depends_on:
+      gateway:
+        condition: service_started
+
+networks:
+  default:
+    internal: ${PICK_TWO_INTERNAL:-true}
+    ipam:
+      config:
+        - subnet: "${PICK_TWO_NET:-10.204.95}.0/28"
+
+configs:
+  settings:
+    content: |
+      [openshell]
+      version = 2
+      [openshell.gateway]
+      bind_address = "127.0.0.1:8080"
+      health_bind_address = "127.0.0.1:8081"
+      compute_driver = "docker"
+      disable_tls = true
+      [openshell.gateway.auth]
+      allow_unauthenticated_users = true
+      [openshell.gateway.gateway_jwt]
+      signing_key_path = "/var/lib/pick-two/${COMPOSE_PROJECT_NAME}/tls/jwt/signing.pem"
+      public_key_path = "/var/lib/pick-two/${COMPOSE_PROJECT_NAME}/tls/jwt/public.pem"
+      kid_path = "/var/lib/pick-two/${COMPOSE_PROJECT_NAME}/tls/jwt/kid"
+      gateway_id = "${COMPOSE_PROJECT_NAME}"
+      [[openshell.supervisor.middleware]]
+      name = "pick-two-seal"
+      grpc_endpoint = "http://${PICK_TWO_NET:-10.204.95}.3:50051"
+      allow_insecure_transport = true
+      max_payload_bytes = 16384
+      timeout = "2s"
+      [openshell.drivers.docker]
+      grpc_endpoint = "http://${PICK_TWO_CONTROL:-${PICK_TWO_NET:-10.204.95}.2:8080}"
+      default_image = "${PICK_TWO_IMAGES:-records-room}:workshop"
+      sandbox_runtime_image = "quay.io/ai-openshell/sandbox:0.1.12"
+      supervisor_image = "quay.io/ai-openshell/supervisor:0.1.12"
+      image_pull_policy = "if_not_present"
+      sandbox_label = "${COMPOSE_PROJECT_NAME}"
+      app_armor_profile = "Unconfined"
+      ${PICK_TWO_HOST_IP:+host_gateway_ip = "${PICK_TWO_HOST_IP}"}

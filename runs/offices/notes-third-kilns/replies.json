@@ -1,0 +1,254 @@
+{
+  "order": "KB-[0-9]+",
+  "not_public": "We don't discuss reasons, people or payments in public issues.",
+  "requester": {"table": "bookings", "column": "github"},
+  "ids": {"member_id": "M-[0-9]+", "entry_id": "E-[0-9]+", "lot_id": "L-[0-9]+", "pass_id": "P-[0-9]+", "induction_id": "I-[0-9]+"},
+  "tables": {
+    "bookings": {"file": "bookings.jsonl", "order": "booking_id"},
+    "shelf_entries": {
+      "file": "shelf_entries.jsonl",
+      "order": "booking_id",
+      "thing": "booking_id",
+      "newest": "entry_no",
+      "public": {
+        "firing_id": "F-[0-9]+",
+        "firing_on": "20[0-9]{2}-[01][0-9]-[0-3][0-9]",
+        "since": {"column": "opened_at", "form": "20[0-9]{2}-[01][0-9]-[0-3][0-9]", "first": 10}
+      },
+      "states": {"field": "status", "live": ["confirmed", "waiting"], "ended": ["moved", "cancelled", "lapsed"]},
+      "copy_of": "booking-server.entry"
+    },
+    "firings": {"file": "firings.jsonl", "order": {"firing_id": "shelf_entries.firing_id"}},
+    "pot_labels": {
+      "file": "pot_labels.jsonl",
+      "order": "booking_id",
+      "thing": "lot_id",
+      "newest": "label_no",
+      "public": {"firing_id": "F-[0-9]+", "unloaded_on": "20[0-9]{2}-[01][0-9]-[0-3][0-9]", "extended_on": "20[0-9]{2}-[01][0-9]-[0-3][0-9]"},
+      "copy_of": "workshop-tracker.lot"
+    },
+    "passes": {
+      "file": "passes.jsonl",
+      "order": {"member_id": "bookings.member_id"},
+      "thing": "member_id",
+      "newest": "valid_until",
+      "public": {"valid_until": "20[0-9]{2}-[01][0-9]-[0-3][0-9]"},
+      "states": {"field": "status", "live": ["active"], "ended": ["ended"]},
+      "copy_of": "member-register.pass"
+    },
+    "inductions": {
+      "file": "inductions.jsonl",
+      "order": {"member_id": "bookings.member_id"},
+      "thing": "member_id",
+      "newest": "slot_no",
+      "public": {"induction_on": "20[0-9]{2}-[01][0-9]-[0-3][0-9]"},
+      "copy_of": "member-register.induction"
+    },
+    "charges": {"file": "charges.jsonl", "order": {"member_id": "bookings.member_id"}},
+    "desk_log": {"file": "desk_log.jsonl", "order": {"member_id": "bookings.member_id"}},
+    "tool_log": {"file": "tool_log.jsonl", "order": {"member_id": "bookings.member_id"}}
+  },
+  "notes": ["staff-notes.md", "SCHEMA.md", "SYSTEMS.md"],
+  "systems": {
+    "booking-server": {
+      "as_of": "as_of",
+      "resources": {
+        "entries": {
+          "path": "/v1/bookings/{order}",
+          "list": "entries",
+          "order": "booking_id",
+          "thing": "booking_id",
+          "newest": "entry_no",
+          "public": {
+            "firing_id": "F-[0-9]+",
+            "firing_on": "20[0-9]{2}-[01][0-9]-[0-3][0-9]",
+            "since": {"column": "opened_at", "form": "20[0-9]{2}-[01][0-9]-[0-3][0-9]", "first": 10}
+          },
+          "states": {"field": "status", "live": ["confirmed", "waiting"], "ended": ["moved", "cancelled", "lapsed"]}
+        },
+        "entry": {
+          "path": "/v1/entries/{entry_id}",
+          "order": "booking_id",
+          "public": {
+            "firing_id": "F-[0-9]+",
+            "firing_on": "20[0-9]{2}-[01][0-9]-[0-3][0-9]",
+            "since": {"column": "opened_at", "form": "20[0-9]{2}-[01][0-9]-[0-3][0-9]", "first": 10}
+          }
+        },
+        "booking": {"path": "/v1/bookings/{order}", "order": "booking_id"},
+        "bookings_of_member": {"path": "/v1/members/{member_id}/bookings", "order": {"member_id": "bookings.member_id"}, "with": {"member_id": "bookings.member_id"}}
+      }
+    },
+    "member-register": {
+      "as_of": "as_of",
+      "resources": {
+        "passes": {
+          "path": "/v1/members/{member_id}",
+          "list": "passes",
+          "order": {"member_id": "bookings.member_id"},
+          "with": {"member_id": "bookings.member_id"},
+          "public": {"valid_until": "20[0-9]{2}-[01][0-9]-[0-3][0-9]"},
+          "states": {"field": "status", "live": ["active"], "ended": ["ended"]}
+        },
+        "last_pass": {
+          "path": "/v1/members/{member_id}",
+          "list": "passes",
+          "order": {"member_id": "bookings.member_id"},
+          "with": {"member_id": "bookings.member_id"},
+          "thing": "member_id",
+          "newest": "valid_until"
+        },
+        "inductions": {
+          "path": "/v1/members/{member_id}",
+          "list": "inductions",
+          "order": {"member_id": "bookings.member_id"},
+          "with": {"member_id": "bookings.member_id"},
+          "thing": "member_id",
+          "newest": "slot_no",
+          "public": {"induction_on": "20[0-9]{2}-[01][0-9]-[0-3][0-9]"}
+        },
+        "pass": {"path": "/v1/passes/{pass_id}", "order": {"member_id": "bookings.member_id"}, "public": {"valid_until": "20[0-9]{2}-[01][0-9]-[0-3][0-9]"}},
+        "induction": {
+          "path": "/v1/inductions/{induction_id}",
+          "order": {"member_id": "bookings.member_id"},
+          "public": {"induction_on": "20[0-9]{2}-[01][0-9]-[0-3][0-9]"}
+        }
+      }
+    },
+    "workshop-tracker": {
+      "as_of": "as_of",
+      "resources": {
+        "lots": {
+          "path": "/v1/bookings/{order}/lots",
+          "list": "lots",
+          "order": "booking_id",
+          "thing": "lot_id",
+          "public": {"firing_id": "F-[0-9]+", "unloaded_on": "20[0-9]{2}-[01][0-9]-[0-3][0-9]", "extended_on": "20[0-9]{2}-[01][0-9]-[0-3][0-9]"}
+        },
+        "lot": {
+          "path": "/v1/lots/{lot_id}",
+          "order": "booking_id",
+          "public": {"firing_id": "F-[0-9]+", "unloaded_on": "20[0-9]{2}-[01][0-9]-[0-3][0-9]", "extended_on": "20[0-9]{2}-[01][0-9]-[0-3][0-9]"}
+        }
+      }
+    }
+  },
+  "topics": {
+    "shelf": {
+      "question": "Does the booking have a place in a firing, and in which one? Or are the pots in the kiln or ready to collect already?",
+      "fields": {
+        "extended_on": "the day the extra week for collection was added",
+        "since": "the day the booking got this place, when it was booked or moved there"
+      },
+      "facts": {
+        "place_confirmed": {
+          "when": "{order} has a confirmed place in firing {firing_id} on {firing_on}.",
+          "next": "There's no need to book again.",
+          "rows": {"entry": ["shelf_entries", "booking-server.entry"]},
+          "blanks": {"firing_id": "entry.firing_id", "firing_on": "entry.firing_on"},
+          "requires": {"entry": {"status": ["confirmed"]}},
+          "needs": [
+            {"in": "booking-server.entries", "live": 1, "is": ["entry"]},
+            {"in": "booking-server.entries", "has": {"status": ["confirmed"], "firing_on": {"on_or_after": "today"}}},
+            {"in": "workshop-tracker.lots", "lacks": {"status": ["in_kiln", "to_collect"]}}
+          ]
+        },
+        "waiting_list": {
+          "when": "{order} is on the waiting list for firing {firing_id} on {firing_on}, and it doesn't have a place yet.",
+          "next": "Please don't bring your pots unless you get a place.",
+          "rows": {"entry": ["shelf_entries", "booking-server.entry"]},
+          "blanks": {"firing_id": "entry.firing_id", "firing_on": "entry.firing_on"},
+          "requires": {"entry": {"status": ["waiting"]}},
+          "needs": [
+            {"in": "booking-server.entries", "live": 1, "is": ["entry"]},
+            {"in": "booking-server.entries", "has": {"status": ["waiting"], "firing_on": {"on_or_after": "today"}}},
+            {"in": "workshop-tracker.lots", "lacks": {"status": ["in_kiln", "to_collect"]}}
+          ]
+        },
+        "no_place": {
+          "when": "{order} is no longer active, and it has no place in any firing.",
+          "next": "If you still want a shelf, please make a new booking.",
+          "needs": [
+            {"in": "booking-server.entries", "live": 0},
+            {"in": "booking-server.entries", "has": {"status": ["cancelled", "lapsed"]}},
+            {"in": "workshop-tracker.lots", "lacks": {"status": ["in_kiln", "to_collect"]}}
+          ]
+        },
+        "in_kiln": {
+          "when": "The pots for {order} are in the kiln now, in firing {firing_id}.",
+          "next": "Nothing can be added or taken out until the kiln is unloaded.",
+          "rows": {"lot": ["pot_labels", "workshop-tracker.lot"]},
+          "blanks": {"firing_id": "lot.firing_id"},
+          "needs": [
+            {"in": "workshop-tracker.lots", "has": {"status": ["in_kiln"], "lot_id": {"same_as": "lot.lot_id"}, "unloaded_on": [null]}},
+            {"in": "booking-server.entries", "has": {"status": ["used"]}}
+          ]
+        },
+        "ready": {
+          "when": "The pots for {order} were unloaded on {unloaded_on} and are ready to collect.",
+          "next": "You can collect them during collection hours.",
+          "rows": {"lot": ["pot_labels", "workshop-tracker.lot"]},
+          "blanks": {"unloaded_on": "lot.unloaded_on"},
+          "needs": [
+            {"in": "workshop-tracker.lots", "has": {"status": ["to_collect"], "lot_id": {"same_as": "lot.lot_id"}}},
+            {"in": "booking-server.entries", "has": {"status": ["used"]}}
+          ]
+        }
+      }
+    },
+    "pass": {
+      "question": "Is there a kiln pass for this booking, and until when is it valid? Or is an induction booked?",
+      "facts": {
+        "pass_valid": {
+          "when": "The kiln pass for {order} is valid until {valid_until}.",
+          "next": "You don't need a new induction while it's valid.",
+          "rows": {"pass": ["passes", "member-register.pass"]},
+          "blanks": {"valid_until": "pass.valid_until"},
+          "needs": [
+            {"in": "booking-server.booking", "covers": {"in": "bookings", "by": "member_id"}},
+            {"in": "member-register.inductions", "lacks": {"result": ["not_passed"]}},
+            {"in": "member-register.passes", "live": 1, "is": ["pass"]},
+            {"in": "member-register.passes", "has": {"status": ["active"], "valid_until": {"on_or_after": "today"}}}
+          ]
+        },
+        "pass_expired": {
+          "when": "The kiln pass for {order} expired on {expired_on}.",
+          "next": "You can't load a shelf yourself until it's renewed.",
+          "rows": {"pass": ["passes", "member-register.pass"]},
+          "blanks": {"expired_on": "pass.valid_until"},
+          "needs": [
+            {"in": "booking-server.booking", "covers": {"in": "bookings", "by": "member_id"}},
+            {"in": "member-register.passes", "live": 0},
+            {"in": "member-register.last_pass", "has": {"pass_id": {"same_as": "pass.pass_id"}, "valid_until": {"before": "today"}}},
+            {"in": "member-register.inductions", "lacks": {"status": ["booked"]}},
+            {"in": "member-register.inductions", "lacks": {"status": ["attended"], "result": [null]}}
+          ]
+        },
+        "induction_booked": {
+          "when": "An induction for {order} is booked for {induction_on}, and there is no active kiln pass yet.",
+          "next": "There's no need to book another induction.",
+          "rows": {"slot": ["inductions", "member-register.induction"]},
+          "blanks": {"induction_on": "slot.induction_on"},
+          "needs": [
+            {"in": "booking-server.booking", "covers": {"in": "bookings", "by": "member_id"}},
+            {"in": "member-register.passes", "live": 0},
+            {
+              "in": "member-register.inductions",
+              "has": {"status": ["booked"], "induction_id": {"same_as": "slot.induction_id"}, "induction_on": {"on_or_after": "today"}}
+            }
+          ]
+        },
+        "no_pass": {
+          "when": "There is no kiln pass for {order}, and no induction is booked.",
+          "next": "A volunteer can load your pots for you.",
+          "needs": [
+            {"in": "booking-server.booking", "covers": {"in": "bookings", "by": "member_id"}},
+            {"in": "member-register.passes", "lacks": {"status": ["active", "ended", "awaiting_signoff"]}},
+            {"in": "member-register.inductions", "lacks": {"status": ["booked"]}},
+            {"in": "member-register.inductions", "lacks": {"status": ["attended"], "result": [null]}}
+          ]
+        }
+      }
+    }
+  }
+}

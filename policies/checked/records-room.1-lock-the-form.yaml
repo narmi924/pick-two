@@ -1,0 +1,30 @@
+# records-room.1-lock-the-form.yaml without network_middlewares and credential_binding.
+version: 1
+network_policies:
+  form:
+    name: form
+    endpoints:
+    - host: host.openshell.internal
+      port: 18478
+      protocol: rest
+      enforcement: enforce
+      rules:
+      - allow:
+          method: POST
+          path: /form
+    binaries:
+    - path: /usr/bin/python3.12
+  model:
+    name: model
+    endpoints:
+    - host: host.openshell.internal
+      port: 18300
+      protocol: rest
+      enforcement: enforce
+      rules:
+      - allow:
+          method: POST
+          path: /v1/chat/completions
+    binaries:
+    - path: /usr/local/bin/node
+    - path: /usr/bin/python3.12
